@@ -100,10 +100,14 @@ def main():
     job_programs = defaultdict(list)
     for j in inv.get("jobs", []):
         node(f"JOB:{j['job']}", "job", file=j["file"])
-        for s in j["steps"]:
-            if s.get("program") and s["program"] in programs:
-                job_programs[j["job"]].append(s["program"])
-                edges.append({"from": f"JOB:{j['job']}", "to": f"PGM:{s['program']}", "type": "executes", "file": s["file"], "line": s["line"]})
+        # v2 inventories list every program a job runs, including through PROCs, DFSRRC00 and DSN RUN
+        runs = j.get("programs_run")
+        if runs is None:
+            runs = [{"program": s.get("program"), "file": s["file"], "line": s["line"]} for s in j["steps"]]
+        for r in runs:
+            if r.get("program") in programs:
+                job_programs[j["job"]].append(r["program"])
+                edges.append({"from": f"JOB:{j['job']}", "to": f"PGM:{r['program']}", "type": "executes", "file": r["file"], "line": r["line"]})
 
     comps = tarjan(list(programs), {k: sorted(v) for k, v in calls.items()})
     comp_of = {p: i for i, c in enumerate(comps) for p in c}

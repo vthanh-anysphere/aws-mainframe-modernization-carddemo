@@ -12,7 +12,7 @@ This is the entry point. Every phase has its own skill; this one tells you which
 | # | Phase | Skill | Output under `modernization/` | Gate | Human gate |
 |---|---|---|---|---|---|
 | 0 | Readiness | mainframe-inventory | `readiness.md` | file exists | - |
-| 1 | Inventory | mainframe-inventory | `inventory/inventory.json`, `INVENTORY.md`, `FINDINGS.md` | files exist | - |
+| 1 | Inventory | mainframe-inventory | `inventory/inventory.json`, `INVENTORY.md`, `FINDINGS.md` | `inventory_gate.py`: schema, citations, every gap explained | - |
 | 2 | Dependency graph + waves | dependency-graph | `graph/graph.json`, `waves.json`, `WAVES.md` | files exist | Architecture lead approves waves |
 | 3 | Business rules | business-rule-extraction | `rules/programs/*.json`, `TRACEABILITY.md` | `tools/trace_check.py` passes | SME approves each rule |
 | 4 | Data mapping | data-mapping | `data/*`, `DATA_MAPPING.md`, Flyway `V*.sql` | files exist | Data owner approves schema |
