@@ -1,0 +1,42 @@
+---
+name: business-rule-extraction
+description: Extract business rules from COBOL/PL/I/Assembler into an auditable catalog with source-line traceability and SME approval. Use for phase 3, when documenting what a legacy program does, preparing for audit or compliance review, or when asked for the rules behind a calculation, validation or eligibility decision.
+---
+
+# Business-rule extraction (audit-grade)
+
+The catalog is the contract between the business and the new system. An auditor must be able to go from any rule to the legacy lines that implement it, the person who approved it, the Java that implements it, and the test that proves it.
+
+## Procedure per program
+
+1. Read the copybooks the program uses first (layouts before logic), then the program. Use the `cobol-analyst` subagent for a paragraph-by-paragraph brief.
+2. Find every decision the business would recognise:
+   - **eligibility:** who or what qualifies
+   - **calculation:** amounts, rates, rounding, accrual
+   - **validation:** edits and reject codes
+   - **routing:** which path or program handles a case
+   - **derivation:** computed fields, status changes
+   - **reporting:** totals, control counts, report content
+3. For each, add a rule to `modernization/rules/programs/<PROGRAM>.json`, one file per program so parallel agents never collide (schema: `templates/rule-catalog.json`):
+   - `id`: `BR-<PROGRAM>-<NNN>`. Never renumber or reuse an id.
+   - `title` and `statement` in plain business language, with numbers and units, without COBOL jargon.
+   - `source`: one or more `{file, start_line, end_line, paragraph}` using physical 1-based lines. Cite the data definition (tables, constants) as well as the logic.
+   - `data_items` read and written.
+   - `status`: always `proposed` when you create it.
+   - `open_question` for ambiguity, a suspected defect, or a hardcoded value that should become configuration.
+4. Run the gate:
+   ```bash
+   python3 tools/trace_check.py --catalog modernization/rules --legacy legacy --matrix modernization/rules/TRACEABILITY.md
+   ```
+   Fix every error (bad ids, line ranges outside the file, blank cited lines, approved without approver).
+
+## Hard rules
+
+- **Describe, don't repair.** If the code and any written spec disagree, the code is what runs. Quote both and record it as an open question.
+- **Defects are rules too.** Y2K comparisons, truncation on MOVE, silent overflow on ADD without ON SIZE ERROR, and uninitialised fields all get a rule with an open question. Parity preserves them until a human approves a change.
+- **Only humans approve.** Never set `approved` or `approved_by`. The SME does, in the file or with a reviewed PR.
+- **Hardcoded tables** (rates, limits, codes in WORKING-STORAGE) become one rule each, flagged as configuration candidates.
+
+## Worked example
+
+`examples/batch-sample/modernization/rules/catalog.json` has six rules for a small interest batch, including a preserved Y2K defect left as `proposed` with an open question.

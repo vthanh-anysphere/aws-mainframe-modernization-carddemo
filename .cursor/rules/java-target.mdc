@@ -1,0 +1,17 @@
+---
+description: Opinionated Java target conventions for migrated mainframe code
+globs: migrated/**/*.java
+alwaysApply: false
+---
+
+# Java target conventions
+
+- Stack: Java 21 and Spring Boot 3 by default (configurable in `modernize.config.json` -> `target.framework`), Maven, JUnit 5.
+- First pass: one service class per legacy program, Java records per copybook, and a repository per table. Keep the legacy order of operations. Refactor only after parity is green.
+- Decimals: `BigDecimal` with explicit scale. COBOL `ROUNDED` is `RoundingMode.HALF_UP`; no `ROUNDED` is `RoundingMode.DOWN` at the receiving scale.
+- Ordering: `LinkedHashMap` and ordered lists wherever order can reach an output. No `HashMap` iteration or stream `sorted()` unless the legacy program sorts.
+- Batch entry points: `ApplicationRunner` with the same parameters as the JCL. Write outputs to files, never to stdout.
+- Online entry points: an interface that mirrors the COMMAREA or channel contract, implemented behind REST or messaging.
+- Traceability: every method that implements an approved rule carries its id (`// BR-PGM-NNN` or `@BusinessRule("BR-PGM-NNN")`), and at least one test names the id.
+- Configuration: rate tables, limits and codes hardcoded in WORKING-STORAGE become typed configuration with the same values.
+- Security: no credentials in code. Use workload identity or environment-injected secrets, parameterised SQL only, and log no PII.

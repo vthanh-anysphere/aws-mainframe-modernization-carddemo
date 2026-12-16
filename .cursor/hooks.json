@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      { "command": "python3 .cursor/hooks/session_context.py" }
+    ],
+    "preToolUse": [
+      { "command": "python3 .cursor/hooks/protect_sources.py", "matcher": "Write|Delete", "timeout": 10 }
+    ],
+    "beforeShellExecution": [
+      { "command": "python3 .cursor/hooks/protect_sources.py --shell", "timeout": 10 }
+    ],
+    "postToolUse": [
+      { "command": "python3 .cursor/hooks/java_guard.py", "matcher": "Write", "timeout": 10 },
+      { "command": "python3 .cursor/hooks/parity_triage.py", "matcher": "Shell", "timeout": 10 }
+    ]
+  }
+}

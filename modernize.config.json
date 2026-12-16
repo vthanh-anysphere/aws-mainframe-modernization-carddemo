@@ -1,0 +1,40 @@
+{
+  "$comment": "CardDemo fork. paths.legacy=app covers the core application (app/cbl, cpy, bms, cpy-bms, jcl, proc, asm, maclib, csd, ctl, catlg, data, scheduler) and the three optional modules shipped under app/ (app-authorization-ims-db2-mq, app-transaction-type-db2, app-vsam-mq). samples/ (deployment examples) is out of scope. target/parity/commands keep the kit defaults from modernize.config.example.json; bin/run-legacy.sh and bin/run-migrated.sh do not exist yet and are the user's to provide (phase 5).",
+  "project": "carddemo (AWS CardDemo fork: CICS/BMS, VSAM, JCL, Db2, IMS, MQ, Assembler)",
+  "paths": {
+    "legacy": "app",
+    "artifacts": "modernization",
+    "migrated": "migrated"
+  },
+  "target": {
+    "language": "Java 21",
+    "framework": "Spring Boot 3",
+    "frameworkIsDefaultNotRequirement": true,
+    "build": "Maven",
+    "database": "PostgreSQL 16",
+    "schemaMigrations": "Flyway",
+    "deployment": "Zero-trust cloud (GCP-style): private networking, workload identity, no service-account keys, secrets from a managed secret store, TLS everywhere",
+    "basePackage": "com.example.modernization"
+  },
+  "parity": {
+    "thresholdPct": 95,
+    "goldenCommand": "bin/run-legacy.sh",
+    "actualCommand": "bin/run-migrated.sh",
+    "goldenPath": "golden",
+    "actualPath": "migrated-out"
+  },
+  "commands": {
+    "build": "mvn -q -B -f migrated/pom.xml -DskipTests package"
+  },
+  "agent": {
+    "model": "composer-2.5",
+    "concurrency": 4,
+    "maxAttempts": 2
+  },
+  "cloud": {
+    "repo": "https://github.com/vthanh-anysphere/aws-mainframe-modernization-carddemo",
+    "startingRef": "main",
+    "pool": null,
+    "autoCreatePR": true
+  }
+}

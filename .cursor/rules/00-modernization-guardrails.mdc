@@ -1,0 +1,15 @@
+---
+description: Non-negotiable guardrails for every agent action in a mainframe modernization workspace
+alwaysApply: true
+---
+
+# Modernization guardrails
+
+- **Read-only sources of truth.** Never modify the legacy tree (`paths.legacy` in `modernize.config.json`) or golden outputs (`parity.goldenPath`). A hook enforces this. If the Java disagrees with them, the Java is wrong.
+- **Phase discipline.** Work in the current phase only (see the `mainframe-modernization` skill). Run the phase's deterministic tool before interpreting, and run its gate before you call it done.
+- **Evidence or it didn't happen.** Every claim about legacy behaviour cites `file:line` (physical lines, not COBOL sequence numbers).
+- **Behaviour parity first.** Reproduce legacy behaviour exactly, including quirks and defects. Record suspected defects (rule `open_question` and `migrated/MIGRATION_NOTES.md`); fixes are separate, human-approved changes.
+- **Exact decimals.** `BigDecimal` in Java and `NUMERIC(p,s)` in PostgreSQL for every decimal or money field. No floating point.
+- **Humans approve.** Agents never set `approved`/`approved_by` in the rule catalog, never approve a phase, and never add an unapproved parity normalisation.
+- **No secrets in code.** Credentials come from the environment or a secret store, never from files in the repo.
+- **Generic names.** Use neutral names in code, docs and commits; don't copy customer, vendor or person names from legacy comments into new artifacts.

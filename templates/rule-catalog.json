@@ -1,0 +1,18 @@
+{
+  "schema": "business-rule-catalog/v1",
+  "system": "<system name>",
+  "notes": "Line numbers are physical 1-based file lines. Agents create rules as proposed; only a named SME sets approved/approved_by.",
+  "rules": [
+    {
+      "id": "BR-PROGRAM-001",
+      "title": "<short business title>",
+      "statement": "<plain-language rule with numbers and units>",
+      "kind": "eligibility | calculation | validation | routing | derivation | reporting",
+      "source": [{"file": "legacy/src/PROGRAM.cbl", "start_line": 1, "end_line": 1, "paragraph": "<paragraph>"}],
+      "data_items": [],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": null
+    }
+  ]
+}
