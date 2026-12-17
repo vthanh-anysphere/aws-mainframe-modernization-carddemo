@@ -6,36 +6,142 @@
       "program": "COMEN01C",
       "data_name": "CDEMO-MENU-OPT-PGMNAME",
       "kind": "navigation",
-      "targets": ["COACTVWC", "COACTUPC", "COCRDLIC", "COCRDSLC", "COCRDUPC", "COTRN00C", "COTRN01C", "COTRN02C", "CORPT00C", "COBIL00C", "COPAUS0C"],
+      "targets": [
+        "COACTVWC",
+        "COACTUPC",
+        "COCRDLIC",
+        "COCRDSLC",
+        "COCRDUPC",
+        "COTRN00C",
+        "COTRN01C",
+        "COTRN02C",
+        "CORPT00C",
+        "COBIL00C",
+        "COPAUS0C"
+      ],
       "evidence": [
-        {"file": "app/cbl/COMEN01C.cbl", "line": 157},
-        {"file": "app/cbl/COMEN01C.cbl", "line": 185},
-        {"file": "app/cpy/COMEN02Y.cpy", "line": 28},
-        {"file": "app/cpy/COMEN02Y.cpy", "line": 34},
-        {"file": "app/cpy/COMEN02Y.cpy", "line": 40},
-        {"file": "app/cpy/COMEN02Y.cpy", "line": 46},
-        {"file": "app/cpy/COMEN02Y.cpy", "line": 52},
-        {"file": "app/cpy/COMEN02Y.cpy", "line": 58},
-        {"file": "app/cpy/COMEN02Y.cpy", "line": 64},
-        {"file": "app/cpy/COMEN02Y.cpy", "line": 71},
-        {"file": "app/cpy/COMEN02Y.cpy", "line": 77},
-        {"file": "app/cpy/COMEN02Y.cpy", "line": 83},
-        {"file": "app/cpy/COMEN02Y.cpy", "line": 89}
+        {
+          "file": "app/cbl/COMEN01C.cbl",
+          "line": 157
+        },
+        {
+          "file": "app/cbl/COMEN01C.cbl",
+          "line": 185
+        },
+        {
+          "file": "app/cpy/COMEN02Y.cpy",
+          "line": 28
+        },
+        {
+          "file": "app/cpy/COMEN02Y.cpy",
+          "line": 34
+        },
+        {
+          "file": "app/cpy/COMEN02Y.cpy",
+          "line": 40
+        },
+        {
+          "file": "app/cpy/COMEN02Y.cpy",
+          "line": 46
+        },
+        {
+          "file": "app/cpy/COMEN02Y.cpy",
+          "line": 52
+        },
+        {
+          "file": "app/cpy/COMEN02Y.cpy",
+          "line": 58
+        },
+        {
+          "file": "app/cpy/COMEN02Y.cpy",
+          "line": 64
+        },
+        {
+          "file": "app/cpy/COMEN02Y.cpy",
+          "line": 71
+        },
+        {
+          "file": "app/cpy/COMEN02Y.cpy",
+          "line": 77
+        },
+        {
+          "file": "app/cpy/COMEN02Y.cpy",
+          "line": 83
+        },
+        {
+          "file": "app/cpy/COMEN02Y.cpy",
+          "line": 89
+        }
       ]
     },
     {
       "program": "COADM01C",
       "data_name": "CDEMO-ADMIN-OPT-PGMNAME",
       "kind": "navigation",
-      "targets": ["COUSR00C", "COUSR01C", "COUSR02C", "COUSR03C", "COTRTLIC", "COTRTUPC"],
+      "targets": [
+        "COUSR00C",
+        "COUSR01C",
+        "COUSR02C",
+        "COUSR03C",
+        "COTRTLIC",
+        "COTRTUPC"
+      ],
       "evidence": [
-        {"file": "app/cbl/COADM01C.cbl", "line": 146},
-        {"file": "app/cpy/COADM02Y.cpy", "line": 29},
-        {"file": "app/cpy/COADM02Y.cpy", "line": 34},
-        {"file": "app/cpy/COADM02Y.cpy", "line": 39},
-        {"file": "app/cpy/COADM02Y.cpy", "line": 44},
-        {"file": "app/cpy/COADM02Y.cpy", "line": 49},
-        {"file": "app/cpy/COADM02Y.cpy", "line": 53}
+        {
+          "file": "app/cbl/COADM01C.cbl",
+          "line": 146
+        },
+        {
+          "file": "app/cpy/COADM02Y.cpy",
+          "line": 29
+        },
+        {
+          "file": "app/cpy/COADM02Y.cpy",
+          "line": 34
+        },
+        {
+          "file": "app/cpy/COADM02Y.cpy",
+          "line": 39
+        },
+        {
+          "file": "app/cpy/COADM02Y.cpy",
+          "line": 44
+        },
+        {
+          "file": "app/cpy/COADM02Y.cpy",
+          "line": 49
+        },
+        {
+          "file": "app/cpy/COADM02Y.cpy",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "program": "COTRTLIC",
+      "data_name": "CDEMO-TO-PROGRAM",
+      "kind": "navigation",
+      "targets": [
+        "COADM01C",
+        "COTRTUPC"
+      ],
+      "evidence": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "line": 620
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "line": 603
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "line": 47
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "line": 50
+        }
       ]
     }
   ]
