@@ -1,0 +1,369 @@
+{
+  "schema": "business-rule-catalog/v1",
+  "system": "carddemo",
+  "scope": "poc",
+  "program": "COBTUPDT",
+  "notes": "Line numbers are physical 1-based file lines. Agents create rules as proposed; only a named SME sets approved/approved_by. COBTUPDT is run by job MNTTRDB2 (app/app-transaction-type-db2/jcl/MNTTRDB2.jcl) through DSN RUN.",
+  "rules": [
+    {
+      "id": "BR-COBTUPDT-001",
+      "title": "Maintenance request record layout",
+      "statement": "Each input record is 53 characters: 1 action code, a 2-character transaction type code, and a 50-character description. Records are read in file order until the end of the file.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 31,
+          "end_line": 34,
+          "paragraph": "FILE-CONTROL"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 71,
+          "end_line": 77,
+          "paragraph": "WS-INPUT-REC"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 91,
+          "end_line": 107,
+          "paragraph": "1001-READ-NEXT-RECORDS / 1002-READ-RECORDS"
+        }
+      ],
+      "data_items": [
+        "INPUT-REC-TYPE",
+        "INPUT-REC-NUMBER",
+        "INPUT-REC-DESC",
+        "LASTREC"
+      ],
+      "status": "approved",
+      "approved_by": "Vinny Thanh, repo owner (delegated for this run; recorded by agent bc-43fde85c)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COBTUPDT-002",
+      "title": "Action code selects add, update, delete or comment",
+      "statement": "Action 'A' adds a transaction type, 'U' changes the description of an existing type, 'D' deletes a type, and '*' marks a comment line that is skipped. Each processed record is echoed to the job log as 'PROCESSING   ' followed by the 53-character record, then 'ADDING RECORD', 'UPDATING RECORD', 'DELETING RECORD' or 'IGNORING COMMENTED LINE'.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 104,
+          "end_line": 106,
+          "paragraph": "1002-READ-RECORDS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 109,
+          "end_line": 121,
+          "paragraph": "1003-TREAT-RECORD"
+        }
+      ],
+      "data_items": [
+        "INPUT-REC-TYPE",
+        "WS-INPUT-REC"
+      ],
+      "status": "approved",
+      "approved_by": "Vinny Thanh, repo owner (delegated for this run; recorded by agent bc-43fde85c)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COBTUPDT-003",
+      "title": "Unknown action code is reported and processing continues",
+      "statement": "Any other action code (including lower-case letters and blank) writes 'ERROR: TYPE NOT VALID' to the job log and sets the job return code to 4. The remaining records are still processed.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 122,
+          "end_line": 128,
+          "paragraph": "1003-TREAT-RECORD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 230,
+          "end_line": 233,
+          "paragraph": "9999-ABEND"
+        }
+      ],
+      "data_items": [
+        "INPUT-REC-TYPE",
+        "WS-RETURN-MSG",
+        "RETURN-CODE"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "The paragraph is named 9999-ABEND but it does not stop the job: it only displays the message and sets return code 4. Is continuing after an error the intended behaviour?"
+    },
+    {
+      "id": "BR-COBTUPDT-004",
+      "title": "Add inserts the code and description as given",
+      "statement": "An add inserts a row into TRANSACTION_TYPE with the 2-character code and the full 50-character description exactly as they appear in the record (no trimming, no validation of the code). On success the log shows 'RECORD INSERTED SUCCESSFULLY'.",
+      "kind": "derivation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 132,
+          "end_line": 153,
+          "paragraph": "10031-INSERT-DB"
+        }
+      ],
+      "data_items": [
+        "INPUT-REC-NUMBER",
+        "INPUT-REC-DESC",
+        "TR_TYPE",
+        "TR_DESCRIPTION"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "The description is bound from a fixed 50-character field into a VARCHAR(50) column, so trailing spaces are stored. Is the padding relied on by readers of the table?"
+    },
+    {
+      "id": "BR-COBTUPDT-005",
+      "title": "Update changes the description of an existing type",
+      "statement": "An update sets the description of the row whose code matches the record's code to the record's 50-character description. On success the log shows 'RECORD UPDATED SUCCESSFULLY'.",
+      "kind": "derivation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 167,
+          "end_line": 179,
+          "paragraph": "10032-UPDATE-DB"
+        }
+      ],
+      "data_items": [
+        "INPUT-REC-NUMBER",
+        "INPUT-REC-DESC",
+        "TR_TYPE",
+        "TR_DESCRIPTION"
+      ],
+      "status": "approved",
+      "approved_by": "Vinny Thanh, repo owner (delegated for this run; recorded by agent bc-43fde85c)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COBTUPDT-006",
+      "title": "Delete removes the type",
+      "statement": "A delete removes the row whose code matches the record's code. The description in the record is ignored. On success the log shows 'RECORD DELETED SUCCESSFULLY'.",
+      "kind": "derivation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 196,
+          "end_line": 209,
+          "paragraph": "10033-DELETE-DB"
+        }
+      ],
+      "data_items": [
+        "INPUT-REC-NUMBER",
+        "TR_TYPE"
+      ],
+      "status": "approved",
+      "approved_by": "Vinny Thanh, repo owner (delegated for this run; recorded by agent bc-43fde85c)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COBTUPDT-007",
+      "title": "Update or delete of a missing type is reported",
+      "statement": "When an update or delete finds no row with the code, the log shows 'No records found.' and the job return code is set to 4; processing continues with the next record.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 180,
+          "end_line": 183,
+          "paragraph": "10032-UPDATE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 210,
+          "end_line": 214,
+          "paragraph": "10033-DELETE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 230,
+          "end_line": 233,
+          "paragraph": "9999-ABEND"
+        }
+      ],
+      "data_items": [
+        "SQLCODE",
+        "WS-RETURN-MSG",
+        "RETURN-CODE"
+      ],
+      "status": "approved",
+      "approved_by": "Vinny Thanh, repo owner (delegated for this run; recorded by agent bc-43fde85c)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COBTUPDT-008",
+      "title": "Database errors are reported with the SQL code",
+      "statement": "When an add, update or delete fails with a negative SQL code (for example a duplicate code on add), the log shows 'Error accessing: TRANSACTION_TYPE table. SQLCODE:' followed by the code edited as 5 characters with a leading minus sign (for example ' -803'), and the job return code is set to 4; processing continues.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 64,
+          "end_line": 65,
+          "paragraph": "WS-MISC-VARS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 154,
+          "end_line": 162,
+          "paragraph": "10031-INSERT-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 184,
+          "end_line": 192,
+          "paragraph": "10032-UPDATE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 216,
+          "end_line": 224,
+          "paragraph": "10033-DELETE-DB"
+        }
+      ],
+      "data_items": [
+        "SQLCODE",
+        "WS-VAR-SQLCODE",
+        "WS-RETURN-MSG",
+        "RETURN-CODE"
+      ],
+      "status": "approved",
+      "approved_by": "Vinny Thanh, repo owner (delegated for this run; recorded by agent bc-43fde85c)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COBTUPDT-009",
+      "title": "Error message keeps the tail of an earlier, longer message",
+      "statement": "The error message area (80 characters) is never cleared. Each new message overwrites it from the first character, so a shorter message is followed by the remaining characters of the longest earlier message (for example 'No records found.' after a database error prints as 'No records found.' plus the rest of the earlier text).",
+      "kind": "reporting",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 61,
+          "end_line": 62,
+          "paragraph": "WORKING-VARIABLES"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 123,
+          "end_line": 127,
+          "paragraph": "1003-TREAT-RECORD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 181,
+          "end_line": 183,
+          "paragraph": "10032-UPDATE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 231,
+          "end_line": 231,
+          "paragraph": "9999-ABEND"
+        }
+      ],
+      "data_items": [
+        "WS-RETURN-MSG"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Suspected defect preserved for parity: the log line for a later error can contain leftover text from an earlier error. Keep, or clear the message before each error?"
+    },
+    {
+      "id": "BR-COBTUPDT-010",
+      "title": "Job return code is 4 if any record failed",
+      "statement": "The job ends with return code 0 when every record succeeded, and 4 when at least one record was rejected (unknown action, missing row or database error). The code is never reset to 0 once set.",
+      "kind": "reporting",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 230,
+          "end_line": 233,
+          "paragraph": "9999-ABEND"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 97,
+          "end_line": 99,
+          "paragraph": "1001-READ-NEXT-RECORDS"
+        }
+      ],
+      "data_items": [
+        "RETURN-CODE"
+      ],
+      "status": "approved",
+      "approved_by": "Vinny Thanh, repo owner (delegated for this run; recorded by agent bc-43fde85c)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COBTUPDT-011",
+      "title": "Successful changes are kept even when other records fail",
+      "statement": "There is no explicit commit or rollback. All successful changes in the run are committed together when the program ends normally; a rejected record does not undo earlier or later successful records.",
+      "kind": "derivation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 93,
+          "end_line": 99,
+          "paragraph": "1001-READ-NEXT-RECORDS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl",
+          "start_line": 1,
+          "end_line": 1,
+          "paragraph": "JOB"
+        }
+      ],
+      "data_items": [],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Commit at normal end of the DSN RUN step is the Db2 default, not stated in the program. Does the business expect all-or-nothing for a maintenance file?"
+    },
+    {
+      "id": "BR-COBTUPDT-012",
+      "title": "Input file open failure is only logged",
+      "statement": "The log shows 'OPEN FILE OK' when the input file opens, and 'OPEN FILE NOT OK' otherwise; in both cases the program goes on to read the file.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 82,
+          "end_line": 89,
+          "paragraph": "0001-OPEN-FILES"
+        }
+      ],
+      "data_items": [
+        "WS-INF-STATUS"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Defect candidate: after a failed open the read never reaches end of file (the read status is not checked), so the program can loop. Not measured; what should happen when the input is missing?"
+    },
+    {
+      "id": "BR-COBTUPDT-013",
+      "title": "Positive SQL warnings on add are silent",
+      "statement": "An add that returns a positive SQL code (a warning) writes no message and does not change the return code.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 151,
+          "end_line": 163,
+          "paragraph": "10031-INSERT-DB"
+        }
+      ],
+      "data_items": [
+        "SQLCODE"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Positive SQL codes other than +100 on update/delete are silent too. Confirm warnings need no handling."
+    }
+  ]
+}

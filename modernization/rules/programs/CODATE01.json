@@ -1,0 +1,596 @@
+{
+  "schema": "business-rule-catalog/v1",
+  "system": "carddemo",
+  "scope": "poc",
+  "program": "CODATE01",
+  "notes": "Line numbers are physical 1-based file lines. Agents create rules as proposed; only a named SME sets approved/approved_by.",
+  "rules": [
+    {
+      "id": "BR-CODATE01-001",
+      "title": "Every request receives a date/time reply; request content is not checked",
+      "statement": "Any message received on the input queue, whatever its content or length, produces one system date/time reply. The request is copied into a 4-character function code and 11-digit key layout, but neither is examined, and no request is ever rejected.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 109,
+          "end_line": 112,
+          "paragraph": "WORKING-STORAGE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 318,
+          "end_line": 323,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 339,
+          "end_line": 361,
+          "paragraph": "4000-PROCESS-REQUEST-REPLY"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 114,
+          "end_line": 120,
+          "paragraph": "WORKING-STORAGE"
+        }
+      ],
+      "data_items": [
+        "REQUEST-MESSAGE",
+        "REQUEST-MSG-COPY",
+        "WS-FUNC",
+        "WS-KEY",
+        "LIT-ACCTFILENAME"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Is the absence of any request validation intended? The program also declares an account file name 'ACCTDAT ' and file response fields that are never used (apparently copied from COACCT01)."
+    },
+    {
+      "id": "BR-CODATE01-002",
+      "title": "Date/time reply content",
+      "statement": "The reply is the text 'SYSTEM DATE : ' followed by the current date as month-day-year with '-' separators (10 characters, e.g. 12-17-2026), immediately followed with no space by 'SYSTEM TIME : ' and the current time as 8 characters (hours, minutes, seconds with separators). The text is 46 characters long and padded with spaces to 1000 characters. The date and time are taken once per request at the moment it is processed.",
+      "kind": "derivation",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 35,
+          "end_line": 38,
+          "paragraph": "WORKING-STORAGE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 340,
+          "end_line": 361,
+          "paragraph": "4000-PROCESS-REQUEST-REPLY"
+        }
+      ],
+      "data_items": [
+        "WS-DATE-TIME",
+        "WS-ABS-TIME",
+        "WS-MMDDYYYY",
+        "WS-TIME",
+        "REPLY-MESSAGE"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "The time separator is requested with TIMESEP and no explicit character, so the separator used is the platform default and is not stated in the code. The time zone (region local time vs UTC) is also not stated. Both must be confirmed on the mainframe before porting."
+    },
+    {
+      "id": "BR-CODATE01-003",
+      "title": "Clock read and formatting outcomes are not checked",
+      "statement": "Reading the system clock and formatting the date and time are done without checking whether they succeeded; the program always goes on to build and send the reply.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 343,
+          "end_line": 353,
+          "paragraph": "4000-PROCESS-REQUEST-REPLY"
+        }
+      ],
+      "data_items": [
+        "WS-ABS-TIME",
+        "WS-MMDDYYYY",
+        "WS-TIME"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Unhandled return codes: neither the clock read nor the formatting request has a response-code option, so any failure is handled by the transaction monitor's default action, not by this program. What should the new system do on a clock/format failure?"
+    },
+    {
+      "id": "BR-CODATE01-004",
+      "title": "Queue names: input from trigger, reply and error queues fixed",
+      "statement": "The input queue name is taken from the trigger data that started the transaction. The reply queue is always 'CARD.DEMO.REPLY.DATE' and the error queue is always 'CARD.DEMO.ERROR'; both are fixed in the program, and the queue manager name is left blank on every open.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 92,
+          "end_line": 96,
+          "paragraph": "WORKING-STORAGE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 140,
+          "end_line": 147,
+          "paragraph": "1000-CONTROL"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 243,
+          "end_line": 245,
+          "paragraph": "2100-OPEN-ERROR-QUEUE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 209,
+          "end_line": 210,
+          "paragraph": "2400-OPEN-OUTPUT-QUEUE"
+        }
+      ],
+      "data_items": [
+        "INPUT-QUEUE-NAME",
+        "REPLY-QUEUE-NAME",
+        "ERROR-QUEUE-NAME",
+        "QMGR-NAME",
+        "MQTM",
+        "MQTM-QNAME",
+        "MQOD-OBJECTQMGRNAME",
+        "MQOD-OBJECTNAME"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Hardcoded queue names 'CARD.DEMO.REPLY.DATE' and 'CARD.DEMO.ERROR' are configuration candidates. The trigger-message layout (MQTM, MQTM-QNAME) comes from IBM MQ copybook CMQTML, which is not in the export; its field positions and length must be confirmed."
+    },
+    {
+      "id": "BR-CODATE01-005",
+      "title": "Reply goes to the fixed reply queue, not the requester's reply-to queue",
+      "statement": "The requester's reply-to queue name is captured from each incoming message but never used; every reply is put on the fixed reply queue opened at start-up (CARD.DEMO.REPLY.DATE).",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 315,
+          "end_line": 315,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 320,
+          "end_line": 320,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 383,
+          "end_line": 384,
+          "paragraph": "4100-PUT-REPLY"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 57,
+          "end_line": 57,
+          "paragraph": "WORKING-STORAGE"
+        }
+      ],
+      "data_items": [
+        "MQMD-REPLYTOQ",
+        "MQ-QUEUE-REPLY",
+        "SAVE-REPLY2Q",
+        "OUTPUT-QUEUE-HANDLE"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Is ignoring the requester's reply-to queue intended? A port that honours reply-to would change routing."
+    },
+    {
+      "id": "BR-CODATE01-006",
+      "title": "Reply message identity and format",
+      "statement": "Every reply is sent as a fixed 1000-character text message carrying the request's message id and correlation id, marked as string format in the queue manager's character set, with default context, inside the current unit of work.",
+      "kind": "derivation",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 316,
+          "end_line": 321,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 371,
+          "end_line": 390,
+          "paragraph": "4100-PUT-REPLY"
+        }
+      ],
+      "data_items": [
+        "SAVE-MSGID",
+        "SAVE-CORELID",
+        "MQMD-MSGID",
+        "MQMD-CORRELID",
+        "MQMD-FORMAT",
+        "MQMD-CODEDCHARSETID",
+        "MQPMO-OPTIONS",
+        "MQ-BUFFER-LENGTH"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "The values and exact effect of MQFMT-STRING, MQCCSI-Q-MGR and the MQPMO-* option constants come from IBM MQ copybooks (CMQV, CMQMDV, CMQPMOV) that are not in the export. In particular, whether the reply really keeps the request's message id (versus the queue manager generating a new one) cannot be determined from the code."
+    },
+    {
+      "id": "BR-CODATE01-007",
+      "title": "Polling loop with 5-second wait; stop when no message",
+      "statement": "After start-up the program gets the first message, then repeatedly commits and gets the next message, handling one request at a time. Each get waits up to 5000 milliseconds (5 seconds) for a message, with a 1000-character receive area. When the wait ends with no message available the loop stops and the program closes its queues and ends normally.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 13,
+          "end_line": 14,
+          "paragraph": "WORKING-STORAGE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 163,
+          "end_line": 167,
+          "paragraph": "1000-CONTROL"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 274,
+          "end_line": 280,
+          "paragraph": "4000-MAIN-PROCESS"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 285,
+          "end_line": 292,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 296,
+          "end_line": 309,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 325,
+          "end_line": 327,
+          "paragraph": "3000-GET-REQUEST"
+        }
+      ],
+      "data_items": [
+        "MQGMO-WAITINTERVAL",
+        "MQGMO-OPTIONS",
+        "MQ-BUFFER-LENGTH",
+        "WS-MQ-MSG-FLAG",
+        "NO-MORE-MSGS",
+        "MQ-REASON-CODE"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "The 5000 ms wait is a configuration candidate. The no-message reason code (MQRC-NO-MSG-AVAILABLE) and the get options (MQGMO-*, including character conversion) are defined in IBM MQ copybooks not in the export. Behaviour for an incoming message longer than 1000 characters is not handled explicitly and depends on those MQ definitions."
+    },
+    {
+      "id": "BR-CODATE01-008",
+      "title": "Get failure other than no-message stops the service",
+      "statement": "If getting a message fails for any reason other than 'no message available', an error record is sent with message text 'INP MQGET ERR:', the get condition and reason codes and the input queue name, and the program ends.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 329,
+          "end_line": 337,
+          "paragraph": "3000-GET-REQUEST"
+        }
+      ],
+      "data_items": [
+        "MQ-CONDITION-CODE",
+        "MQ-REASON-CODE",
+        "MQ-APPL-RETURN-MESSAGE",
+        "MQ-APPL-QUEUE-NAME"
+      ],
+      "status": "approved",
+      "approved_by": "Vinny Thanh, repo owner (delegated for this run; recorded by agent bc-43fde85c)",
+      "open_question": null
+    },
+    {
+      "id": "BR-CODATE01-009",
+      "title": "Commit per request: get, reply and error put share one unit of work",
+      "statement": "Gets, reply puts and error-queue puts are all done inside the current unit of work. A commit is issued at the top of each loop pass, before the next get, so each request is removed from the input queue and its reply released together. The last message processed is not explicitly committed by the program; it relies on the transaction ending. No explicit rollback is ever issued, including on error paths.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 274,
+          "end_line": 280,
+          "paragraph": "4000-MAIN-PROCESS"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 296,
+          "end_line": 299,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 379,
+          "end_line": 381,
+          "paragraph": "4100-PUT-REPLY"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 416,
+          "end_line": 418,
+          "paragraph": "9000-ERROR"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 442,
+          "end_line": 454,
+          "paragraph": "8000-TERMINATION"
+        }
+      ],
+      "data_items": [
+        "MQGMO-OPTIONS",
+        "MQPMO-OPTIONS"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Whether the final message and any error-queue record are committed or backed out when the program ends (normally or after an error) depends on transaction-end behaviour not visible in the code. On a fatal error the triggering request and the error record are in the same uncommitted unit of work. Confirm intended outcome before porting."
+    },
+    {
+      "id": "BR-CODATE01-010",
+      "title": "Start-up failure when trigger data cannot be retrieved",
+      "statement": "If the trigger data cannot be retrieved at start-up, an error record is sent with step name 'CICS RETRIEVE' and message text 'RESP: ' + 8-digit response code + 8-digit secondary response code + 'END' (exactly 25 characters), and the program ends. The secondary response code is always shown as 00000000.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 26,
+          "end_line": 30,
+          "paragraph": "WORKING-STORAGE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 140,
+          "end_line": 159,
+          "paragraph": "1000-CONTROL"
+        }
+      ],
+      "data_items": [
+        "WS-CICS-RESP1-CD",
+        "WS-CICS-RESP2-CD",
+        "WS-CICS-RESP1-CD-D",
+        "WS-CICS-RESP2-CD-D",
+        "MQ-ERROR-PARA",
+        "MQ-APPL-RETURN-MESSAGE"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Defect candidate: line 151 moves WS-CICS-RESP2-CD to itself, so the displayed secondary code WS-CICS-RESP2-CD-D stays zero. The 8-digit display of the response code drops the sign. Preserve or fix? (COACCT01 spells the step name 'CICS RETREIVE'; this program spells it correctly.)"
+    },
+    {
+      "id": "BR-CODATE01-011",
+      "title": "Queue open failures and open order",
+      "statement": "Queues are opened in this order: error queue, (trigger retrieve), input queue for shared reading, reply queue for output. If the input queue cannot be opened an error record 'INP MQOPEN ERR' with the input queue name is sent; if the reply queue cannot be opened an error record 'OUT MQOPEN ERR' with the reply queue name is sent; in both cases the program then ends. If the error queue itself cannot be opened, the error record 'ERR MQOPEN ERR' with the error queue name is written only to the job log and the program ends.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 136,
+          "end_line": 136,
+          "paragraph": "1000-CONTROL"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 161,
+          "end_line": 162,
+          "paragraph": "1000-CONTROL"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 171,
+          "end_line": 202,
+          "paragraph": "2300-OPEN-INPUT-QUEUE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 204,
+          "end_line": 236,
+          "paragraph": "2400-OPEN-OUTPUT-QUEUE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 238,
+          "end_line": 271,
+          "paragraph": "2100-OPEN-ERROR-QUEUE"
+        }
+      ],
+      "data_items": [
+        "MQ-OPTIONS",
+        "MQ-HOBJ",
+        "INPUT-QUEUE-HANDLE",
+        "OUTPUT-QUEUE-HANDLE",
+        "ERROR-QUEUE-HANDLE",
+        "WS-REPLY-QUEUE-STS",
+        "WS-RESP-QUEUE-STS",
+        "WS-ERR-QUEUE-STS"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Successful opening of the input queue sets the flag named REPLY-QUEUE-OPEN (line 193), and the reply queue sets RESP-QUEUE-OPEN (line 227); naming is crossed but close logic uses them consistently. The MQOO-* open option values come from CMQV, which is not in the export."
+    },
+    {
+      "id": "BR-CODATE01-012",
+      "title": "Error-queue record layout",
+      "statement": "Every error record is a 113-character text, padded with spaces to 1000 characters, sent to CARD.DEMO.ERROR in string format: 25-character step name (blank except for the start-up retrieve failure), 2 spaces, 25-character message text, 2 spaces, 2-digit condition code, 2 spaces, 5-digit reason code, 2 spaces, 48-character queue name. If the error record itself cannot be put, the same record with message 'MQPUT ERR' and the error queue name is written to the job log and the program ends.",
+      "kind": "reporting",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 58,
+          "end_line": 67,
+          "paragraph": "WORKING-STORAGE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 134,
+          "end_line": 134,
+          "paragraph": "1000-CONTROL"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 405,
+          "end_line": 441,
+          "paragraph": "9000-ERROR"
+        }
+      ],
+      "data_items": [
+        "MQ-ERR-DISPLAY",
+        "MQ-ERROR-PARA",
+        "MQ-APPL-RETURN-MESSAGE",
+        "MQ-APPL-CONDITION-CODE",
+        "MQ-APPL-REASON-CODE",
+        "MQ-APPL-QUEUE-NAME",
+        "ERROR-MESSAGE",
+        "ERROR-QUEUE-HANDLE"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Condition and reason codes are signed 9-digit values moved into unsigned 2-digit and 5-digit slots, so larger codes are silently truncated to their low-order digits and lose their sign. The error put does not reset the message id/correlation id, so it carries whatever the descriptor held from the last get or reply put. Fields not set on a given path (e.g. queue name on the retrieve failure) remain blank/zero. Confirm parity expectations."
+    },
+    {
+      "id": "BR-CODATE01-013",
+      "title": "Reply put failure stops the service",
+      "statement": "If a reply cannot be put, an error record with message text 'MQPUT ERR' and the reply queue name is sent to the error queue and the program ends.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 392,
+          "end_line": 403,
+          "paragraph": "4100-PUT-REPLY"
+        }
+      ],
+      "data_items": [
+        "MQ-CONDITION-CODE",
+        "MQ-REASON-CODE",
+        "MQ-APPL-RETURN-MESSAGE",
+        "MQ-APPL-QUEUE-NAME"
+      ],
+      "status": "approved",
+      "approved_by": "Vinny Thanh, repo owner (delegated for this run; recorded by agent bc-43fde85c)",
+      "open_question": null
+    },
+    {
+      "id": "BR-CODATE01-014",
+      "title": "Shutdown closes only the queues that were opened",
+      "statement": "On every exit path the program closes the input queue, the reply queue and the error queue, each only if it was opened, then ends the transaction. A close failure on the input or reply queue sets message 'MQCLOSE ERR' but does not write anything to the error queue; a close failure on the error queue sends an error record 'MQCLOSE ERR' with the error queue name. After any close failure the shutdown routine is started again from the top.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 442,
+          "end_line": 454,
+          "paragraph": "8000-TERMINATION"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 456,
+          "end_line": 477,
+          "paragraph": "5000-CLOSE-INPUT-QUEUE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 478,
+          "end_line": 499,
+          "paragraph": "5100-CLOSE-OUTPUT-QUEUE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 501,
+          "end_line": 523,
+          "paragraph": "5200-CLOSE-ERROR-QUEUE"
+        }
+      ],
+      "data_items": [
+        "REPLY-QUEUE-OPEN",
+        "RESP-QUEUE-OPEN",
+        "ERR-QUEUE-OPEN",
+        "MQ-APPL-RETURN-MESSAGE",
+        "MQ-APPL-QUEUE-NAME"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Defect candidates: the open flags are never reset, so restarting shutdown after a close failure retries the same close and can repeat indefinitely; a reply-queue close failure reports the input queue name (line 496); input/reply close failures are never reported to the error queue or job log; an error-queue close failure tries to write to the queue that failed to close. How should a port behave?"
+    },
+    {
+      "id": "BR-CODATE01-015",
+      "title": "Inconsistent queue manager connection handle",
+      "statement": "Queue opens use one connection handle field while gets, puts and closes use a different field. Both start at zero and the program never connects to a queue manager or sets either value.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 44,
+          "end_line": 44,
+          "paragraph": "WORKING-STORAGE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 104,
+          "end_line": 104,
+          "paragraph": "WORKING-STORAGE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 182,
+          "end_line": 182,
+          "paragraph": "2300-OPEN-INPUT-QUEUE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 301,
+          "end_line": 301,
+          "paragraph": "3000-GET-REQUEST"
+        }
+      ],
+      "data_items": [
+        "QMGR-HANDLE-CONN",
+        "MQ-HCONN"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "The program relies on the environment's implicit queue manager connection with a zero handle in two separate fields. The connection model under the transaction monitor is not shown in the export; confirm the target connection management (and that QMGR-NAME, set to spaces, means the default queue manager)."
+    },
+    {
+      "id": "BR-CODATE01-016",
+      "title": "Processed-message counter is uninitialised and unused",
+      "statement": "The program adds 1 to a 9-digit message counter after each successful get, but the counter has no starting value and is never reported.",
+      "kind": "reporting",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 54,
+          "end_line": 54,
+          "paragraph": "WORKING-STORAGE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 324,
+          "end_line": 324,
+          "paragraph": "3000-GET-REQUEST"
+        }
+      ],
+      "data_items": [
+        "MQ-MSG-COUNT"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "MQ-MSG-COUNT is uninitialised (no VALUE clause) and incremented without overflow handling; it has no observable output. Confirm it can be dropped or should become a metric."
+    }
+  ]
+}
