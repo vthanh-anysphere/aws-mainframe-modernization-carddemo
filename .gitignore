@@ -12,3 +12,5 @@ batch-app/markers/*
 /templates
 # <<< modernization kit
 __pycache__/
+/migrated/target/
+/migrated-out/
