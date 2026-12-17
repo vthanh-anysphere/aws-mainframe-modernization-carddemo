@@ -48,6 +48,12 @@ Java 21, Spring Boot 3.3, Maven, PostgreSQL 16 with Flyway (V1-V3), base package
 | BR-COBTUPDT-004 | descriptions stored padded to 50 characters |
 | BR-COBTUPDT-012 | after a failed OPEN the legacy program would read an unopened file (likely a loop); the Java logs `OPEN FILE NOT OK` and processes no records. Divergence recorded here; not measured |
 
+## Per-program notes
+Decisions, reproduced defects, unreproducible parts and assumptions for the online programs are in `notes/COTRTLIC.md`, `notes/COTRTUPC.md` and `notes/MQ.md`. The MQ code returns placeholder condition and reason codes only, because the CMQ* copybooks are not in the export.
+
+## Rule catalog corrections found while coding
+Corrected in `modernization/rules/programs/` (rules stay proposed): BR-COTRTUPC-018 (a changed code on the not-found prompt is looked up again, without the 2-digit conversion), BR-COACCT01-013 and BR-CODATE01-009 (every processed message is committed by the next loop pass), and the line citations in the BR-COACCT01-015 and BR-CODATE01-011 open questions. The other points in the per-program notes are nuances for the SME review and are not yet in the catalog.
+
 ## Assumptions
 - Tests run against an embedded PostgreSQL 16.4 (zonky) migrated by the same Flyway scripts; no H2.
 - Connection settings come from `SPRING_DATASOURCE_*`; in the target platform the password comes from the managed secret store and the service uses workload identity.

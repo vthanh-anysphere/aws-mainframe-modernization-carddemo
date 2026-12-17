@@ -453,7 +453,7 @@
     {
       "id": "BR-COACCT01-013",
       "title": "Commit per request: get, reply and error put share one unit of work",
-      "statement": "Gets, reply puts and error-queue puts are all done inside the current unit of work. A commit is issued at the top of each loop pass, before the next get, so each request is removed from the input queue and its reply released together. The last message processed is not explicitly committed by the program; it relies on the transaction ending. No explicit rollback is ever issued, including on error paths.",
+      "statement": "Gets, reply puts and error-queue puts are all done inside the current unit of work. A commit is issued at the top of each loop pass, before the next get, so each request is removed from the input queue and its reply released together. Every processed message is followed by another loop pass, which starts with a commit, because only an empty get ends the loop; only work on a fatal-error path is left to the end of the task. No explicit rollback is ever issued, including on error paths.",
       "kind": "routing",
       "source": [
         {
@@ -575,7 +575,7 @@
       ],
       "status": "proposed",
       "approved_by": null,
-      "open_question": "Successful opening of the input queue sets the flag named REPLY-QUEUE-OPEN (line 244), and the reply queue sets RESP-QUEUE-OPEN (line 278); naming is crossed but close logic uses them consistently. The MQOO-* open option values come from CMQV, which is not in the export."
+      "open_question": "Successful opening of the input queue sets the flag named REPLY-QUEUE-OPEN (line 245), and the reply queue sets RESP-QUEUE-OPEN (line 279); naming is crossed but close logic uses them consistently. The MQOO-* open option values come from CMQV, which is not in the export."
     },
     {
       "id": "BR-COACCT01-016",

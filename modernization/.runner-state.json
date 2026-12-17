@@ -28,13 +28,26 @@
     "poc": {
       "phases": {
         "3-rules": {
-          "status": "approved",
-          "at": "2026-12-17T17:36:18.338Z",
+          "at": "2026-12-17T17:49:53.397Z",
           "runtime": "ide",
-          "outputs_hash": "c5540825cfad0948",
+          "history": [
+            {
+              "event": "approval-cleared",
+              "approved_by": "Cursor cloud agent bc-43fde85c",
+              "approved_at": "2026-12-17T17:36:25.034Z",
+              "note": "31 of 132 rules approved (only rules with no open question); 101 stay proposed for the SME",
+              "delegated_by": "Vinny Thanh, repo owner",
+              "approved_via": "agent (CURSOR_AGENT)",
+              "cleared_at": "2026-12-17T17:49:53.397Z",
+              "runtime": "ide",
+              "reason": "gate re-run: awaiting-approval"
+            }
+          ],
+          "status": "approved",
+          "outputs_hash": "9226c9a997481ead",
           "approved_by": "Cursor cloud agent bc-43fde85c",
-          "note": "31 of 132 rules approved (only rules with no open question); 101 stay proposed for the SME",
-          "approved_at": "2026-12-17T17:36:25.034Z",
+          "note": "Re-approval after phase 6 corrected 5 proposed rules (BR-COTRTUPC-018, BR-COACCT01-013/-015, BR-CODATE01-009/-011); approved set unchanged (31)",
+          "approved_at": "2026-12-17T17:49:53.672Z",
           "delegated_by": "Vinny Thanh, repo owner",
           "approved_via": "agent (CURSOR_AGENT)"
         },
@@ -79,8 +92,8 @@
           "approved_via": "agent (CURSOR_AGENT)"
         },
         "6-generate": {
-          "status": "in-progress",
-          "at": "2026-12-17T17:39:31.464Z",
+          "status": "passed",
+          "at": "2026-12-17T17:50:02.501Z",
           "runtime": "ide"
         }
       },

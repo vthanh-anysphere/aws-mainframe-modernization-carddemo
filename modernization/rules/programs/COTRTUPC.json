@@ -660,7 +660,7 @@
     {
       "id": "BR-COTRTUPC-018",
       "title": "Typing a different code on the 'not found' screen starts a new-record edit without a lookup",
-      "statement": "On the 'not found' prompt, if the user types a different valid type code and presses Enter, no new lookup is done. The new code is treated as changed data for a new record, the description is checked as required ('Transaction Desc must be supplied.'), and the screen moves to editing with the type code locked. Once a valid description is entered and saved, the program updates the record if that code already exists, or inserts it if not.",
+      "statement": "On the 'not found' prompt, if the user types a different type code and presses Enter, the new code is stored first (paragraph 1150) and then compared with itself (paragraph 1200), so the 'same key' test is always true: the screen goes back to 'not fetched' and the new code is looked up again. That lookup skips the 2-digit conversion of BR-COTRTUPC-012, so typing '2' searches for '2 ' and, if the user then adds it with F5 and saves, inserts type '2 '.",
       "kind": "routing",
       "source": [
         {
@@ -680,6 +680,18 @@
           "start_line": 1449,
           "end_line": 1449,
           "paragraph": "9000-READ-TRANTYPE"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+          "start_line": 652,
+          "end_line": 673,
+          "paragraph": "1150-STORE-MAP-IN-NEW"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+          "start_line": 698,
+          "end_line": 707,
+          "paragraph": "1200-EDIT-MAP-INPUTS"
         }
       ],
       "data_items": [
@@ -691,7 +703,7 @@
       ],
       "status": "proposed",
       "approved_by": null,
-      "open_question": "This looks unintended: the second code is never looked up, so saving can overwrite the description of an existing transaction type the user never saw. Must parity keep this path, or should a changed code always trigger a new lookup?"
+      "open_question": "Corrected in phase 6 (the first extraction said no lookup happens). Is looking up the raw, unconverted code on this path intended? It lets a one-digit code such as '2 ' be stored, which the search screen would otherwise convert to '02'."
     },
     {
       "id": "BR-COTRTUPC-019",
