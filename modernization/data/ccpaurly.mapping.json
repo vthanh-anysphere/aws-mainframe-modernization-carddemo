@@ -1,0 +1,102 @@
+{
+  "schema": "copybook-mapping/v1",
+  "copybook": "/agent/repos/aws-mainframe-modernization-carddemo/app/app-authorization-ims-db2-mq/cpy/CCPAURLY.cpy",
+  "table": "ccpaurly",
+  "record_length_bytes": 57,
+  "groups": [],
+  "fields": [
+    {
+      "cobol_name": "PA-RL-CARD-NUM",
+      "level": 5,
+      "picture": "X(16)",
+      "source_line": 19,
+      "byte_offset": 0,
+      "byte_length": 16,
+      "column": "pa_rl_card_num",
+      "sql_type": "VARCHAR(16)",
+      "java_field": "paRlCardNum",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-RL-TRANSACTION-ID",
+      "level": 5,
+      "picture": "X(15)",
+      "source_line": 20,
+      "byte_offset": 16,
+      "byte_length": 15,
+      "column": "pa_rl_transaction_id",
+      "sql_type": "VARCHAR(15)",
+      "java_field": "paRlTransactionId",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-RL-AUTH-ID-CODE",
+      "level": 5,
+      "picture": "X(06)",
+      "source_line": 21,
+      "byte_offset": 31,
+      "byte_length": 6,
+      "column": "pa_rl_auth_id_code",
+      "sql_type": "CHAR(6)",
+      "java_field": "paRlAuthIdCode",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-RL-AUTH-RESP-CODE",
+      "level": 5,
+      "picture": "X(02)",
+      "source_line": 22,
+      "byte_offset": 37,
+      "byte_length": 2,
+      "column": "pa_rl_auth_resp_code",
+      "sql_type": "CHAR(2)",
+      "java_field": "paRlAuthRespCode",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-RL-AUTH-RESP-REASON",
+      "level": 5,
+      "picture": "X(04)",
+      "source_line": 23,
+      "byte_offset": 39,
+      "byte_length": 4,
+      "column": "pa_rl_auth_resp_reason",
+      "sql_type": "CHAR(4)",
+      "java_field": "paRlAuthRespReason",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-RL-APPROVED-AMT",
+      "level": 5,
+      "picture": "+9(10).99",
+      "source_line": 24,
+      "byte_offset": 43,
+      "byte_length": 14,
+      "column": "pa_rl_approved_amt",
+      "sql_type": "VARCHAR(14)",
+      "java_field": "paRlApprovedAmt",
+      "java_type": "String",
+      "conversion": "edited picture: presentation format, usually not stored",
+      "notes": [
+        "edited PIC in a record layout: confirm it is really persisted"
+      ],
+      "conditions": []
+    }
+  ],
+  "status": "DRAFT - requires data-owner review"
+}

@@ -1,0 +1,244 @@
+{
+  "copybooks": [
+    {
+      "copybook": "CCPAUERY",
+      "fields": 11,
+      "record_length_bytes": 122,
+      "flagged_for_review": 2
+    },
+    {
+      "copybook": "CCPAURLY",
+      "fields": 6,
+      "record_length_bytes": 57,
+      "flagged_for_review": 1
+    },
+    {
+      "copybook": "CCPAURQY",
+      "fields": 18,
+      "record_length_bytes": 153,
+      "flagged_for_review": 3
+    },
+    {
+      "copybook": "CIPAUDTY",
+      "fields": 27,
+      "record_length_bytes": 200,
+      "flagged_for_review": 7
+    },
+    {
+      "copybook": "CIPAUSMY",
+      "fields": 12,
+      "record_length_bytes": 100,
+      "flagged_for_review": 2
+    },
+    {
+      "copybook": "COADM02Y",
+      "fields": 4,
+      "record_length_bytes": 317,
+      "flagged_for_review": 4
+    },
+    {
+      "copybook": "COCOM01Y",
+      "fields": 16,
+      "record_length_bytes": 160,
+      "flagged_for_review": 5
+    },
+    {
+      "copybook": "CODATECN",
+      "fields": 25,
+      "record_length_bytes": 160,
+      "flagged_for_review": 2
+    },
+    {
+      "copybook": "COMEN02Y",
+      "fields": 5,
+      "record_length_bytes": 554,
+      "flagged_for_review": 5
+    },
+    {
+      "copybook": "COSTM01",
+      "fields": 13,
+      "record_length_bytes": 350,
+      "flagged_for_review": 2
+    },
+    {
+      "copybook": "COTTL01Y",
+      "fields": 3,
+      "record_length_bytes": 120,
+      "flagged_for_review": 0
+    },
+    {
+      "copybook": "CSDAT01Y",
+      "fields": 22,
+      "record_length_bytes": 58,
+      "flagged_for_review": 22
+    },
+    {
+      "copybook": "CSDB2RPY",
+      "fields": 0,
+      "record_length_bytes": 0,
+      "flagged_for_review": 0
+    },
+    {
+      "copybook": "CSDB2RWY",
+      "fields": 10,
+      "record_length_bytes": 817,
+      "flagged_for_review": 4
+    },
+    {
+      "copybook": "CSLKPCDY",
+      "fields": 4,
+      "record_length_bytes": 12,
+      "flagged_for_review": 3
+    },
+    {
+      "copybook": "CSMSG01Y",
+      "fields": 2,
+      "record_length_bytes": 100,
+      "flagged_for_review": 0
+    },
+    {
+      "copybook": "CSMSG02Y",
+      "fields": 4,
+      "record_length_bytes": 134,
+      "flagged_for_review": 0
+    },
+    {
+      "copybook": "CSSETATY",
+      "fields": 0,
+      "record_length_bytes": 0,
+      "flagged_for_review": 0
+    },
+    {
+      "copybook": "CSSTRPFY",
+      "fields": 0,
+      "record_length_bytes": 0,
+      "flagged_for_review": 0
+    },
+    {
+      "copybook": "CSUSR01Y",
+      "fields": 6,
+      "record_length_bytes": 80,
+      "flagged_for_review": 0
+    },
+    {
+      "copybook": "CSUTLDPY",
+      "fields": 0,
+      "record_length_bytes": 0,
+      "flagged_for_review": 0
+    },
+    {
+      "copybook": "CSUTLDWY",
+      "fields": 25,
+      "record_length_bytes": 115,
+      "flagged_for_review": 14
+    },
+    {
+      "copybook": "CUSTREC",
+      "fields": 18,
+      "record_length_bytes": 500,
+      "flagged_for_review": 3
+    },
+    {
+      "copybook": "CVACT01Y",
+      "fields": 12,
+      "record_length_bytes": 300,
+      "flagged_for_review": 1
+    },
+    {
+      "copybook": "CVACT02Y",
+      "fields": 6,
+      "record_length_bytes": 150,
+      "flagged_for_review": 2
+    },
+    {
+      "copybook": "CVACT03Y",
+      "fields": 3,
+      "record_length_bytes": 50,
+      "flagged_for_review": 2
+    },
+    {
+      "copybook": "CVCRD01Y",
+      "fields": 12,
+      "record_length_bytes": 213,
+      "flagged_for_review": 5
+    },
+    {
+      "copybook": "CVCUS01Y",
+      "fields": 18,
+      "record_length_bytes": 500,
+      "flagged_for_review": 3
+    },
+    {
+      "copybook": "CVEXPORT",
+      "fields": 58,
+      "record_length_bytes": 2711,
+      "flagged_for_review": 13
+    },
+    {
+      "copybook": "CVTRA01Y",
+      "fields": 4,
+      "record_length_bytes": 50,
+      "flagged_for_review": 2
+    },
+    {
+      "copybook": "CVTRA02Y",
+      "fields": 4,
+      "record_length_bytes": 50,
+      "flagged_for_review": 1
+    },
+    {
+      "copybook": "CVTRA03Y",
+      "fields": 2,
+      "record_length_bytes": 60,
+      "flagged_for_review": 0
+    },
+    {
+      "copybook": "CVTRA04Y",
+      "fields": 3,
+      "record_length_bytes": 60,
+      "flagged_for_review": 1
+    },
+    {
+      "copybook": "CVTRA05Y",
+      "fields": 13,
+      "record_length_bytes": 350,
+      "flagged_for_review": 2
+    },
+    {
+      "copybook": "CVTRA06Y",
+      "fields": 13,
+      "record_length_bytes": 350,
+      "flagged_for_review": 2
+    },
+    {
+      "copybook": "CVTRA07Y",
+      "fields": 17,
+      "record_length_bytes": 812,
+      "flagged_for_review": 5
+    },
+    {
+      "copybook": "IMSFUNCS",
+      "fields": 10,
+      "record_length_bytes": 40,
+      "flagged_for_review": 0
+    },
+    {
+      "copybook": "PADFLPCB",
+      "fields": 8,
+      "record_length_bytes": 291,
+      "flagged_for_review": 0
+    },
+    {
+      "copybook": "PASFLPCB",
+      "fields": 8,
+      "record_length_bytes": 136,
+      "flagged_for_review": 0
+    },
+    {
+      "copybook": "PAUTBPCB",
+      "fields": 8,
+      "record_length_bytes": 291,
+      "flagged_for_review": 0
+    }
+  ]
+}
