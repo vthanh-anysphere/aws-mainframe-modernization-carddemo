@@ -1,0 +1,475 @@
+{
+  "schema": "copybook-mapping/v1",
+  "copybook": "/workspace/app/app-authorization-ims-db2-mq/cpy/CIPAUDTY.cpy",
+  "table": "cipaudty",
+  "record_length_bytes": 200,
+  "groups": [
+    {
+      "level": 5,
+      "name": "PA-AUTHORIZATION-KEY",
+      "line": 19,
+      "redefines": null,
+      "occurs": null
+    }
+  ],
+  "fields": [
+    {
+      "cobol_name": "PA-AUTH-DATE-9C",
+      "level": 10,
+      "picture": "S9(05)",
+      "source_line": 20,
+      "byte_offset": 0,
+      "byte_length": 3,
+      "column": "pa_auth_date_9c",
+      "sql_type": "INTEGER",
+      "java_field": "paAuthDate9c",
+      "java_type": "int",
+      "conversion": "packed decimal on legacy files",
+      "notes": [
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-AUTH-TIME-9C",
+      "level": 10,
+      "picture": "S9(09)",
+      "source_line": 21,
+      "byte_offset": 3,
+      "byte_length": 5,
+      "column": "pa_auth_time_9c",
+      "sql_type": "INTEGER",
+      "java_field": "paAuthTime9c",
+      "java_type": "int",
+      "conversion": "packed decimal on legacy files",
+      "notes": [
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-AUTH-ORIG-DATE",
+      "level": 5,
+      "picture": "X(06)",
+      "source_line": 22,
+      "byte_offset": 8,
+      "byte_length": 6,
+      "column": "pa_auth_orig_date",
+      "sql_type": "CHAR(6)",
+      "java_field": "paAuthOrigDate",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-AUTH-ORIG-TIME",
+      "level": 5,
+      "picture": "X(06)",
+      "source_line": 23,
+      "byte_offset": 14,
+      "byte_length": 6,
+      "column": "pa_auth_orig_time",
+      "sql_type": "CHAR(6)",
+      "java_field": "paAuthOrigTime",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-CARD-NUM",
+      "level": 5,
+      "picture": "X(16)",
+      "source_line": 24,
+      "byte_offset": 20,
+      "byte_length": 16,
+      "column": "pa_card_num",
+      "sql_type": "VARCHAR(16)",
+      "java_field": "paCardNum",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-AUTH-TYPE",
+      "level": 5,
+      "picture": "X(04)",
+      "source_line": 25,
+      "byte_offset": 36,
+      "byte_length": 4,
+      "column": "pa_auth_type",
+      "sql_type": "CHAR(4)",
+      "java_field": "paAuthType",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-CARD-EXPIRY-DATE",
+      "level": 5,
+      "picture": "X(04)",
+      "source_line": 26,
+      "byte_offset": 40,
+      "byte_length": 4,
+      "column": "pa_card_expiry_date",
+      "sql_type": "CHAR(4)",
+      "java_field": "paCardExpiryDate",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-MESSAGE-TYPE",
+      "level": 5,
+      "picture": "X(06)",
+      "source_line": 27,
+      "byte_offset": 44,
+      "byte_length": 6,
+      "column": "pa_message_type",
+      "sql_type": "CHAR(6)",
+      "java_field": "paMessageType",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-MESSAGE-SOURCE",
+      "level": 5,
+      "picture": "X(06)",
+      "source_line": 28,
+      "byte_offset": 50,
+      "byte_length": 6,
+      "column": "pa_message_source",
+      "sql_type": "CHAR(6)",
+      "java_field": "paMessageSource",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-AUTH-ID-CODE",
+      "level": 5,
+      "picture": "X(06)",
+      "source_line": 29,
+      "byte_offset": 56,
+      "byte_length": 6,
+      "column": "pa_auth_id_code",
+      "sql_type": "CHAR(6)",
+      "java_field": "paAuthIdCode",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-AUTH-RESP-CODE",
+      "level": 5,
+      "picture": "X(02)",
+      "source_line": 30,
+      "byte_offset": 62,
+      "byte_length": 2,
+      "column": "pa_auth_resp_code",
+      "sql_type": "CHAR(2)",
+      "java_field": "paAuthRespCode",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [
+        "88-levels present: candidate CHECK constraint / Java enum"
+      ],
+      "conditions": [
+        {
+          "name": "PA-AUTH-APPROVED",
+          "values": "'00'",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "cobol_name": "PA-AUTH-RESP-REASON",
+      "level": 5,
+      "picture": "X(04)",
+      "source_line": 32,
+      "byte_offset": 64,
+      "byte_length": 4,
+      "column": "pa_auth_resp_reason",
+      "sql_type": "CHAR(4)",
+      "java_field": "paAuthRespReason",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-PROCESSING-CODE",
+      "level": 5,
+      "picture": "9(06)",
+      "source_line": 33,
+      "byte_offset": 68,
+      "byte_length": 6,
+      "column": "pa_processing_code",
+      "sql_type": "INTEGER",
+      "java_field": "paProcessingCode",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-TRANSACTION-AMT",
+      "level": 5,
+      "picture": "S9(10)V99",
+      "source_line": 34,
+      "byte_offset": 74,
+      "byte_length": 7,
+      "column": "pa_transaction_amt",
+      "sql_type": "NUMERIC(12,2)",
+      "java_field": "paTransactionAmt",
+      "java_type": "java.math.BigDecimal",
+      "conversion": "implied decimal: scale 2; packed decimal (COMP-3) on legacy files; BigDecimal only, never float/double",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-APPROVED-AMT",
+      "level": 5,
+      "picture": "S9(10)V99",
+      "source_line": 35,
+      "byte_offset": 81,
+      "byte_length": 7,
+      "column": "pa_approved_amt",
+      "sql_type": "NUMERIC(12,2)",
+      "java_field": "paApprovedAmt",
+      "java_type": "java.math.BigDecimal",
+      "conversion": "implied decimal: scale 2; packed decimal (COMP-3) on legacy files; BigDecimal only, never float/double",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-MERCHANT-CATAGORY-CODE",
+      "level": 5,
+      "picture": "X(04)",
+      "source_line": 36,
+      "byte_offset": 88,
+      "byte_length": 4,
+      "column": "pa_merchant_catagory_code",
+      "sql_type": "CHAR(4)",
+      "java_field": "paMerchantCatagoryCode",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-ACQR-COUNTRY-CODE",
+      "level": 5,
+      "picture": "X(03)",
+      "source_line": 37,
+      "byte_offset": 92,
+      "byte_length": 3,
+      "column": "pa_acqr_country_code",
+      "sql_type": "CHAR(3)",
+      "java_field": "paAcqrCountryCode",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-POS-ENTRY-MODE",
+      "level": 5,
+      "picture": "9(02)",
+      "source_line": 38,
+      "byte_offset": 95,
+      "byte_length": 2,
+      "column": "pa_pos_entry_mode",
+      "sql_type": "INTEGER",
+      "java_field": "paPosEntryMode",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-MERCHANT-ID",
+      "level": 5,
+      "picture": "X(15)",
+      "source_line": 39,
+      "byte_offset": 97,
+      "byte_length": 15,
+      "column": "pa_merchant_id",
+      "sql_type": "VARCHAR(15)",
+      "java_field": "paMerchantId",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-MERCHANT-NAME",
+      "level": 5,
+      "picture": "X(22)",
+      "source_line": 40,
+      "byte_offset": 112,
+      "byte_length": 22,
+      "column": "pa_merchant_name",
+      "sql_type": "VARCHAR(22)",
+      "java_field": "paMerchantName",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-MERCHANT-CITY",
+      "level": 5,
+      "picture": "X(13)",
+      "source_line": 41,
+      "byte_offset": 134,
+      "byte_length": 13,
+      "column": "pa_merchant_city",
+      "sql_type": "VARCHAR(13)",
+      "java_field": "paMerchantCity",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-MERCHANT-STATE",
+      "level": 5,
+      "picture": "X(02)",
+      "source_line": 42,
+      "byte_offset": 147,
+      "byte_length": 2,
+      "column": "pa_merchant_state",
+      "sql_type": "CHAR(2)",
+      "java_field": "paMerchantState",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-MERCHANT-ZIP",
+      "level": 5,
+      "picture": "X(09)",
+      "source_line": 43,
+      "byte_offset": 149,
+      "byte_length": 9,
+      "column": "pa_merchant_zip",
+      "sql_type": "VARCHAR(9)",
+      "java_field": "paMerchantZip",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-TRANSACTION-ID",
+      "level": 5,
+      "picture": "X(15)",
+      "source_line": 44,
+      "byte_offset": 158,
+      "byte_length": 15,
+      "column": "pa_transaction_id",
+      "sql_type": "VARCHAR(15)",
+      "java_field": "paTransactionId",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "PA-MATCH-STATUS",
+      "level": 5,
+      "picture": "X(01)",
+      "source_line": 45,
+      "byte_offset": 173,
+      "byte_length": 1,
+      "column": "pa_match_status",
+      "sql_type": "CHAR(1)",
+      "java_field": "paMatchStatus",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [
+        "88-levels present: candidate CHECK constraint / Java enum"
+      ],
+      "conditions": [
+        {
+          "name": "PA-MATCH-PENDING",
+          "values": "'P'",
+          "line": 46
+        },
+        {
+          "name": "PA-MATCH-AUTH-DECLINED",
+          "values": "'D'",
+          "line": 47
+        },
+        {
+          "name": "PA-MATCH-PENDING-EXPIRED",
+          "values": "'E'",
+          "line": 48
+        },
+        {
+          "name": "PA-MATCHED-WITH-TRAN",
+          "values": "'M'",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "cobol_name": "PA-AUTH-FRAUD",
+      "level": 5,
+      "picture": "X(01)",
+      "source_line": 50,
+      "byte_offset": 174,
+      "byte_length": 1,
+      "column": "pa_auth_fraud",
+      "sql_type": "CHAR(1)",
+      "java_field": "paAuthFraud",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [
+        "88-levels present: candidate CHECK constraint / Java enum"
+      ],
+      "conditions": [
+        {
+          "name": "PA-FRAUD-CONFIRMED",
+          "values": "'F'",
+          "line": 51
+        },
+        {
+          "name": "PA-FRAUD-REMOVED",
+          "values": "'R'",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "cobol_name": "PA-FRAUD-RPT-DATE",
+      "level": 5,
+      "picture": "X(08)",
+      "source_line": 53,
+      "byte_offset": 175,
+      "byte_length": 8,
+      "column": "pa_fraud_rpt_date",
+      "sql_type": "CHAR(8)",
+      "java_field": "paFraudRptDate",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    }
+  ],
+  "status": "DRAFT - requires data-owner review"
+}

@@ -1,0 +1,239 @@
+{
+  "schema": "copybook-mapping/v1",
+  "copybook": "/workspace/app/app-authorization-ims-db2-mq/cpy/CCPAUERY.cpy",
+  "table": "ccpauery",
+  "record_length_bytes": 122,
+  "groups": [
+    {
+      "level": 1,
+      "name": "ERROR-LOG-RECORD",
+      "line": 19,
+      "redefines": null,
+      "occurs": null
+    }
+  ],
+  "fields": [
+    {
+      "cobol_name": "ERR-DATE",
+      "level": 5,
+      "picture": "X(06)",
+      "source_line": 20,
+      "byte_offset": 0,
+      "byte_length": 6,
+      "column": "err_date",
+      "sql_type": "CHAR(6)",
+      "java_field": "errDate",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "ERR-TIME",
+      "level": 5,
+      "picture": "X(06)",
+      "source_line": 21,
+      "byte_offset": 6,
+      "byte_length": 6,
+      "column": "err_time",
+      "sql_type": "CHAR(6)",
+      "java_field": "errTime",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "ERR-APPLICATION",
+      "level": 5,
+      "picture": "X(08)",
+      "source_line": 22,
+      "byte_offset": 12,
+      "byte_length": 8,
+      "column": "err_application",
+      "sql_type": "CHAR(8)",
+      "java_field": "errApplication",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "ERR-PROGRAM",
+      "level": 5,
+      "picture": "X(08)",
+      "source_line": 23,
+      "byte_offset": 20,
+      "byte_length": 8,
+      "column": "err_program",
+      "sql_type": "CHAR(8)",
+      "java_field": "errProgram",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "ERR-LOCATION",
+      "level": 5,
+      "picture": "X(04)",
+      "source_line": 24,
+      "byte_offset": 28,
+      "byte_length": 4,
+      "column": "err_location",
+      "sql_type": "CHAR(4)",
+      "java_field": "errLocation",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "ERR-LEVEL",
+      "level": 5,
+      "picture": "X(01)",
+      "source_line": 25,
+      "byte_offset": 32,
+      "byte_length": 1,
+      "column": "err_level",
+      "sql_type": "CHAR(1)",
+      "java_field": "errLevel",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [
+        "88-levels present: candidate CHECK constraint / Java enum"
+      ],
+      "conditions": [
+        {
+          "name": "ERR-LOG",
+          "values": "'L'",
+          "line": 26
+        },
+        {
+          "name": "ERR-INFO",
+          "values": "'I'",
+          "line": 27
+        },
+        {
+          "name": "ERR-WARNING",
+          "values": "'W'",
+          "line": 28
+        },
+        {
+          "name": "ERR-CRITICAL",
+          "values": "'C'",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "cobol_name": "ERR-SUBSYSTEM",
+      "level": 5,
+      "picture": "X(01)",
+      "source_line": 30,
+      "byte_offset": 33,
+      "byte_length": 1,
+      "column": "err_subsystem",
+      "sql_type": "CHAR(1)",
+      "java_field": "errSubsystem",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [
+        "88-levels present: candidate CHECK constraint / Java enum"
+      ],
+      "conditions": [
+        {
+          "name": "ERR-APP",
+          "values": "'A'",
+          "line": 31
+        },
+        {
+          "name": "ERR-CICS",
+          "values": "'C'",
+          "line": 32
+        },
+        {
+          "name": "ERR-IMS",
+          "values": "'I'",
+          "line": 33
+        },
+        {
+          "name": "ERR-DB2",
+          "values": "'D'",
+          "line": 34
+        },
+        {
+          "name": "ERR-MQ",
+          "values": "'M'",
+          "line": 35
+        },
+        {
+          "name": "ERR-FILE",
+          "values": "'F'",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "cobol_name": "ERR-CODE-1",
+      "level": 5,
+      "picture": "X(09)",
+      "source_line": 37,
+      "byte_offset": 34,
+      "byte_length": 9,
+      "column": "err_code_1",
+      "sql_type": "VARCHAR(9)",
+      "java_field": "errCode1",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "ERR-CODE-2",
+      "level": 5,
+      "picture": "X(09)",
+      "source_line": 38,
+      "byte_offset": 43,
+      "byte_length": 9,
+      "column": "err_code_2",
+      "sql_type": "VARCHAR(9)",
+      "java_field": "errCode2",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "ERR-MESSAGE",
+      "level": 5,
+      "picture": "X(50)",
+      "source_line": 39,
+      "byte_offset": 52,
+      "byte_length": 50,
+      "column": "err_message",
+      "sql_type": "VARCHAR(50)",
+      "java_field": "errMessage",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "ERR-EVENT-KEY",
+      "level": 5,
+      "picture": "X(20)",
+      "source_line": 40,
+      "byte_offset": 102,
+      "byte_length": 20,
+      "column": "err_event_key",
+      "sql_type": "VARCHAR(20)",
+      "java_field": "errEventKey",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    }
+  ],
+  "status": "DRAFT - requires data-owner review"
+}

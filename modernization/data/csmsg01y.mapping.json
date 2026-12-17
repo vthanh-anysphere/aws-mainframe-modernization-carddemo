@@ -1,0 +1,48 @@
+{
+  "schema": "copybook-mapping/v1",
+  "copybook": "/workspace/app/cpy/CSMSG01Y.cpy",
+  "table": "csmsg01y",
+  "record_length_bytes": 100,
+  "groups": [
+    {
+      "level": 1,
+      "name": "CCDA-COMMON-MESSAGES",
+      "line": 17,
+      "redefines": null,
+      "occurs": null
+    }
+  ],
+  "fields": [
+    {
+      "cobol_name": "CCDA-MSG-THANK-YOU",
+      "level": 5,
+      "picture": "X(50)",
+      "source_line": 18,
+      "byte_offset": 0,
+      "byte_length": 50,
+      "column": "ccda_msg_thank_you",
+      "sql_type": "VARCHAR(50)",
+      "java_field": "ccdaMsgThankYou",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CCDA-MSG-INVALID-KEY",
+      "level": 5,
+      "picture": "X(50)",
+      "source_line": 20,
+      "byte_offset": 50,
+      "byte_length": 50,
+      "column": "ccda_msg_invalid_key",
+      "sql_type": "VARCHAR(50)",
+      "java_field": "ccdaMsgInvalidKey",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    }
+  ],
+  "status": "DRAFT - requires data-owner review"
+}

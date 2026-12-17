@@ -1,0 +1,9 @@
+{
+  "schema": "copybook-mapping/v1",
+  "copybook": "/workspace/app/cpy/CSSETATY.cpy",
+  "table": "cssetaty",
+  "record_length_bytes": 0,
+  "groups": [],
+  "fields": [],
+  "status": "DRAFT - requires data-owner review"
+}

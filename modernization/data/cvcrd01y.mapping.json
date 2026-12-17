@@ -1,0 +1,305 @@
+{
+  "schema": "copybook-mapping/v1",
+  "copybook": "/workspace/app/cpy/CVCRD01Y.cpy",
+  "table": "cvcrd01y",
+  "record_length_bytes": 213,
+  "groups": [
+    {
+      "level": 1,
+      "name": "CC-WORK-AREAS",
+      "line": 1,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 5,
+      "name": "CC-WORK-AREA",
+      "line": 2,
+      "redefines": null,
+      "occurs": null
+    }
+  ],
+  "fields": [
+    {
+      "cobol_name": "CCARD-AID",
+      "level": 10,
+      "picture": "X(5)",
+      "source_line": 3,
+      "byte_offset": 0,
+      "byte_length": 5,
+      "column": "ccard_aid",
+      "sql_type": "CHAR(5)",
+      "java_field": "ccardAid",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [
+        "88-levels present: candidate CHECK constraint / Java enum"
+      ],
+      "conditions": [
+        {
+          "name": "CCARD-AID-ENTER",
+          "values": "'ENTER'",
+          "line": 4
+        },
+        {
+          "name": "CCARD-AID-CLEAR",
+          "values": "'CLEAR'",
+          "line": 5
+        },
+        {
+          "name": "CCARD-AID-PA1",
+          "values": "'PA1  '",
+          "line": 6
+        },
+        {
+          "name": "CCARD-AID-PA2",
+          "values": "'PA2  '",
+          "line": 7
+        },
+        {
+          "name": "CCARD-AID-PFK01",
+          "values": "'PFK01'",
+          "line": 8
+        },
+        {
+          "name": "CCARD-AID-PFK02",
+          "values": "'PFK02'",
+          "line": 9
+        },
+        {
+          "name": "CCARD-AID-PFK03",
+          "values": "'PFK03'",
+          "line": 10
+        },
+        {
+          "name": "CCARD-AID-PFK04",
+          "values": "'PFK04'",
+          "line": 11
+        },
+        {
+          "name": "CCARD-AID-PFK05",
+          "values": "'PFK05'",
+          "line": 12
+        },
+        {
+          "name": "CCARD-AID-PFK06",
+          "values": "'PFK06'",
+          "line": 13
+        },
+        {
+          "name": "CCARD-AID-PFK07",
+          "values": "'PFK07'",
+          "line": 14
+        },
+        {
+          "name": "CCARD-AID-PFK08",
+          "values": "'PFK08'",
+          "line": 15
+        },
+        {
+          "name": "CCARD-AID-PFK09",
+          "values": "'PFK09'",
+          "line": 16
+        },
+        {
+          "name": "CCARD-AID-PFK10",
+          "values": "'PFK10'",
+          "line": 17
+        },
+        {
+          "name": "CCARD-AID-PFK11",
+          "values": "'PFK11'",
+          "line": 18
+        },
+        {
+          "name": "CCARD-AID-PFK12",
+          "values": "'PFK12'",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "cobol_name": "CCARD-NEXT-PROG",
+      "level": 10,
+      "picture": "X(8)",
+      "source_line": 21,
+      "byte_offset": 5,
+      "byte_length": 8,
+      "column": "ccard_next_prog",
+      "sql_type": "CHAR(8)",
+      "java_field": "ccardNextProg",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CCARD-NEXT-MAPSET",
+      "level": 10,
+      "picture": "X(7)",
+      "source_line": 23,
+      "byte_offset": 13,
+      "byte_length": 7,
+      "column": "ccard_next_mapset",
+      "sql_type": "CHAR(7)",
+      "java_field": "ccardNextMapset",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CCARD-NEXT-MAP",
+      "level": 10,
+      "picture": "X(7)",
+      "source_line": 24,
+      "byte_offset": 20,
+      "byte_length": 7,
+      "column": "ccard_next_map",
+      "sql_type": "CHAR(7)",
+      "java_field": "ccardNextMap",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CCARD-ERROR-MSG",
+      "level": 10,
+      "picture": "X(75)",
+      "source_line": 28,
+      "byte_offset": 27,
+      "byte_length": 75,
+      "column": "ccard_error_msg",
+      "sql_type": "VARCHAR(75)",
+      "java_field": "ccardErrorMsg",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CCARD-RETURN-MSG",
+      "level": 10,
+      "picture": "X(75)",
+      "source_line": 29,
+      "byte_offset": 102,
+      "byte_length": 75,
+      "column": "ccard_return_msg",
+      "sql_type": "VARCHAR(75)",
+      "java_field": "ccardReturnMsg",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [
+        "88-levels present: candidate CHECK constraint / Java enum"
+      ],
+      "conditions": [
+        {
+          "name": "CCARD-RETURN-MSG-OFF",
+          "values": "LOW-VALUES",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "cobol_name": "CC-ACCT-ID",
+      "level": 10,
+      "picture": "X(11)",
+      "source_line": 34,
+      "byte_offset": 177,
+      "byte_length": 11,
+      "column": "cc_acct_id",
+      "sql_type": "VARCHAR(11)",
+      "java_field": "ccAcctId",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CC-ACCT-ID-N",
+      "level": 10,
+      "picture": "9(11)",
+      "source_line": 36,
+      "byte_offset": 188,
+      "byte_length": 11,
+      "column": "cc_acct_id_n",
+      "sql_type": "BIGINT",
+      "java_field": "ccAcctIdN",
+      "java_type": "long",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "REDEFINES CC-ACCT-ID: alternate view of the same bytes; choose one representation or a discriminator column"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CC-CARD-NUM",
+      "level": 10,
+      "picture": "X(16)",
+      "source_line": 37,
+      "byte_offset": 188,
+      "byte_length": 16,
+      "column": "cc_card_num",
+      "sql_type": "VARCHAR(16)",
+      "java_field": "ccCardNum",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CC-CARD-NUM-N",
+      "level": 10,
+      "picture": "9(16)",
+      "source_line": 39,
+      "byte_offset": 204,
+      "byte_length": 16,
+      "column": "cc_card_num_n",
+      "sql_type": "BIGINT",
+      "java_field": "ccCardNumN",
+      "java_type": "long",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "REDEFINES CC-CARD-NUM: alternate view of the same bytes; choose one representation or a discriminator column"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CC-CUST-ID",
+      "level": 10,
+      "picture": "X(09)",
+      "source_line": 40,
+      "byte_offset": 204,
+      "byte_length": 9,
+      "column": "cc_cust_id",
+      "sql_type": "VARCHAR(9)",
+      "java_field": "ccCustId",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CC-CUST-ID-N",
+      "level": 10,
+      "picture": "9(9)",
+      "source_line": 42,
+      "byte_offset": 213,
+      "byte_length": 9,
+      "column": "cc_cust_id_n",
+      "sql_type": "INTEGER",
+      "java_field": "ccCustIdN",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "REDEFINES CC-CUST-ID: alternate view of the same bytes; choose one representation or a discriminator column"
+      ],
+      "conditions": []
+    }
+  ],
+  "status": "DRAFT - requires data-owner review"
+}

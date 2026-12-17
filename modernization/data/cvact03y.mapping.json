@@ -1,0 +1,67 @@
+{
+  "schema": "copybook-mapping/v1",
+  "copybook": "/workspace/app/cpy/CVACT03Y.cpy",
+  "table": "cvact03y",
+  "record_length_bytes": 50,
+  "groups": [
+    {
+      "level": 1,
+      "name": "CARD-XREF-RECORD",
+      "line": 4,
+      "redefines": null,
+      "occurs": null
+    }
+  ],
+  "fields": [
+    {
+      "cobol_name": "XREF-CARD-NUM",
+      "level": 5,
+      "picture": "X(16)",
+      "source_line": 5,
+      "byte_offset": 0,
+      "byte_length": 16,
+      "column": "xref_card_num",
+      "sql_type": "VARCHAR(16)",
+      "java_field": "xrefCardNum",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "XREF-CUST-ID",
+      "level": 5,
+      "picture": "9(09)",
+      "source_line": 6,
+      "byte_offset": 16,
+      "byte_length": 9,
+      "column": "xref_cust_id",
+      "sql_type": "INTEGER",
+      "java_field": "xrefCustId",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "XREF-ACCT-ID",
+      "level": 5,
+      "picture": "9(11)",
+      "source_line": 7,
+      "byte_offset": 25,
+      "byte_length": 11,
+      "column": "xref_acct_id",
+      "sql_type": "BIGINT",
+      "java_field": "xrefAcctId",
+      "java_type": "long",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible"
+      ],
+      "conditions": []
+    }
+  ],
+  "status": "DRAFT - requires data-owner review"
+}

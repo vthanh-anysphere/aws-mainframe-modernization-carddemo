@@ -1,0 +1,9 @@
+{
+  "schema": "copybook-mapping/v1",
+  "copybook": "/workspace/app/cpy/CSUTLDPY.cpy",
+  "table": "csutldpy",
+  "record_length_bytes": 0,
+  "groups": [],
+  "fields": [],
+  "status": "DRAFT - requires data-owner review"
+}

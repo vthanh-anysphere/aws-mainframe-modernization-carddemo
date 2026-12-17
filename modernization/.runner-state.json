@@ -53,6 +53,15 @@
           "approved_by": "agent (delegated by repo owner, POC run)",
           "note": "Spot-checked citations against source; 119 rules trace cleanly. 33 unambiguous rules approved; 86 with open questions stay proposed and are preserved bug-for-bug for parity pending a real SME (supersedes the previous note's miscount).",
           "approved_at": "2026-12-17T07:10:17.911Z"
+        },
+        "4-data": {
+          "status": "approved",
+          "at": "2026-12-17T07:11:12.001Z",
+          "runtime": "ide",
+          "approved_by": "agent (delegated by repo owner, POC run)",
+          "note": "Tables, PKs and RESTRICT FK carried from Db2 DDL; V2 applied and FK verified on PostgreSQL 16.16; padding and collation decisions preserve legacy behaviour.",
+          "approved_at": "2026-12-17T07:11:14.084Z",
+          "outputs_hash": "4bc0cdb31de4c540"
         }
       },
       "definition": {
@@ -66,7 +75,17 @@
       }
     },
     "shared": {
-      "phases": {},
+      "phases": {
+        "4-data": {
+          "status": "approved",
+          "at": "2026-12-17T07:11:11.679Z",
+          "runtime": "ide",
+          "approved_by": "agent (delegated by repo owner, POC run)",
+          "note": "account table matches CVACT01Y byte layout with exact NUMERIC(12,2); V1 applied cleanly to PostgreSQL 16.16; unmapped copybooks deferred with reasons.",
+          "approved_at": "2026-12-17T07:11:13.793Z",
+          "outputs_hash": "d42d498e42fb473f"
+        }
+      },
       "definition": {
         "status": "approved",
         "at": "2026-12-17T07:04:03.402Z",

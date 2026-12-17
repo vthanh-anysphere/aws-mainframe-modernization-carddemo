@@ -1,0 +1,108 @@
+{
+  "schema": "copybook-mapping/v1",
+  "copybook": "/workspace/app/cpy/CSUSR01Y.cpy",
+  "table": "csusr01y",
+  "record_length_bytes": 80,
+  "groups": [
+    {
+      "level": 1,
+      "name": "SEC-USER-DATA",
+      "line": 17,
+      "redefines": null,
+      "occurs": null
+    }
+  ],
+  "fields": [
+    {
+      "cobol_name": "SEC-USR-ID",
+      "level": 5,
+      "picture": "X(08)",
+      "source_line": 18,
+      "byte_offset": 0,
+      "byte_length": 8,
+      "column": "sec_usr_id",
+      "sql_type": "CHAR(8)",
+      "java_field": "secUsrId",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "SEC-USR-FNAME",
+      "level": 5,
+      "picture": "X(20)",
+      "source_line": 19,
+      "byte_offset": 8,
+      "byte_length": 20,
+      "column": "sec_usr_fname",
+      "sql_type": "VARCHAR(20)",
+      "java_field": "secUsrFname",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "SEC-USR-LNAME",
+      "level": 5,
+      "picture": "X(20)",
+      "source_line": 20,
+      "byte_offset": 28,
+      "byte_length": 20,
+      "column": "sec_usr_lname",
+      "sql_type": "VARCHAR(20)",
+      "java_field": "secUsrLname",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "SEC-USR-PWD",
+      "level": 5,
+      "picture": "X(08)",
+      "source_line": 21,
+      "byte_offset": 48,
+      "byte_length": 8,
+      "column": "sec_usr_pwd",
+      "sql_type": "CHAR(8)",
+      "java_field": "secUsrPwd",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "SEC-USR-TYPE",
+      "level": 5,
+      "picture": "X(01)",
+      "source_line": 22,
+      "byte_offset": 56,
+      "byte_length": 1,
+      "column": "sec_usr_type",
+      "sql_type": "CHAR(1)",
+      "java_field": "secUsrType",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "SEC-USR-FILLER",
+      "level": 5,
+      "picture": "X(23)",
+      "source_line": 23,
+      "byte_offset": 57,
+      "byte_length": 23,
+      "column": "sec_usr_filler",
+      "sql_type": "VARCHAR(23)",
+      "java_field": "secUsrFiller",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    }
+  ],
+  "status": "DRAFT - requires data-owner review"
+}

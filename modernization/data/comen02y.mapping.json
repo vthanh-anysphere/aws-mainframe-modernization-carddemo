@@ -1,0 +1,125 @@
+{
+  "schema": "copybook-mapping/v1",
+  "copybook": "/workspace/app/cpy/COMEN02Y.cpy",
+  "table": "comen02y",
+  "record_length_bytes": 554,
+  "groups": [
+    {
+      "level": 1,
+      "name": "CARDDEMO-MAIN-MENU-OPTIONS",
+      "line": 19,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 5,
+      "name": "CDEMO-MENU-OPTIONS-DATA",
+      "line": 23,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 5,
+      "name": "CDEMO-MENU-OPTIONS",
+      "line": 93,
+      "redefines": "CDEMO-MENU-OPTIONS-DATA",
+      "occurs": null
+    },
+    {
+      "level": 10,
+      "name": "CDEMO-MENU-OPT",
+      "line": 94,
+      "redefines": null,
+      "occurs": 12
+    }
+  ],
+  "fields": [
+    {
+      "cobol_name": "CDEMO-MENU-OPT-COUNT",
+      "level": 5,
+      "picture": "9(02)",
+      "source_line": 21,
+      "byte_offset": 0,
+      "byte_length": 2,
+      "column": "cdemo_menu_opt_count",
+      "sql_type": "INTEGER",
+      "java_field": "cdemoMenuOptCount",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CDEMO-MENU-OPT-NUM",
+      "level": 15,
+      "picture": "9(02)",
+      "source_line": 95,
+      "byte_offset": 508,
+      "byte_length": 2,
+      "column": "cdemo_menu_opt_num",
+      "sql_type": "INTEGER",
+      "java_field": "cdemoMenuOptNum",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "inside OCCURS group CDEMO-MENU-OPT: normally a child table, not repeated columns"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CDEMO-MENU-OPT-NAME",
+      "level": 15,
+      "picture": "X(35)",
+      "source_line": 96,
+      "byte_offset": 510,
+      "byte_length": 35,
+      "column": "cdemo_menu_opt_name",
+      "sql_type": "VARCHAR(35)",
+      "java_field": "cdemoMenuOptName",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [
+        "inside OCCURS group CDEMO-MENU-OPT: normally a child table, not repeated columns"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CDEMO-MENU-OPT-PGMNAME",
+      "level": 15,
+      "picture": "X(08)",
+      "source_line": 97,
+      "byte_offset": 545,
+      "byte_length": 8,
+      "column": "cdemo_menu_opt_pgmname",
+      "sql_type": "CHAR(8)",
+      "java_field": "cdemoMenuOptPgmname",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [
+        "inside OCCURS group CDEMO-MENU-OPT: normally a child table, not repeated columns"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CDEMO-MENU-OPT-USRTYPE",
+      "level": 15,
+      "picture": "X(01)",
+      "source_line": 98,
+      "byte_offset": 553,
+      "byte_length": 1,
+      "column": "cdemo_menu_opt_usrtype",
+      "sql_type": "CHAR(1)",
+      "java_field": "cdemoMenuOptUsrtype",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [
+        "inside OCCURS group CDEMO-MENU-OPT: normally a child table, not repeated columns"
+      ],
+      "conditions": []
+    }
+  ],
+  "status": "DRAFT - requires data-owner review"
+}

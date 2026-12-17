@@ -1,0 +1,108 @@
+{
+  "schema": "copybook-mapping/v1",
+  "copybook": "/workspace/app/cpy/COADM02Y.cpy",
+  "table": "coadm02y",
+  "record_length_bytes": 317,
+  "groups": [
+    {
+      "level": 1,
+      "name": "CARDDEMO-ADMIN-MENU-OPTIONS",
+      "line": 19,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 5,
+      "name": "CDEMO-ADMIN-OPTIONS-DATA",
+      "line": 24,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 5,
+      "name": "CDEMO-ADMIN-OPTIONS",
+      "line": 55,
+      "redefines": "CDEMO-ADMIN-OPTIONS-DATA",
+      "occurs": null
+    },
+    {
+      "level": 10,
+      "name": "CDEMO-ADMIN-OPT",
+      "line": 56,
+      "redefines": null,
+      "occurs": 9
+    }
+  ],
+  "fields": [
+    {
+      "cobol_name": "CDEMO-ADMIN-OPT-COUNT",
+      "level": 5,
+      "picture": "9(02)",
+      "source_line": 22,
+      "byte_offset": 0,
+      "byte_length": 2,
+      "column": "cdemo_admin_opt_count",
+      "sql_type": "INTEGER",
+      "java_field": "cdemoAdminOptCount",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CDEMO-ADMIN-OPT-NUM",
+      "level": 15,
+      "picture": "9(02)",
+      "source_line": 57,
+      "byte_offset": 272,
+      "byte_length": 2,
+      "column": "cdemo_admin_opt_num",
+      "sql_type": "INTEGER",
+      "java_field": "cdemoAdminOptNum",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "inside OCCURS group CDEMO-ADMIN-OPT: normally a child table, not repeated columns"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CDEMO-ADMIN-OPT-NAME",
+      "level": 15,
+      "picture": "X(35)",
+      "source_line": 58,
+      "byte_offset": 274,
+      "byte_length": 35,
+      "column": "cdemo_admin_opt_name",
+      "sql_type": "VARCHAR(35)",
+      "java_field": "cdemoAdminOptName",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [
+        "inside OCCURS group CDEMO-ADMIN-OPT: normally a child table, not repeated columns"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CDEMO-ADMIN-OPT-PGMNAME",
+      "level": 15,
+      "picture": "X(08)",
+      "source_line": 59,
+      "byte_offset": 309,
+      "byte_length": 8,
+      "column": "cdemo_admin_opt_pgmname",
+      "sql_type": "CHAR(8)",
+      "java_field": "cdemoAdminOptPgmname",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [
+        "inside OCCURS group CDEMO-ADMIN-OPT: normally a child table, not repeated columns"
+      ],
+      "conditions": []
+    }
+  ],
+  "status": "DRAFT - requires data-owner review"
+}

@@ -1,0 +1,458 @@
+{
+  "schema": "copybook-mapping/v1",
+  "copybook": "/workspace/app/cpy/CSDAT01Y.cpy",
+  "table": "csdat01y",
+  "record_length_bytes": 58,
+  "groups": [
+    {
+      "level": 1,
+      "name": "WS-DATE-TIME",
+      "line": 17,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 5,
+      "name": "WS-CURDATE-DATA",
+      "line": 18,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 10,
+      "name": "WS-CURDATE",
+      "line": 19,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 10,
+      "name": "WS-CURTIME",
+      "line": 24,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 5,
+      "name": "WS-CURDATE-MM-DD-YY",
+      "line": 30,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 5,
+      "name": "WS-CURTIME-HH-MM-SS",
+      "line": 36,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 5,
+      "name": "WS-TIMESTAMP",
+      "line": 42,
+      "redefines": null,
+      "occurs": null
+    }
+  ],
+  "fields": [
+    {
+      "cobol_name": "WS-CURDATE-YEAR",
+      "level": 15,
+      "picture": "9(04)",
+      "source_line": 20,
+      "byte_offset": 0,
+      "byte_length": 4,
+      "column": "ws_curdate_year",
+      "sql_type": "INTEGER",
+      "java_field": "wsCurdateYear",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-CURDATE-MONTH",
+      "level": 15,
+      "picture": "9(02)",
+      "source_line": 21,
+      "byte_offset": 4,
+      "byte_length": 2,
+      "column": "ws_curdate_month",
+      "sql_type": "INTEGER",
+      "java_field": "wsCurdateMonth",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-CURDATE-DAY",
+      "level": 15,
+      "picture": "9(02)",
+      "source_line": 22,
+      "byte_offset": 6,
+      "byte_length": 2,
+      "column": "ws_curdate_day",
+      "sql_type": "INTEGER",
+      "java_field": "wsCurdateDay",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-CURDATE-N",
+      "level": 10,
+      "picture": "9(08)",
+      "source_line": 23,
+      "byte_offset": 8,
+      "byte_length": 8,
+      "column": "ws_curdate_n",
+      "sql_type": "INTEGER",
+      "java_field": "wsCurdateN",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century",
+        "REDEFINES WS-CURDATE: alternate view of the same bytes; choose one representation or a discriminator column"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-CURTIME-HOURS",
+      "level": 15,
+      "picture": "9(02)",
+      "source_line": 25,
+      "byte_offset": 8,
+      "byte_length": 2,
+      "column": "ws_curtime_hours",
+      "sql_type": "INTEGER",
+      "java_field": "wsCurtimeHours",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-CURTIME-MINUTE",
+      "level": 15,
+      "picture": "9(02)",
+      "source_line": 26,
+      "byte_offset": 10,
+      "byte_length": 2,
+      "column": "ws_curtime_minute",
+      "sql_type": "INTEGER",
+      "java_field": "wsCurtimeMinute",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-CURTIME-SECOND",
+      "level": 15,
+      "picture": "9(02)",
+      "source_line": 27,
+      "byte_offset": 12,
+      "byte_length": 2,
+      "column": "ws_curtime_second",
+      "sql_type": "INTEGER",
+      "java_field": "wsCurtimeSecond",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-CURTIME-MILSEC",
+      "level": 15,
+      "picture": "9(02)",
+      "source_line": 28,
+      "byte_offset": 14,
+      "byte_length": 2,
+      "column": "ws_curtime_milsec",
+      "sql_type": "INTEGER",
+      "java_field": "wsCurtimeMilsec",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-CURTIME-N",
+      "level": 10,
+      "picture": "9(08)",
+      "source_line": 29,
+      "byte_offset": 16,
+      "byte_length": 8,
+      "column": "ws_curtime_n",
+      "sql_type": "INTEGER",
+      "java_field": "wsCurtimeN",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century",
+        "REDEFINES WS-CURTIME: alternate view of the same bytes; choose one representation or a discriminator column"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-CURDATE-MM",
+      "level": 10,
+      "picture": "9(02)",
+      "source_line": 31,
+      "byte_offset": 16,
+      "byte_length": 2,
+      "column": "ws_curdate_mm",
+      "sql_type": "INTEGER",
+      "java_field": "wsCurdateMm",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-CURDATE-DD",
+      "level": 10,
+      "picture": "9(02)",
+      "source_line": 33,
+      "byte_offset": 19,
+      "byte_length": 2,
+      "column": "ws_curdate_dd",
+      "sql_type": "INTEGER",
+      "java_field": "wsCurdateDd",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-CURDATE-YY",
+      "level": 10,
+      "picture": "9(02)",
+      "source_line": 35,
+      "byte_offset": 22,
+      "byte_length": 2,
+      "column": "ws_curdate_yy",
+      "sql_type": "INTEGER",
+      "java_field": "wsCurdateYy",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-CURTIME-HH",
+      "level": 10,
+      "picture": "9(02)",
+      "source_line": 37,
+      "byte_offset": 24,
+      "byte_length": 2,
+      "column": "ws_curtime_hh",
+      "sql_type": "INTEGER",
+      "java_field": "wsCurtimeHh",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-CURTIME-MM",
+      "level": 10,
+      "picture": "9(02)",
+      "source_line": 39,
+      "byte_offset": 27,
+      "byte_length": 2,
+      "column": "ws_curtime_mm",
+      "sql_type": "INTEGER",
+      "java_field": "wsCurtimeMm",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-CURTIME-SS",
+      "level": 10,
+      "picture": "9(02)",
+      "source_line": 41,
+      "byte_offset": 30,
+      "byte_length": 2,
+      "column": "ws_curtime_ss",
+      "sql_type": "INTEGER",
+      "java_field": "wsCurtimeSs",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-TIMESTAMP-DT-YYYY",
+      "level": 10,
+      "picture": "9(04)",
+      "source_line": 43,
+      "byte_offset": 32,
+      "byte_length": 4,
+      "column": "ws_timestamp_dt_yyyy",
+      "sql_type": "INTEGER",
+      "java_field": "wsTimestampDtYyyy",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-TIMESTAMP-DT-MM",
+      "level": 10,
+      "picture": "9(02)",
+      "source_line": 45,
+      "byte_offset": 37,
+      "byte_length": 2,
+      "column": "ws_timestamp_dt_mm",
+      "sql_type": "INTEGER",
+      "java_field": "wsTimestampDtMm",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-TIMESTAMP-DT-DD",
+      "level": 10,
+      "picture": "9(02)",
+      "source_line": 47,
+      "byte_offset": 40,
+      "byte_length": 2,
+      "column": "ws_timestamp_dt_dd",
+      "sql_type": "INTEGER",
+      "java_field": "wsTimestampDtDd",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-TIMESTAMP-TM-HH",
+      "level": 10,
+      "picture": "9(02)",
+      "source_line": 49,
+      "byte_offset": 43,
+      "byte_length": 2,
+      "column": "ws_timestamp_tm_hh",
+      "sql_type": "INTEGER",
+      "java_field": "wsTimestampTmHh",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-TIMESTAMP-TM-MM",
+      "level": 10,
+      "picture": "9(02)",
+      "source_line": 51,
+      "byte_offset": 46,
+      "byte_length": 2,
+      "column": "ws_timestamp_tm_mm",
+      "sql_type": "INTEGER",
+      "java_field": "wsTimestampTmMm",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-TIMESTAMP-TM-SS",
+      "level": 10,
+      "picture": "9(02)",
+      "source_line": 53,
+      "byte_offset": 49,
+      "byte_length": 2,
+      "column": "ws_timestamp_tm_ss",
+      "sql_type": "INTEGER",
+      "java_field": "wsTimestampTmSs",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-TIMESTAMP-TM-MS6",
+      "level": 10,
+      "picture": "9(06)",
+      "source_line": 55,
+      "byte_offset": 52,
+      "byte_length": 6,
+      "column": "ws_timestamp_tm_ms6",
+      "sql_type": "INTEGER",
+      "java_field": "wsTimestampTmMs6",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "date-like field: keep source representation for parity; decide century/LocalDate conversion with the business, do not invent a century"
+      ],
+      "conditions": []
+    }
+  ],
+  "status": "DRAFT - requires data-owner review"
+}

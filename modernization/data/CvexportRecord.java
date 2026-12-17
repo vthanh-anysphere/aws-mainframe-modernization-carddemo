@@ -1,0 +1,63 @@
+package com.example.modernization.records;
+
+/** DRAFT record generated from copybook CVEXPORT.cpy (source of truth). */
+public record CvexportRecord(
+    String exportRecType,  // EXPORT-REC-TYPE PIC X(1) @0+1
+    String exportTimestamp,  // EXPORT-TIMESTAMP PIC X(26) @1+26
+    String exportDate,  // EXPORT-DATE PIC X(10) @27+10
+    String exportDateTimeSep,  // EXPORT-DATE-TIME-SEP PIC X(1) @37+1
+    String exportTime,  // EXPORT-TIME PIC X(15) @38+15
+    int exportSequenceNum,  // EXPORT-SEQUENCE-NUM PIC 9(9) @53+4
+    String exportBranchId,  // EXPORT-BRANCH-ID PIC X(4) @57+4
+    String exportRegionCode,  // EXPORT-REGION-CODE PIC X(5) @61+5
+    String exportRecordData,  // EXPORT-RECORD-DATA PIC X(460) @66+460
+    int expCustId,  // EXP-CUST-ID PIC 9(09) @526+4
+    String expCustFirstName,  // EXP-CUST-FIRST-NAME PIC X(25) @530+25
+    String expCustMiddleName,  // EXP-CUST-MIDDLE-NAME PIC X(25) @555+25
+    String expCustLastName,  // EXP-CUST-LAST-NAME PIC X(25) @580+25
+    String expCustAddrLine,  // EXP-CUST-ADDR-LINE PIC X(50) @605+50
+    String expCustAddrStateCd,  // EXP-CUST-ADDR-STATE-CD PIC X(02) @655+2
+    String expCustAddrCountryCd,  // EXP-CUST-ADDR-COUNTRY-CD PIC X(03) @657+3
+    String expCustAddrZip,  // EXP-CUST-ADDR-ZIP PIC X(10) @660+10
+    String expCustPhoneNum,  // EXP-CUST-PHONE-NUM PIC X(15) @670+15
+    int expCustSsn,  // EXP-CUST-SSN PIC 9(09) @685+9
+    String expCustGovtIssuedId,  // EXP-CUST-GOVT-ISSUED-ID PIC X(20) @694+20
+    String expCustDobYyyyMmDd,  // EXP-CUST-DOB-YYYY-MM-DD PIC X(10) @714+10
+    String expCustEftAccountId,  // EXP-CUST-EFT-ACCOUNT-ID PIC X(10) @724+10
+    String expCustPriCardHolderInd,  // EXP-CUST-PRI-CARD-HOLDER-IND PIC X(01) @734+1
+    int expCustFicoCreditScore,  // EXP-CUST-FICO-CREDIT-SCORE PIC 9(03) @735+2
+    long expAcctId,  // EXP-ACCT-ID PIC 9(11) @871+11
+    String expAcctActiveStatus,  // EXP-ACCT-ACTIVE-STATUS PIC X(01) @882+1
+    java.math.BigDecimal expAcctCurrBal,  // EXP-ACCT-CURR-BAL PIC S9(10)V99 @883+7
+    java.math.BigDecimal expAcctCreditLimit,  // EXP-ACCT-CREDIT-LIMIT PIC S9(10)V99 @890+12
+    java.math.BigDecimal expAcctCashCreditLimit,  // EXP-ACCT-CASH-CREDIT-LIMIT PIC S9(10)V99 @902+7
+    String expAcctOpenDate,  // EXP-ACCT-OPEN-DATE PIC X(10) @909+10
+    String expAcctExpiraionDate,  // EXP-ACCT-EXPIRAION-DATE PIC X(10) @919+10
+    String expAcctReissueDate,  // EXP-ACCT-REISSUE-DATE PIC X(10) @929+10
+    java.math.BigDecimal expAcctCurrCycCredit,  // EXP-ACCT-CURR-CYC-CREDIT PIC S9(10)V99 @939+12
+    java.math.BigDecimal expAcctCurrCycDebit,  // EXP-ACCT-CURR-CYC-DEBIT PIC S9(10)V99 @951+8
+    String expAcctAddrZip,  // EXP-ACCT-ADDR-ZIP PIC X(10) @959+10
+    String expAcctGroupId,  // EXP-ACCT-GROUP-ID PIC X(10) @969+10
+    String expTranId,  // EXP-TRAN-ID PIC X(16) @1331+16
+    String expTranTypeCd,  // EXP-TRAN-TYPE-CD PIC X(02) @1347+2
+    int expTranCatCd,  // EXP-TRAN-CAT-CD PIC 9(04) @1349+4
+    String expTranSource,  // EXP-TRAN-SOURCE PIC X(10) @1353+10
+    String expTranDesc,  // EXP-TRAN-DESC PIC X(100) @1363+100
+    java.math.BigDecimal expTranAmt,  // EXP-TRAN-AMT PIC S9(09)V99 @1463+6
+    int expTranMerchantId,  // EXP-TRAN-MERCHANT-ID PIC 9(09) @1469+4
+    String expTranMerchantName,  // EXP-TRAN-MERCHANT-NAME PIC X(50) @1473+50
+    String expTranMerchantCity,  // EXP-TRAN-MERCHANT-CITY PIC X(50) @1523+50
+    String expTranMerchantZip,  // EXP-TRAN-MERCHANT-ZIP PIC X(10) @1573+10
+    String expTranCardNum,  // EXP-TRAN-CARD-NUM PIC X(16) @1583+16
+    String expTranOrigTs,  // EXP-TRAN-ORIG-TS PIC X(26) @1599+26
+    String expTranProcTs,  // EXP-TRAN-PROC-TS PIC X(26) @1625+26
+    String expXrefCardNum,  // EXP-XREF-CARD-NUM PIC X(16) @1791+16
+    int expXrefCustId,  // EXP-XREF-CUST-ID PIC 9(09) @1807+9
+    long expXrefAcctId,  // EXP-XREF-ACCT-ID PIC 9(11) @1816+8
+    String expCardNum,  // EXP-CARD-NUM PIC X(16) @2251+16
+    long expCardAcctId,  // EXP-CARD-ACCT-ID PIC 9(11) @2267+8
+    short expCardCvvCd,  // EXP-CARD-CVV-CD PIC 9(03) @2275+2
+    String expCardEmbossedName,  // EXP-CARD-EMBOSSED-NAME PIC X(50) @2277+50
+    String expCardExpiraionDate,  // EXP-CARD-EXPIRAION-DATE PIC X(10) @2327+10
+    String expCardActiveStatus  // EXP-CARD-ACTIVE-STATUS PIC X(01) @2337+1
+) {}

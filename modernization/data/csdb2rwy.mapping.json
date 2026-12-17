@@ -1,0 +1,209 @@
+{
+  "schema": "copybook-mapping/v1",
+  "copybook": "/workspace/app/app-transaction-type-db2/cpy/CSDB2RWY.cpy",
+  "table": "csdb2rwy",
+  "record_length_bytes": 817,
+  "groups": [
+    {
+      "level": 5,
+      "name": "WS-DB2-COMMON-VARS",
+      "line": 21,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 5,
+      "name": "WS-DSNTIAC-FORMATTED",
+      "line": 33,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 10,
+      "name": "WS-DSNTIAC-FMTD-TEXT",
+      "line": 35,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 5,
+      "name": "WS-DSNTIAC-ERROR",
+      "line": 42,
+      "redefines": null,
+      "occurs": null
+    }
+  ],
+  "fields": [
+    {
+      "cobol_name": "WS-DISP-SQLCODE",
+      "level": 10,
+      "picture": "----9",
+      "source_line": 22,
+      "byte_offset": 0,
+      "byte_length": 5,
+      "column": "ws_disp_sqlcode",
+      "sql_type": "VARCHAR(5)",
+      "java_field": "wsDispSqlcode",
+      "java_type": "String",
+      "conversion": "edited picture: presentation format, usually not stored",
+      "notes": [
+        "edited PIC in a record layout: confirm it is really persisted"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-DUMMY-DB2-INT",
+      "level": 10,
+      "picture": "S9(4)",
+      "source_line": 23,
+      "byte_offset": 5,
+      "byte_length": 3,
+      "column": "ws_dummy_db2_int",
+      "sql_type": "INTEGER",
+      "java_field": "wsDummyDb2Int",
+      "java_type": "int",
+      "conversion": "packed decimal on legacy files",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-DB2-PROCESSING-FLAG",
+      "level": 10,
+      "picture": "X(1)",
+      "source_line": 25,
+      "byte_offset": 8,
+      "byte_length": 1,
+      "column": "ws_db2_processing_flag",
+      "sql_type": "CHAR(1)",
+      "java_field": "wsDb2ProcessingFlag",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [
+        "88-levels present: candidate CHECK constraint / Java enum"
+      ],
+      "conditions": [
+        {
+          "name": "WS-DB2-OK",
+          "values": "'0'",
+          "line": 26
+        },
+        {
+          "name": "WS-DB2-ERROR",
+          "values": "'1'",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "cobol_name": "WS-DB2-CURRENT-ACTION",
+      "level": 10,
+      "picture": "X(72)",
+      "source_line": 28,
+      "byte_offset": 9,
+      "byte_length": 72,
+      "column": "ws_db2_current_action",
+      "sql_type": "VARCHAR(72)",
+      "java_field": "wsDb2CurrentAction",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-DSNTIAC-MESG-LEN",
+      "level": 10,
+      "picture": "S9(4)",
+      "source_line": 34,
+      "byte_offset": 81,
+      "byte_length": 2,
+      "column": "ws_dsntiac_mesg_len",
+      "sql_type": "SMALLINT",
+      "java_field": "wsDsntiacMesgLen",
+      "java_type": "short",
+      "conversion": "binary big-endian on legacy files",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-DSNTIAC-FMTD-TEXT-LINE",
+      "level": 15,
+      "picture": "X(72)",
+      "source_line": 36,
+      "byte_offset": 83,
+      "byte_length": 72,
+      "column": "ws_dsntiac_fmtd_text_line",
+      "sql_type": "VARCHAR(72)",
+      "java_field": "wsDsntiacFmtdTextLine",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [
+        "inside OCCURS group WS-DSNTIAC-FMTD-TEXT-LINE: normally a child table, not repeated columns"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-DSNTIAC-LRECL",
+      "level": 5,
+      "picture": "S9(4)",
+      "source_line": 41,
+      "byte_offset": 803,
+      "byte_length": 2,
+      "column": "ws_dsntiac_lrecl",
+      "sql_type": "SMALLINT",
+      "java_field": "wsDsntiacLrecl",
+      "java_type": "short",
+      "conversion": "binary big-endian on legacy files",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-DSNTIAC-ERR-MSG",
+      "level": 10,
+      "picture": "X(10)",
+      "source_line": 43,
+      "byte_offset": 805,
+      "byte_length": 10,
+      "column": "ws_dsntiac_err_msg",
+      "sql_type": "VARCHAR(10)",
+      "java_field": "wsDsntiacErrMsg",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-DSNTIAC-ERR-CD-X",
+      "level": 10,
+      "picture": "X(02)",
+      "source_line": 44,
+      "byte_offset": 815,
+      "byte_length": 2,
+      "column": "ws_dsntiac_err_cd_x",
+      "sql_type": "CHAR(2)",
+      "java_field": "wsDsntiacErrCdX",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "WS-DSNTIAC-ERR-CD",
+      "level": 10,
+      "picture": "9(02)",
+      "source_line": 45,
+      "byte_offset": 817,
+      "byte_length": 2,
+      "column": "ws_dsntiac_err_cd",
+      "sql_type": "INTEGER",
+      "java_field": "wsDsntiacErrCd",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "REDEFINES WS-DSNTIAC-ERR-CD-X: alternate view of the same bytes; choose one representation or a discriminator column"
+      ],
+      "conditions": []
+    }
+  ],
+  "status": "DRAFT - requires data-owner review"
+}
