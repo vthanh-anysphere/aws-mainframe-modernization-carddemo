@@ -1,0 +1,960 @@
+{
+ "COTRTLI": [
+  {
+   "name": null,
+   "row": 1,
+   "col": 1,
+   "len": 5,
+   "color": "BLUE",
+   "attrb": "ASKIP,NORM",
+   "initial": "Tran:"
+  },
+  {
+   "name": "TRNNAME",
+   "row": 1,
+   "col": 7,
+   "len": 4,
+   "color": "BLUE",
+   "attrb": "ASKIP,FSET,NORM",
+   "initial": ""
+  },
+  {
+   "name": "TITLE01",
+   "row": 1,
+   "col": 21,
+   "len": 40,
+   "color": "YELLOW",
+   "attrb": "ASKIP,NORM",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 1,
+   "col": 65,
+   "len": 5,
+   "color": "BLUE",
+   "attrb": "ASKIP,NORM",
+   "initial": "Date:"
+  },
+  {
+   "name": "CURDATE",
+   "row": 1,
+   "col": 71,
+   "len": 8,
+   "color": "BLUE",
+   "attrb": "ASKIP,NORM",
+   "initial": "mm/dd/yy"
+  },
+  {
+   "name": null,
+   "row": 2,
+   "col": 1,
+   "len": 5,
+   "color": "BLUE",
+   "attrb": "ASKIP,NORM",
+   "initial": "Prog:"
+  },
+  {
+   "name": "PGMNAME",
+   "row": 2,
+   "col": 7,
+   "len": 8,
+   "color": "BLUE",
+   "attrb": "ASKIP,NORM",
+   "initial": ""
+  },
+  {
+   "name": "TITLE02",
+   "row": 2,
+   "col": 21,
+   "len": 40,
+   "color": "YELLOW",
+   "attrb": "ASKIP,NORM",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 2,
+   "col": 65,
+   "len": 5,
+   "color": "BLUE",
+   "attrb": "ASKIP,NORM",
+   "initial": "Time:"
+  },
+  {
+   "name": "CURTIME",
+   "row": 2,
+   "col": 71,
+   "len": 8,
+   "color": "BLUE",
+   "attrb": "ASKIP,NORM",
+   "initial": "hh:mm:ss"
+  },
+  {
+   "name": null,
+   "row": 4,
+   "col": 28,
+   "len": 25,
+   "color": "NEUTRAL",
+   "attrb": "",
+   "initial": "Maintain Transaction Type"
+  },
+  {
+   "name": null,
+   "row": 4,
+   "col": 70,
+   "len": 5,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": "Page "
+  },
+  {
+   "name": "PAGENO",
+   "row": 4,
+   "col": 76,
+   "len": 3,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 6,
+   "col": 30,
+   "len": 12,
+   "color": "TURQUOISE",
+   "attrb": "ASKIP,NORM",
+   "initial": "Type Filter:"
+  },
+  {
+   "name": "TRTYPE",
+   "row": 6,
+   "col": 44,
+   "len": 2,
+   "color": "GREEN",
+   "attrb": "FSET,IC,NORM,UNPROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 6,
+   "col": 47,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 8,
+   "col": 4,
+   "len": 19,
+   "color": "TURQUOISE",
+   "attrb": "ASKIP,NORM",
+   "initial": "Description Filter:"
+  },
+  {
+   "name": "TRDESC",
+   "row": 8,
+   "col": 25,
+   "len": 50,
+   "color": "GREEN",
+   "attrb": "FSET,NORM,UNPROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 8,
+   "col": 76,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 10,
+   "col": 4,
+   "len": 10,
+   "color": "NEUTRAL",
+   "attrb": "",
+   "initial": "Select    "
+  },
+  {
+   "name": null,
+   "row": 10,
+   "col": 16,
+   "len": 4,
+   "color": "NEUTRAL",
+   "attrb": "",
+   "initial": "Type"
+  },
+  {
+   "name": null,
+   "row": 10,
+   "col": 42,
+   "len": 11,
+   "color": "NEUTRAL",
+   "attrb": "",
+   "initial": "Description"
+  },
+  {
+   "name": null,
+   "row": 11,
+   "col": 4,
+   "len": 6,
+   "color": "NEUTRAL",
+   "attrb": "",
+   "initial": "------"
+  },
+  {
+   "name": null,
+   "row": 11,
+   "col": 15,
+   "len": 5,
+   "color": "NEUTRAL",
+   "attrb": "",
+   "initial": "-----"
+  },
+  {
+   "name": null,
+   "row": 11,
+   "col": 25,
+   "len": 50,
+   "color": "NEUTRAL",
+   "attrb": "",
+   "initial": "--------------------------------------------------"
+  },
+  {
+   "name": "TRTSEL1",
+   "row": 12,
+   "col": 6,
+   "len": 1,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,PROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 12,
+   "col": 8,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "TRTTYP1",
+   "row": 12,
+   "col": 17,
+   "len": 2,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,PROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 12,
+   "col": 20,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "TRTYPD1",
+   "row": 12,
+   "col": 25,
+   "len": 50,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,UNPROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 12,
+   "col": 76,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "TRTSEL2",
+   "row": 13,
+   "col": 6,
+   "len": 1,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,PROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 13,
+   "col": 8,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "TRTTYP2",
+   "row": 13,
+   "col": 17,
+   "len": 2,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,PROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 13,
+   "col": 20,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "TRTYPD2",
+   "row": 13,
+   "col": 25,
+   "len": 50,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,UNPROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 13,
+   "col": 76,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "TRTSEL3",
+   "row": 14,
+   "col": 6,
+   "len": 1,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,PROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 14,
+   "col": 8,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "TRTTYP3",
+   "row": 14,
+   "col": 17,
+   "len": 2,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,PROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 14,
+   "col": 20,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "TRTYPD3",
+   "row": 14,
+   "col": 25,
+   "len": 50,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,UNPROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 14,
+   "col": 76,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "TRTSEL4",
+   "row": 15,
+   "col": 6,
+   "len": 1,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,PROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 15,
+   "col": 8,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "TRTTYP4",
+   "row": 15,
+   "col": 17,
+   "len": 2,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,PROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 15,
+   "col": 20,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "TRTYPD4",
+   "row": 15,
+   "col": 25,
+   "len": 50,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,UNPROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 15,
+   "col": 76,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "TRTSEL5",
+   "row": 16,
+   "col": 6,
+   "len": 1,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,PROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 16,
+   "col": 8,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "TRTTYP5",
+   "row": 16,
+   "col": 17,
+   "len": 2,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,PROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 16,
+   "col": 20,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "TRTYPD5",
+   "row": 16,
+   "col": 25,
+   "len": 50,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,UNPROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 16,
+   "col": 76,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "TRTSEL6",
+   "row": 17,
+   "col": 6,
+   "len": 1,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,PROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 17,
+   "col": 8,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "TRTTYP6",
+   "row": 17,
+   "col": 17,
+   "len": 2,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,PROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 17,
+   "col": 20,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "TRTYPD6",
+   "row": 17,
+   "col": 25,
+   "len": 50,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,UNPROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 17,
+   "col": 76,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "TRTSEL7",
+   "row": 18,
+   "col": 6,
+   "len": 1,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,PROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 18,
+   "col": 8,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "TRTTYP7",
+   "row": 18,
+   "col": 17,
+   "len": 2,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,PROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 18,
+   "col": 20,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "TRTYPD7",
+   "row": 18,
+   "col": 25,
+   "len": 50,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,UNPROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 18,
+   "col": 76,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "TRTSELA",
+   "row": 19,
+   "col": 6,
+   "len": 1,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,PROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 19,
+   "col": 8,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "TRTTYPA",
+   "row": 19,
+   "col": 17,
+   "len": 2,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,PROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 19,
+   "col": 20,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "TRTDSCA",
+   "row": 19,
+   "col": 25,
+   "len": 50,
+   "color": "DEFAULT",
+   "attrb": "FSET,NORM,PROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 19,
+   "col": 76,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "INFOMSG",
+   "row": 21,
+   "col": 19,
+   "len": 45,
+   "color": "NEUTRAL",
+   "attrb": "PROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 21,
+   "col": 65,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "ERRMSG",
+   "row": 23,
+   "col": 1,
+   "len": 78,
+   "color": "RED",
+   "attrb": "ASKIP,BRT,FSET",
+   "initial": ""
+  },
+  {
+   "name": "BUTNF02",
+   "row": 24,
+   "col": 1,
+   "len": 7,
+   "color": "TURQUOISE",
+   "attrb": "ASKIP,NORM",
+   "initial": "F2=Add"
+  },
+  {
+   "name": "BUTNF03",
+   "row": 24,
+   "col": 10,
+   "len": 7,
+   "color": "TURQUOISE",
+   "attrb": "ASKIP,NORM",
+   "initial": "F3=Exit"
+  },
+  {
+   "name": "BUTNF07",
+   "row": 24,
+   "col": 19,
+   "len": 10,
+   "color": "TURQUOISE",
+   "attrb": "ASKIP,NORM",
+   "initial": "F7=Page Up"
+  },
+  {
+   "name": "BUTNF08",
+   "row": 24,
+   "col": 32,
+   "len": 10,
+   "color": "TURQUOISE",
+   "attrb": "ASKIP,NORM",
+   "initial": "F8=Page Dn"
+  },
+  {
+   "name": "BUTNF10",
+   "row": 24,
+   "col": 44,
+   "len": 8,
+   "color": "TURQUOISE",
+   "attrb": "ASKIP,NORM",
+   "initial": "F10=Save"
+  }
+ ],
+ "COTRTUP": [
+  {
+   "name": null,
+   "row": 1,
+   "col": 1,
+   "len": 5,
+   "color": "BLUE",
+   "attrb": "ASKIP,NORM",
+   "initial": "Tran:"
+  },
+  {
+   "name": "TRNNAME",
+   "row": 1,
+   "col": 7,
+   "len": 4,
+   "color": "BLUE",
+   "attrb": "ASKIP,FSET,NORM",
+   "initial": ""
+  },
+  {
+   "name": "TITLE01",
+   "row": 1,
+   "col": 21,
+   "len": 40,
+   "color": "YELLOW",
+   "attrb": "ASKIP,NORM",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 1,
+   "col": 65,
+   "len": 5,
+   "color": "BLUE",
+   "attrb": "ASKIP,NORM",
+   "initial": "Date:"
+  },
+  {
+   "name": "CURDATE",
+   "row": 1,
+   "col": 71,
+   "len": 8,
+   "color": "BLUE",
+   "attrb": "ASKIP,NORM",
+   "initial": "mm/dd/yy"
+  },
+  {
+   "name": null,
+   "row": 2,
+   "col": 1,
+   "len": 5,
+   "color": "BLUE",
+   "attrb": "ASKIP,NORM",
+   "initial": "Prog:"
+  },
+  {
+   "name": "PGMNAME",
+   "row": 2,
+   "col": 7,
+   "len": 8,
+   "color": "BLUE",
+   "attrb": "ASKIP,NORM",
+   "initial": ""
+  },
+  {
+   "name": "TITLE02",
+   "row": 2,
+   "col": 21,
+   "len": 40,
+   "color": "YELLOW",
+   "attrb": "ASKIP,NORM",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 2,
+   "col": 65,
+   "len": 5,
+   "color": "BLUE",
+   "attrb": "ASKIP,NORM",
+   "initial": "Time:"
+  },
+  {
+   "name": "CURTIME",
+   "row": 2,
+   "col": 71,
+   "len": 8,
+   "color": "BLUE",
+   "attrb": "ASKIP,NORM",
+   "initial": "hh:mm:ss"
+  },
+  {
+   "name": null,
+   "row": 7,
+   "col": 28,
+   "len": 25,
+   "color": "NEUTRAL",
+   "attrb": "",
+   "initial": "Maintain Transaction Type"
+  },
+  {
+   "name": null,
+   "row": 12,
+   "col": 4,
+   "len": 19,
+   "color": "TURQUOISE",
+   "attrb": "ASKIP,NORM",
+   "initial": "Transaction Type  :"
+  },
+  {
+   "name": "TRTYPCD",
+   "row": 12,
+   "col": 26,
+   "len": 2,
+   "color": "GREEN",
+   "attrb": "IC,UNPROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 12,
+   "col": 29,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 14,
+   "col": 4,
+   "len": 19,
+   "color": "TURQUOISE",
+   "attrb": "",
+   "initial": "Description       :"
+  },
+  {
+   "name": "TRTYDSC",
+   "row": 14,
+   "col": 26,
+   "len": 50,
+   "color": "GREEN",
+   "attrb": "UNPROT",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 14,
+   "col": 77,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "INFOMSG",
+   "row": 22,
+   "col": 23,
+   "len": 45,
+   "color": "NEUTRAL",
+   "attrb": "ASKIP",
+   "initial": ""
+  },
+  {
+   "name": null,
+   "row": 22,
+   "col": 69,
+   "len": 0,
+   "color": "GREEN",
+   "attrb": "",
+   "initial": ""
+  },
+  {
+   "name": "ERRMSG",
+   "row": 23,
+   "col": 1,
+   "len": 78,
+   "color": "RED",
+   "attrb": "ASKIP,BRT,FSET",
+   "initial": ""
+  },
+  {
+   "name": "FKEYS",
+   "row": 24,
+   "col": 1,
+   "len": 21,
+   "color": "YELLOW",
+   "attrb": "ASKIP,NORM",
+   "initial": "ENTER=Process F3=Exit"
+  },
+  {
+   "name": "FKEY04",
+   "row": 24,
+   "col": 23,
+   "len": 9,
+   "color": "YELLOW",
+   "attrb": "ASKIP,DRK",
+   "initial": "F4=Delete"
+  },
+  {
+   "name": "FKEY05",
+   "row": 24,
+   "col": 33,
+   "len": 8,
+   "color": "YELLOW",
+   "attrb": "ASKIP,DRK",
+   "initial": "F5=Save"
+  },
+  {
+   "name": "FKEY06",
+   "row": 24,
+   "col": 43,
+   "len": 6,
+   "color": "YELLOW",
+   "attrb": "ASKIP,DRK",
+   "initial": "F6=Add"
+  },
+  {
+   "name": "FKEY12",
+   "row": 24,
+   "col": 69,
+   "len": 10,
+   "color": "YELLOW",
+   "attrb": "ASKIP,DRK",
+   "initial": "F12=Cancel"
+  }
+ ]
+}

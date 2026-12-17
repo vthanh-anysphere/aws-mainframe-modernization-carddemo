@@ -1,0 +1,74 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------< com.example.modernization:carddemo-migrated >-------------
+[INFO] Building CardDemo migrated (POC: app-vsam-mq + app-transaction-type-db2) 0.1.0-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ carddemo-migrated ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.1:compile (default-compile) @ carddemo-migrated ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ carddemo-migrated ---
+[INFO] skip non existing resourceDirectory /workspace/migrated/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.1:testCompile (default-testCompile) @ carddemo-migrated ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.6:test (default-test) @ carddemo-migrated ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.modernization.poc.cobtupdt.MntTrDb2JobRunnerTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.315 s -- in com.example.modernization.poc.cobtupdt.MntTrDb2JobRunnerTest
+[INFO] Running com.example.modernization.poc.cobtupdt.JdbcTransactionTypeMaintenanceIntegrationTest
+[WARNING] Tests run: 5, Failures: 0, Errors: 0, Skipped: 5, Time elapsed: 0 s -- in com.example.modernization.poc.cobtupdt.JdbcTransactionTypeMaintenanceIntegrationTest
+[INFO] Running com.example.modernization.poc.cobtupdt.CobtupdtTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in com.example.modernization.poc.cobtupdt.CobtupdtTest
+[INFO] Running com.example.modernization.poc.codate01.Codate01Test
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s -- in com.example.modernization.poc.codate01.Codate01Test
+[INFO] Running com.example.modernization.poc.coacct01.Coacct01Test
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s -- in com.example.modernization.poc.coacct01.Coacct01Test
+[INFO] Running com.example.modernization.poc.cotrtlic.CotrtlicTest
+[INFO] Tests run: 37, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.064 s -- in com.example.modernization.poc.cotrtlic.CotrtlicTest
+[INFO] Running com.example.modernization.poc.cotrtlic.CotrtlicControllerTest
+07:33:11.269 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+07:33:11.270 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+07:33:11.272 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+07:33:11.332 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+07:33:11.333 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+07:33:11.333 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.392 s -- in com.example.modernization.poc.cotrtlic.CotrtlicControllerTest
+[INFO] Running com.example.modernization.poc.cotrtlic.CotrtlicJdbcRepositoryIntegrationTest
+[WARNING] Tests run: 6, Failures: 0, Errors: 0, Skipped: 6, Time elapsed: 0 s -- in com.example.modernization.poc.cotrtlic.CotrtlicJdbcRepositoryIntegrationTest
+[INFO] Running com.example.modernization.poc.cotrtupc.JdbcCotrtupcTransactionTypeRepositoryTest
+[WARNING] Tests run: 4, Failures: 0, Errors: 0, Skipped: 4, Time elapsed: 0.001 s -- in com.example.modernization.poc.cotrtupc.JdbcCotrtupcTransactionTypeRepositoryTest
+[INFO] Running com.example.modernization.poc.cotrtupc.CotrtupcControllerTest
+07:33:11.457 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+07:33:11.457 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+07:33:11.458 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+07:33:11.481 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+07:33:11.481 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+07:33:11.481 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s -- in com.example.modernization.poc.cotrtupc.CotrtupcControllerTest
+[INFO] Running com.example.modernization.poc.cotrtupc.CobolTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.example.modernization.poc.cotrtupc.CobolTest
+[INFO] Running com.example.modernization.poc.cotrtupc.CotrtupcTest
+[INFO] Tests run: 37, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in com.example.modernization.poc.cotrtupc.CotrtupcTest
+[INFO] Running com.example.modernization.shared.SharedRecordsTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.example.modernization.shared.SharedRecordsTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 153, Failures: 0, Errors: 0, Skipped: 15
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.311 s
+[INFO] Finished at: 2026-12-17T07:33:11Z
+[INFO] ------------------------------------------------------------------------

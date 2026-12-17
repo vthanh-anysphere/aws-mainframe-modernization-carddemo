@@ -1,0 +1,77 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>CardDemo POC: migrated CTLI / CTTU</title>
+<style>
+ body{margin:0;background:#0b0f14;color:#cfd8dc;font-family:system-ui,sans-serif}
+ header{padding:12px 20px;background:#111a24;border-bottom:1px solid #22303e;display:flex;gap:16px;align-items:center}
+ header h1{font-size:16px;margin:0;font-weight:600} header .tag{font-size:12px;padding:3px 8px;border-radius:10px;background:#1f3a2c;color:#8fe3b0}
+ main{display:flex;gap:20px;padding:20px}
+ #scr{position:relative;width:calc(80ch + 2px);height:calc(24 * 1.35em);background:#000;font:15px/1.35 "DejaVu Sans Mono",monospace;border:1px solid #2b3b4b;padding:8px;box-sizing:content-box}
+ .f{position:absolute;white-space:pre;height:1.35em}
+ .f input{all:unset;background:#062;color:#7CFC00;width:100%;height:100%;text-decoration:underline;font:inherit;caret-color:#fff}
+ .f input:focus{background:#0a4}
+ .BLUE{color:#5aa9ff}.YELLOW{color:#ffe35a}.TURQUOISE{color:#40e0d0}.RED{color:#ff5a5a}.GREEN{color:#7CFC00}.NEUTRAL,.DEFAULT{color:#fff}.PINK{color:#ff8adf}
+ .DRK{visibility:hidden}.BRT{font-weight:bold}
+ #side{flex:1;min-width:320px} #keys{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+ #keys button{background:#1b2a39;color:#e0e6eb;border:1px solid #33475b;border-radius:6px;padding:6px 10px;cursor:pointer;font:13px monospace}
+ #keys button:hover{background:#27405a}
+ #log{font:12px/1.4 monospace;background:#0f1720;border:1px solid #22303e;padding:10px;height:420px;overflow:auto;white-space:pre-wrap}
+ #cursor{position:fixed;width:18px;height:18px;border-radius:50%;background:rgba(255,80,80,.55);border:2px solid #fff;pointer-events:none;z-index:99;transform:translate(-50%,-50%);left:-50px;top:-50px}
+</style></head><body>
+<div id="cursor"></div>
+<header><h1>CardDemo POC: migrated Java (Spring Boot + PostgreSQL 16) behind the legacy BMS maps</h1><span class="tag" id="tx">CTLI</span></header>
+<main><div id="scr"></div>
+<div id="side"><div id="keys"></div><div id="log"></div></div></main>
+<script>
+const KEYS=["ENTER","PF2","PF3","PF4","PF5","PF6","PF7","PF8","PF10","PF12"];
+const TX={CTLI:{map:"COTRTLI",url:"/api/cics/CTLI"},CTTU:{map:"COTRTUP",url:"/api/cics/CTTU"}};
+let maps, tx="CTLI", last=null;
+const log=m=>{const l=document.getElementById("log");l.textContent+=m+"\n";l.scrollTop=1e9};
+const clean=v=>(v||"").replace(/\u0000/g," ");
+function attrsOf(f,r){
+  const fl=r.fields||{}; let prot=/ASKIP|PROT(?!.*UNPROT)/.test(f.attrb)&&!/UNPROT/.test(f.attrb), cls=[f.color], dark=/DRK/.test(f.attrb);
+  if(fl[f.name+".attr"]) prot=fl[f.name+".attr"]!=="UNPROT";
+  if(fl[f.name+".color"]) cls=[fl[f.name+".color"]];
+  const a=fl[f.name+"A"]; if(a){ prot=/PR|AS|DAR/.test(a)&&!/FSE|UNP/.test(a)||/PRF|ASB|ASK/.test(a); dark=/DAR/.test(a); if(/ASB|BRT/.test(a))cls.push("BRT"); if(/DFHBMFSE|UNP/.test(a))prot=false; }
+  if(fl[f.name+"C"]) cls=[{"DFHRED":"RED","DFHNEUTR":"NEUTRAL","DFHBLUE":"BLUE","DFHYELLO":"YELLOW","DFHTURQ":"TURQUOISE","DFHGREEN":"GREEN"}[fl[f.name+"C"]]||cls[0]];
+  if(dark)cls.push("DRK"); return {prot,cls};
+}
+function render(r){
+  const s=document.getElementById("scr"); s.innerHTML=""; document.getElementById("tx").textContent=tx;
+  let focus=null; const cur=(r.fields||{}).CURSOR;
+  for(const f of maps[TX[tx].map]){ if(!f.len) continue;
+    const d=document.createElement("div"); d.className="f";
+    d.style.left=`calc(8px + ${f.col}ch)`; d.style.top=`calc(8px + ${f.row-1}*1.35em)`; d.style.width=`${f.len}ch`;
+    const val=f.name&&r.fields&&f.name in r.fields?clean(r.fields[f.name]):f.initial;
+    const {prot,cls}=attrsOf(f,r); d.classList.add(...cls);
+    if(f.name&&!prot){const i=document.createElement("input");i.maxLength=f.len;i.value=val.replace(/\s+$/,"");i.dataset.name=f.name;i.id="in-"+f.name;d.appendChild(i);
+      if(!focus&&(cur?cur===f.name:/IC/.test(f.attrb)))focus=i;}
+    else {d.textContent=val; if(f.name)d.dataset.name=f.name;}
+    const tgt=d.firstChild&&d.firstChild.tagName==="INPUT"?d.firstChild:d;
+    const dyn=f.name&&r.fields?r.fields[f.name+"A"]:null;
+    if(f.name&&(dyn?/FSE|PRF|ASF|IMD/.test(dyn):/FSET/.test(f.attrb)))tgt.dataset.fset="1";
+    if(tgt.tagName==="INPUT")tgt.addEventListener("input",()=>tgt.dataset.mdt="1");
+    s.appendChild(d);}
+  (focus||s.querySelector("input"))?.focus();
+}
+async function send(aid,first){
+  const fields={};
+  document.querySelectorAll("#scr [data-name]").forEach(e=>{
+    const v=e.tagName==="INPUT"?e.value:e.textContent;
+    if(e.dataset.fset==="1"||e.dataset.mdt==="1") fields[e.dataset.name]=v;});
+  const body=first?{aid:"ENTER",firstEntry:true}:{aid,fields,commarea:last.commarea,programState:last.programState,firstEntry:false};
+  log(`> ${tx} ${first?"(first entry)":aid} ${JSON.stringify(fields).slice(0,140)}`);
+  const r=await (await fetch(TX[tx].url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)})).json();
+  log(`< next=${r.next} ${r.program||r.transid||""}${r.abendCode?" abend="+r.abendCode:""}`);
+  if(r.next==="XCTL"){
+    if(r.program==="COTRTUPC"){tx="CTTU";last={commarea:r.commarea,programState:null};return send("ENTER",false);}
+    if(r.program==="COTRTLIC"){tx="CTLI";last={commarea:r.commarea,programState:null};return send("ENTER",false);}
+    log(`  XCTL ${r.program}: outside the POC scope (facade boundary decision); restarting CTLI`); tx="CTLI"; return send("ENTER",true);
+  }
+  last=r; window.__last=r; render(r);
+}
+(async()=>{maps=await (await fetch("maps.json")).json();
+  const k=document.getElementById("keys"); for(const a of KEYS){const b=document.createElement("button");b.textContent=a;b.id="k-"+a;b.onclick=()=>send(a);k.appendChild(b);}
+  document.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();send("ENTER");}});
+  document.addEventListener("mousemove",e=>{const c=document.getElementById("cursor");c.style.left=e.clientX+"px";c.style.top=e.clientY+"px";});
+  await send("ENTER",true);})();
+</script></body></html>

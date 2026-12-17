@@ -93,8 +93,9 @@ class JdbcTransactionTypeMaintenanceIntegrationTest {
     @Test
     @DisplayName("BR-COBTUPDT-001 MNTTRDB2 job end to end against PostgreSQL")
     void jobEndToEnd() throws Exception {
-        Path in = dir.resolve("INPFILE.txt");
-        Files.writeString(in, "*header\nA03Credit\nD01\n", StandardCharsets.ISO_8859_1);
+        Path in = dir.resolve("INPFILE");
+        Files.writeString(in, Pic.x("*header", 53) + Pic.x("A03Credit", 53) + Pic.x("D01", 53),
+                StandardCharsets.ISO_8859_1);
         Path out = dir.resolve("out");
         new MntTrDb2JobRunner(new Cobtupdt(repo), new TransactionTemplate(txManager))
                 .run(new DefaultApplicationArguments("--input=" + in, "--output=" + out));
