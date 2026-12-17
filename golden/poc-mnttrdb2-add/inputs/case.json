@@ -1,0 +1,10 @@
+{
+ "args": [
+  "--carddemo.job=MNTTRDB2",
+  "--spring.main.web-application-type=none"
+ ],
+ "seed": [
+  "app/app-transaction-type-db2/ctl/DB2LTTYP.ctl"
+ ],
+ "recipe": "mnttrdb2-ocesql"
+}

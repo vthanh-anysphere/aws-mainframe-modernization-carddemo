@@ -1,0 +1,17 @@
+OPEN FILE OK
+PROCESSING   A20STATEMENT FEE                                     
+ADDING RECORD
+RECORD INSERTED SUCCESSFULLY
+PROCESSING   U20ANNUAL STATEMENT FEE                              
+UPDATING RECORD
+RECORD UPDATED SUCCESSFULLY
+PROCESSING   *                                                    
+IGNORING COMMENTED LINE
+PROCESSING   U07ADJUSTMENT                                        
+UPDATING RECORD
+RECORD UPDATED SUCCESSFULLY
+PROCESSING   D20                                                  
+DELETING RECORD
+RECORD DELETED SUCCESSFULLY
+PROCESSING   Q21BAD                                               
+ERROR: TYPE NOT VALID                                                           

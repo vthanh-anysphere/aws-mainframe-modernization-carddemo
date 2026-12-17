@@ -1,29 +1,359 @@
 {
-  "$comment": "Parity cases of scope poc. runnable=false means no golden can be produced off-mainframe; such a case is reported as NOT MEASURED and never synthesised.",
-  "scope": "poc",
-  "cases": [
-    {"name": "poc-cobtupdt-maint", "entry": "job MNTTRDB2 / COBTUPDT", "runnable": false,
-     "needs": ["Db2 (EXEC SQL, SQLCA, DCLGEN)", "DSN RUN under IKJEFT01"],
-     "evidence": "modernization/parity/poc/evidence/cobc-COBTUPDT.log",
-     "rules": ["BR-COBTUPDT-001", "BR-COBTUPDT-002", "BR-COBTUPDT-003", "BR-COBTUPDT-004", "BR-COBTUPDT-005", "BR-COBTUPDT-006", "BR-COBTUPDT-007", "BR-COBTUPDT-014", "BR-COBTUPDT-015"]},
-    {"name": "poc-tranextr-unload", "entry": "job TRANEXTR (DSNTIAUL)", "runnable": false,
-     "needs": ["Db2 utility DSNTIAUL"], "evidence": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:88",
-     "rules": []},
-    {"name": "poc-ctli-list", "entry": "CICS CTLI / COTRTLIC", "runnable": false,
-     "needs": ["CICS translator and runtime (EXEC CICS, BMS COTRTLI)", "Db2"],
-     "evidence": "modernization/parity/poc/evidence/cobc-COTRTLIC.log", "rules": []},
-    {"name": "poc-ctli-delete", "entry": "CICS CTLI / COTRTLIC", "runnable": false,
-     "needs": ["CICS", "Db2"], "evidence": "modernization/parity/poc/evidence/cobc-COTRTLIC.log", "rules": []},
-    {"name": "poc-cttu-add", "entry": "CICS CTTU / COTRTUPC", "runnable": false,
-     "needs": ["CICS translator and runtime (EXEC CICS, BMS COTRTUP)", "Db2"],
-     "evidence": "modernization/parity/poc/evidence/cobc-COTRTUPC.log", "rules": []},
-    {"name": "poc-cttu-update", "entry": "CICS CTTU / COTRTUPC", "runnable": false,
-     "needs": ["CICS", "Db2"], "evidence": "modernization/parity/poc/evidence/cobc-COTRTUPC.log", "rules": []},
-    {"name": "poc-cdra-account-inquiry", "entry": "CICS CDRA / COACCT01 (MQ-triggered)", "runnable": false,
-     "needs": ["CICS (RETRIEVE, READ FILE ACCTDAT)", "IBM MQ (MQOPEN/MQGET/MQPUT, CMQ* copybooks)"],
-     "evidence": "modernization/parity/poc/evidence/cobc-COACCT01.log", "rules": []},
-    {"name": "poc-cdrd-date-inquiry", "entry": "CICS CDRD / CODATE01 (MQ-triggered)", "runnable": false,
-     "needs": ["CICS (ASKTIME/FORMATTIME)", "IBM MQ"],
-     "evidence": "modernization/parity/poc/evidence/cobc-CODATE01.log", "rules": []}
-  ]
+ "$comment": "Parity cases of scope poc. runnable=false means no golden can be produced off-mainframe; such a case is reported as NOT MEASURED and never synthesised. runnable=true cases are produced by bin/run-legacy.sh from the unmodified legacy program (recipe named in 'recipe'). 'records' are INPFILE records, each right-padded with spaces to the 53-byte FD length; 'seed' files run unmodified before the case.",
+ "scope": "poc",
+ "cases": [
+  {
+   "name": "poc-mnttrdb2-add",
+   "entry": "job MNTTRDB2 / COBTUPDT",
+   "runnable": true,
+   "recipe": "mnttrdb2-ocesql",
+   "needs": [],
+   "seed": [
+    "app/app-transaction-type-db2/ctl/DB2LTTYP.ctl"
+   ],
+   "args": [
+    "--carddemo.job=MNTTRDB2",
+    "--spring.main.web-application-type=none"
+   ],
+   "records": [
+    "A10PROMOTIONAL CREDIT",
+    "A11CHARGEBACK"
+   ],
+   "rules": [
+    "BR-COBTUPDT-001",
+    "BR-COBTUPDT-003",
+    "BR-COBTUPDT-014"
+   ],
+   "note": "Two adds of new codes."
+  },
+  {
+   "name": "poc-mnttrdb2-update",
+   "entry": "job MNTTRDB2 / COBTUPDT",
+   "runnable": true,
+   "recipe": "mnttrdb2-ocesql",
+   "needs": [],
+   "seed": [
+    "app/app-transaction-type-db2/ctl/DB2LTTYP.ctl"
+   ],
+   "args": [
+    "--carddemo.job=MNTTRDB2",
+    "--spring.main.web-application-type=none"
+   ],
+   "records": [
+    "U06REVERSAL",
+    "U05REFUND ISSUED TO CARD"
+   ],
+   "rules": [
+    "BR-COBTUPDT-001",
+    "BR-COBTUPDT-004",
+    "BR-COBTUPDT-014"
+   ],
+   "note": "Updates of seeded codes."
+  },
+  {
+   "name": "poc-mnttrdb2-add-delete",
+   "entry": "job MNTTRDB2 / COBTUPDT",
+   "runnable": true,
+   "recipe": "mnttrdb2-ocesql",
+   "needs": [],
+   "seed": [
+    "app/app-transaction-type-db2/ctl/DB2LTTYP.ctl"
+   ],
+   "args": [
+    "--carddemo.job=MNTTRDB2",
+    "--spring.main.web-application-type=none"
+   ],
+   "records": [
+    "A12TEMPORARY TYPE",
+    "D12"
+   ],
+   "rules": [
+    "BR-COBTUPDT-001",
+    "BR-COBTUPDT-003",
+    "BR-COBTUPDT-005",
+    "BR-COBTUPDT-014"
+   ],
+   "note": "Deletes only a code it added, so no category row is involved."
+  },
+  {
+   "name": "poc-mnttrdb2-comment",
+   "entry": "job MNTTRDB2 / COBTUPDT",
+   "runnable": true,
+   "recipe": "mnttrdb2-ocesql",
+   "needs": [],
+   "seed": [
+    "app/app-transaction-type-db2/ctl/DB2LTTYP.ctl"
+   ],
+   "args": [
+    "--carddemo.job=MNTTRDB2",
+    "--spring.main.web-application-type=none"
+   ],
+   "records": [
+    "* COMMENT LINE",
+    "A13CASH BACK",
+    "*U01IGNORED UPDATE"
+   ],
+   "rules": [
+    "BR-COBTUPDT-001",
+    "BR-COBTUPDT-003",
+    "BR-COBTUPDT-014"
+   ],
+   "note": "Comment records are logged and skipped."
+  },
+  {
+   "name": "poc-mnttrdb2-invalid-action",
+   "entry": "job MNTTRDB2 / COBTUPDT",
+   "runnable": true,
+   "recipe": "mnttrdb2-ocesql",
+   "needs": [],
+   "seed": [
+    "app/app-transaction-type-db2/ctl/DB2LTTYP.ctl"
+   ],
+   "args": [
+    "--carddemo.job=MNTTRDB2",
+    "--spring.main.web-application-type=none"
+   ],
+   "records": [
+    "A16BALANCE TRANSFER",
+    "X14UNKNOWN ACTION",
+    "a15LOWER CASE ADD"
+   ],
+   "rules": [
+    "BR-COBTUPDT-001",
+    "BR-COBTUPDT-002",
+    "BR-COBTUPDT-003",
+    "BR-COBTUPDT-008",
+    "BR-COBTUPDT-014"
+   ],
+   "note": "Unknown and lower-case action codes after an add: message each, processing continues, return code 4. The error records are last because an SQL CALL after them resets RETURN-CODE under ocesql (see poc-mnttrdb2-rc-after-error)."
+  },
+  {
+   "name": "poc-mnttrdb2-blank-action",
+   "entry": "job MNTTRDB2 / COBTUPDT",
+   "runnable": true,
+   "recipe": "mnttrdb2-ocesql",
+   "needs": [],
+   "seed": [
+    "app/app-transaction-type-db2/ctl/DB2LTTYP.ctl"
+   ],
+   "args": [
+    "--carddemo.job=MNTTRDB2",
+    "--spring.main.web-application-type=none"
+   ],
+   "records": [
+    "A17FEE REVERSAL",
+    ""
+   ],
+   "rules": [
+    "BR-COBTUPDT-002",
+    "BR-COBTUPDT-008",
+    "BR-COBTUPDT-014"
+   ],
+   "note": "An all-blank record is an unknown action (last record, see poc-mnttrdb2-rc-after-error)."
+  },
+  {
+   "name": "poc-mnttrdb2-empty-input",
+   "entry": "job MNTTRDB2 / COBTUPDT",
+   "runnable": true,
+   "recipe": "mnttrdb2-ocesql",
+   "needs": [],
+   "seed": [
+    "app/app-transaction-type-db2/ctl/DB2LTTYP.ctl"
+   ],
+   "args": [
+    "--carddemo.job=MNTTRDB2",
+    "--spring.main.web-application-type=none"
+   ],
+   "records": [],
+   "rules": [
+    "BR-COBTUPDT-014"
+   ],
+   "note": "Empty INPFILE: open message only, return code 0."
+  },
+  {
+   "name": "poc-mnttrdb2-unvalidated-code",
+   "entry": "job MNTTRDB2 / COBTUPDT",
+   "runnable": true,
+   "recipe": "mnttrdb2-ocesql",
+   "needs": [],
+   "seed": [
+    "app/app-transaction-type-db2/ctl/DB2LTTYP.ctl"
+   ],
+   "args": [
+    "--carddemo.job=MNTTRDB2",
+    "--spring.main.web-application-type=none"
+   ],
+   "records": [
+    "AABALPHA CODE",
+    "A18",
+    "A 5LEADING BLANK CODE"
+   ],
+   "rules": [
+    "BR-COBTUPDT-003",
+    "BR-COBTUPDT-009",
+    "BR-COBTUPDT-014"
+   ],
+   "note": "Non-numeric code, blank description and a code with a leading blank are stored as given."
+  },
+  {
+   "name": "poc-mnttrdb2-mixed",
+   "entry": "job MNTTRDB2 / COBTUPDT",
+   "runnable": true,
+   "recipe": "mnttrdb2-ocesql",
+   "needs": [],
+   "seed": [
+    "app/app-transaction-type-db2/ctl/DB2LTTYP.ctl"
+   ],
+   "args": [
+    "--carddemo.job=MNTTRDB2",
+    "--spring.main.web-application-type=none"
+   ],
+   "records": [
+    "A20STATEMENT FEE",
+    "U20ANNUAL STATEMENT FEE",
+    "*",
+    "U07ADJUSTMENT",
+    "D20",
+    "Q21BAD"
+   ],
+   "rules": [
+    "BR-COBTUPDT-001",
+    "BR-COBTUPDT-002",
+    "BR-COBTUPDT-003",
+    "BR-COBTUPDT-004",
+    "BR-COBTUPDT-005",
+    "BR-COBTUPDT-008",
+    "BR-COBTUPDT-014"
+   ],
+   "note": "Add, update of the new row, comment, update of a seeded row, delete, unknown action last."
+  },
+  {
+   "name": "poc-mnttrdb2-not-found",
+   "entry": "job MNTTRDB2 / COBTUPDT",
+   "runnable": false,
+   "needs": [
+    "Db2 SQLCODE +100 on searched UPDATE/DELETE of zero rows (Open-COBOL-ESQL 1.4.0 returns SQLCODE 0, measured in evidence/ocesql-sqlcode-probe.txt)"
+   ],
+   "evidence": "modernization/parity/poc/evidence/ocesql-sqlcode-probe.txt",
+   "rules": [
+    "BR-COBTUPDT-006",
+    "BR-COBTUPDT-010"
+   ]
+  },
+  {
+   "name": "poc-mnttrdb2-sql-error",
+   "entry": "job MNTTRDB2 / COBTUPDT",
+   "runnable": false,
+   "needs": [
+    "Db2 negative SQLCODE values (-803 duplicate key, -532 delete restrict) and statement-level rollback; PostgreSQL via Open-COBOL-ESQL gives different codes and aborts the whole transaction"
+   ],
+   "evidence": "modernization/parity/poc/HARNESS.md",
+   "rules": [
+    "BR-COBTUPDT-007",
+    "BR-COBTUPDT-011"
+   ]
+  },
+  {
+   "name": "poc-mnttrdb2-rc-after-error",
+   "entry": "job MNTTRDB2 / COBTUPDT",
+   "runnable": false,
+   "needs": [
+    "Db2 language interface (DSNHLI) behaviour for the RETURN-CODE special register: under Open-COBOL-ESQL every SQL statement's CALL resets RETURN-CODE to 0, so an error record followed by any SQL statement ends with RC 0 there (evidence/ocesql-return-code-probe.txt); whether Db2 does the same needs a mainframe run"
+   ],
+   "evidence": "modernization/parity/poc/evidence/ocesql-return-code-probe.txt",
+   "rules": [
+    "BR-COBTUPDT-008",
+    "BR-COBTUPDT-016"
+   ]
+  },
+  {
+   "name": "poc-mnttrdb2-open-failure",
+   "entry": "job MNTTRDB2 / COBTUPDT",
+   "runnable": false,
+   "needs": [
+    "Legacy never reaches end of file when INPFILE fails to open (non-terminating loop); the step outcome depends on the operator/TIME limit"
+   ],
+   "evidence": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:82-99",
+   "rules": [
+    "BR-COBTUPDT-012",
+    "BR-COBTUPDT-013"
+   ]
+  },
+  {
+   "name": "poc-tranextr-unload",
+   "entry": "job TRANEXTR (DSNTIAUL)",
+   "runnable": false,
+   "needs": [
+    "Db2 utility DSNTIAUL"
+   ],
+   "evidence": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:88",
+   "rules": []
+  },
+  {
+   "name": "poc-ctli-list",
+   "entry": "CICS CTLI / COTRTLIC",
+   "runnable": false,
+   "needs": [
+    "CICS translator and runtime (EXEC CICS, BMS COTRTLI)",
+    "Db2"
+   ],
+   "evidence": "modernization/parity/poc/evidence/cobc-COTRTLIC.log",
+   "rules": []
+  },
+  {
+   "name": "poc-ctli-delete",
+   "entry": "CICS CTLI / COTRTLIC",
+   "runnable": false,
+   "needs": [
+    "CICS",
+    "Db2"
+   ],
+   "evidence": "modernization/parity/poc/evidence/cobc-COTRTLIC.log",
+   "rules": []
+  },
+  {
+   "name": "poc-cttu-add",
+   "entry": "CICS CTTU / COTRTUPC",
+   "runnable": false,
+   "needs": [
+    "CICS translator and runtime (EXEC CICS, BMS COTRTUP)",
+    "Db2"
+   ],
+   "evidence": "modernization/parity/poc/evidence/cobc-COTRTUPC.log",
+   "rules": []
+  },
+  {
+   "name": "poc-cttu-update",
+   "entry": "CICS CTTU / COTRTUPC",
+   "runnable": false,
+   "needs": [
+    "CICS",
+    "Db2"
+   ],
+   "evidence": "modernization/parity/poc/evidence/cobc-COTRTUPC.log",
+   "rules": []
+  },
+  {
+   "name": "poc-cdra-account-inquiry",
+   "entry": "CICS CDRA / COACCT01 (MQ-triggered)",
+   "runnable": false,
+   "needs": [
+    "CICS (RETRIEVE, READ FILE ACCTDAT)",
+    "IBM MQ (MQOPEN/MQGET/MQPUT, CMQ* copybooks)"
+   ],
+   "evidence": "modernization/parity/poc/evidence/cobc-COACCT01.log",
+   "rules": []
+  },
+  {
+   "name": "poc-cdrd-date-inquiry",
+   "entry": "CICS CDRD / CODATE01 (MQ-triggered)",
+   "runnable": false,
+   "needs": [
+    "CICS (ASKTIME/FORMATTIME)",
+    "IBM MQ"
+   ],
+   "evidence": "modernization/parity/poc/evidence/cobc-CODATE01.log",
+   "rules": []
+  }
+ ]
 }

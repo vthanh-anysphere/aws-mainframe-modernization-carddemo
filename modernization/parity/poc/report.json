@@ -1,0 +1,193 @@
+{
+  "summary": {
+    "cases": 9,
+    "cases_passing": 9,
+    "functional_parity_pct": 100.0,
+    "record_parity_pct": 100.0,
+    "threshold_pct": 95.0,
+    "normalisations_applied": [],
+    "meets_threshold": true
+  },
+  "results": [
+    {
+      "case": "poc-mnttrdb2-add",
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN-CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSTSPRT.txt",
+          "status": "identical",
+          "records": 7,
+          "matching": 7,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-mnttrdb2-add-delete",
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN-CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSTSPRT.txt",
+          "status": "identical",
+          "records": 7,
+          "matching": 7,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-mnttrdb2-blank-action",
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN-CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSTSPRT.txt",
+          "status": "identical",
+          "records": 6,
+          "matching": 6,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-mnttrdb2-comment",
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN-CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSTSPRT.txt",
+          "status": "identical",
+          "records": 8,
+          "matching": 8,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-mnttrdb2-empty-input",
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN-CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSTSPRT.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-mnttrdb2-invalid-action",
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN-CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSTSPRT.txt",
+          "status": "identical",
+          "records": 8,
+          "matching": 8,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-mnttrdb2-mixed",
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN-CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSTSPRT.txt",
+          "status": "identical",
+          "records": 17,
+          "matching": 17,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-mnttrdb2-unvalidated-code",
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN-CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSTSPRT.txt",
+          "status": "identical",
+          "records": 10,
+          "matching": 10,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-mnttrdb2-update",
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN-CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSTSPRT.txt",
+          "status": "identical",
+          "records": 7,
+          "matching": 7,
+          "first_diff": null
+        }
+      ]
+    }
+  ]
+}

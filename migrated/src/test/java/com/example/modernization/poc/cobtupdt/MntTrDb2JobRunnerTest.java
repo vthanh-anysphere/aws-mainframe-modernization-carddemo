@@ -21,14 +21,14 @@ class MntTrDb2JobRunnerTest {
     @Test
     @DisplayName("BR-COBTUPDT-014 BR-COBTUPDT-008 job writes SYSTSPRT with trailing spaces kept and RETURN-CODE")
     void writesSystsprtAndReturnCode() throws Exception {
-        Path in = dir.resolve("INPFILE.txt");
-        Files.writeString(in, "A01Purchase\r\nU02Missing\r\n", StandardCharsets.ISO_8859_1);
+        Path in = dir.resolve("INPFILE");
+        Files.writeString(in, Pic.x("A01Purchase", 53) + Pic.x("U02Missing", 53), StandardCharsets.ISO_8859_1);
         Path out = dir.resolve("out");
         InMemoryTransactionTypeMaintenance table = new InMemoryTransactionTypeMaintenance();
         MntTrDb2JobRunner runner = new MntTrDb2JobRunner(new Cobtupdt(table),
                 TransactionOperations.withoutTransaction());
 
-        runner.run(new DefaultApplicationArguments("--input=" + in, "--output=" + out));
+        runner.run(new DefaultApplicationArguments("--input=" + dir, "--output=" + out));
 
         assertThat(Files.readString(out.resolve("SYSTSPRT.txt"), StandardCharsets.ISO_8859_1)).isEqualTo(
                 "OPEN FILE OK\n"

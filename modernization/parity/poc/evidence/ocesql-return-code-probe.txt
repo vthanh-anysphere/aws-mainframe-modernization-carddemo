@@ -1,0 +1,13 @@
+# Open-COBOL-ESQL 1.4.0 RETURN-CODE probe (unmodified COBTUPDT, PostgreSQL 16.16)
+# Case golden/poc-mnttrdb2-invalid-action as first captured: records X14, a15, A16 (error, error, insert)
+# 9999-ABEND moves 4 to RETURN-CODE; the generated CALL "OCESQL..." of the following INSERT resets it.
+# Observed rc=0 with output:
+OPEN FILE OK
+PROCESSING   X14UNKNOWN ACTION                                    
+ERROR: TYPE NOT VALID                                                           
+PROCESSING   a15LOWER CASE ADD                                    
+ERROR: TYPE NOT VALID                                                           
+PROCESSING   A16BALANCE TRANSFER                                  
+ADDING RECORD
+RECORD INSERTED SUCCESSFULLY
+# Control: records A30, X31 (insert, then error last) gives rc=4.

@@ -1,0 +1,14 @@
+cobc (GnuCOBOL) 3.1.2.0; Version 1.4.0; psql (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+sha256 COBTUPDT.cbl 0213fd5718c6aadd3fba6bbfb1818456d75d10843181bff63aca9ff57d39e87c (unmodified)
+sha256 DCLTRTYP.dcl 4c61f60bdf03ba3cdca9a45eeaae21b645640df270751c884f350db3a8ad2677; DECLARE TABLE commented out:
+28,31c28,31
+<            EXEC SQL DECLARE CARDDEMO.TRANSACTION_TYPE TABLE
+<            ( TR_TYPE                        CHAR(2) NOT NULL,
+<              TR_DESCRIPTION                 VARCHAR(50) NOT NULL
+<            ) END-EXEC.
+---
+>       *    EXEC SQL DECLARE CARDDEMO.TRANSACTION_TYPE TABLE
+>       *    ( TR_TYPE                        CHAR(2) NOT NULL,
+>       *      TR_DESCRIPTION                 VARCHAR(50) NOT NULL
+>       *    ) END-EXEC.
+cobc -std=ibm -x DSNRUN.cob COBTUPDT.cob -locesql

@@ -1,0 +1,14 @@
+# Open-COBOL-ESQL 1.4.0 SQLCODE probe (unmodified COBTUPDT, PostgreSQL 16.16, seed DB2LTTYP.ctl)
+# INPFILE: U99NOPE / D98 / A10PROBE (codes 99 and 98 do not exist)
+# Db2 would return SQLCODE +100 for the first two and COBTUPDT would log 'No records found.' with RC 4.
+# Observed (rc=0):
+OPEN FILE OK
+PROCESSING   U99NOPE                                              
+UPDATING RECORD
+RECORD UPDATED SUCCESSFULLY
+PROCESSING   D98                                                  
+DELETING RECORD
+RECORD DELETED SUCCESSFULLY
+PROCESSING   A10PROBE                                             
+ADDING RECORD
+RECORD INSERTED SUCCESSFULLY

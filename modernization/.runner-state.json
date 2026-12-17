@@ -74,12 +74,17 @@
         },
         "5-harness": {
           "status": "passed",
-          "at": "2026-12-17T07:11:54.472Z",
+          "at": "2026-12-17T07:26:48.175Z",
           "runtime": "ide"
         },
         "6-generate": {
-          "status": "in-progress",
-          "at": "2026-12-17T07:12:54.643Z",
+          "status": "passed",
+          "at": "2026-12-17T07:22:45.676Z",
+          "runtime": "ide"
+        },
+        "7-verify": {
+          "status": "passed",
+          "at": "2026-12-17T07:27:23.989Z",
           "runtime": "ide"
         }
       },

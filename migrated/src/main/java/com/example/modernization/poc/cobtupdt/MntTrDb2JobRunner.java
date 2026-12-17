@@ -18,8 +18,9 @@ import org.springframework.transaction.support.TransactionOperations;
 
 /**
  * Job MNTTRDB2 (app/app-transaction-type-db2/jcl/MNTTRDB2.jcl): IKJEFT01 / DSN RUN PROGRAM(COBTUPDT).
- * {@code --input=<INPFILE>} and {@code --output=<dir>}; SYSTSPRT goes to {@code <dir>/SYSTSPRT.txt} and the
- * step return code to {@code <dir>/RETURN-CODE.txt}. The whole run is one transaction committed at the end.
+ * {@code --input=<INPFILE>} (or a directory holding {@code INPFILE}) and {@code --output=<dir>}; SYSTSPRT goes to
+ * {@code <dir>/SYSTSPRT.txt} and the step return code to {@code <dir>/RETURN-CODE.txt}. INPFILE is RECORDING MODE F:
+ * fixed 53-byte records with no record separators. The whole run is one transaction committed at the end.
  */
 @Component
 @ConditionalOnProperty(name = "carddemo.job", havingValue = "MNTTRDB2")
@@ -28,6 +29,7 @@ public class MntTrDb2JobRunner implements ApplicationRunner {
     static final String SYSTSPRT = "SYSTSPRT.txt";
     static final String RETURN_CODE = "RETURN-CODE.txt";
     static final String ABEND = "ABEND";
+    static final String INPFILE = "INPFILE";
     /** Single-byte so that one record byte is one character, as in the 53-byte fixed record. */
     static final Charset FILE_CHARSET = StandardCharsets.ISO_8859_1;
 
@@ -44,6 +46,9 @@ public class MntTrDb2JobRunner implements ApplicationRunner {
     @BusinessRule("BR-COBTUPDT-012")
     public void run(ApplicationArguments args) throws IOException {
         Path input = Path.of(required(args, "input"));
+        if (Files.isDirectory(input)) {
+            input = input.resolve(INPFILE);
+        }
         Path output = Path.of(required(args, "output"));
         Files.createDirectories(output);
 
@@ -67,11 +72,20 @@ public class MntTrDb2JobRunner implements ApplicationRunner {
             private String next = read();
 
             private String read() {
+                char[] record = new char[InputRecord.LENGTH];
+                int filled = 0;
                 try {
-                    return reader.readLine();
+                    while (filled < record.length) {
+                        int n = reader.read(record, filled, record.length - filled);
+                        if (n < 0) {
+                            break;
+                        }
+                        filled += n;
+                    }
                 } catch (IOException e) {
                     throw new UncheckedIOException(e);
                 }
+                return filled == 0 ? null : new String(record, 0, filled);
             }
 
             @Override

@@ -1,0 +1,8 @@
+OPEN FILE OK
+PROCESSING   A16BALANCE TRANSFER                                  
+ADDING RECORD
+RECORD INSERTED SUCCESSFULLY
+PROCESSING   X14UNKNOWN ACTION                                    
+ERROR: TYPE NOT VALID                                                           
+PROCESSING   a15LOWER CASE ADD                                    
+ERROR: TYPE NOT VALID                                                           

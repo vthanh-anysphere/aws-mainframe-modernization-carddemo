@@ -1,0 +1,8 @@
+OPEN FILE OK
+PROCESSING   * COMMENT LINE                                       
+IGNORING COMMENTED LINE
+PROCESSING   A13CASH BACK                                         
+ADDING RECORD
+RECORD INSERTED SUCCESSFULLY
+PROCESSING   *U01IGNORED UPDATE                                   
+IGNORING COMMENTED LINE

@@ -1,0 +1,6 @@
+OPEN FILE OK
+PROCESSING   A17FEE REVERSAL                                      
+ADDING RECORD
+RECORD INSERTED SUCCESSFULLY
+PROCESSING                                                        
+ERROR: TYPE NOT VALID                                                           
