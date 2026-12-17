@@ -11,3 +11,5 @@ batch-app/markers/*
 /tools
 /templates
 # <<< modernization kit
+
+__pycache__/
