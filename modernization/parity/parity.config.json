@@ -1,0 +1,4 @@
+{
+  "$comment": "No normalisations: COBTUPDT output has no timestamps, job ids or page counters.",
+  "normalize": []
+}

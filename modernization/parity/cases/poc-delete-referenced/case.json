@@ -1,0 +1,36 @@
+{
+  "schema": "parity-case/v1",
+  "case": "poc-delete-referenced",
+  "description": "Delete refused by the category foreign key",
+  "kind": "batch",
+  "programs": [
+    "COBTUPDT"
+  ],
+  "entry": {
+    "job": "MNTTRDB2",
+    "step": "STEP1",
+    "transaction": null
+  },
+  "measured": false,
+  "reason": "Not measured: deleting a type that categories refer to gives SQLCODE -400 under Open-COBOL-ESQL where Db2 gives -532 (evidence file, section 3). Needs a Db2 run.",
+  "run_date": "2026-12-17",
+  "parm": "",
+  "env": {},
+  "inputs": [
+    {
+      "file": "INPFILE.DAT",
+      "dd": "INPFILE",
+      "format": "fixed",
+      "record_length": 53,
+      "encoding": "ascii"
+    }
+  ],
+  "outputs": [],
+  "rules": [
+    "BR-COBTUPDT-001",
+    "BR-COBTUPDT-002",
+    "BR-COBTUPDT-008",
+    "BR-COBTUPDT-010"
+  ],
+  "source": "legacy-rerun"
+}

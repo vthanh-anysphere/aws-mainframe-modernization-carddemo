@@ -1,0 +1,7 @@
+OPEN FILE OK
+PROCESSING   A08CASH BACK                                         
+ADDING RECORD
+RECORD INSERTED SUCCESSFULLY
+PROCESSING   A09FEE                                               
+ADDING RECORD
+RECORD INSERTED SUCCESSFULLY

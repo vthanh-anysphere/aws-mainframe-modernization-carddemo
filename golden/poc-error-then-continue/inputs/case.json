@@ -1,0 +1,36 @@
+{
+  "schema": "parity-case/v1",
+  "case": "poc-error-then-continue",
+  "description": "An SQL error in the middle of a run, followed by more records",
+  "kind": "batch",
+  "programs": [
+    "COBTUPDT"
+  ],
+  "entry": {
+    "job": "MNTTRDB2",
+    "step": "STEP1",
+    "transaction": null
+  },
+  "measured": false,
+  "reason": "Not measured: after any SQL error PostgreSQL aborts the whole transaction, so later valid records fail (-400) and earlier ones are rolled back, while Db2 fails only the one statement and commits the rest (evidence file, section 2). This case also exercises the leftover-message tail (BR-COBTUPDT-009). Needs a Db2 run.",
+  "run_date": "2026-12-17",
+  "parm": "",
+  "env": {},
+  "inputs": [
+    {
+      "file": "INPFILE.DAT",
+      "dd": "INPFILE",
+      "format": "fixed",
+      "record_length": 53,
+      "encoding": "ascii"
+    }
+  ],
+  "outputs": [],
+  "rules": [
+    "BR-COBTUPDT-001",
+    "BR-COBTUPDT-002",
+    "BR-COBTUPDT-008",
+    "BR-COBTUPDT-010"
+  ],
+  "source": "legacy-rerun"
+}

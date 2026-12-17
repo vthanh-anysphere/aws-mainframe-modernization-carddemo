@@ -1,0 +1,36 @@
+{
+  "schema": "parity-case/v1",
+  "case": "poc-delete-missing",
+  "description": "Delete of a code that does not exist",
+  "kind": "batch",
+  "programs": [
+    "COBTUPDT"
+  ],
+  "entry": {
+    "job": "MNTTRDB2",
+    "step": "STEP1",
+    "transaction": null
+  },
+  "measured": false,
+  "reason": "Not measured: Open-COBOL-ESQL returns SQLCODE 0, not +100, for a DELETE that removes no row (same evidence). Needs a Db2 run.",
+  "run_date": "2026-12-17",
+  "parm": "",
+  "env": {},
+  "inputs": [
+    {
+      "file": "INPFILE.DAT",
+      "dd": "INPFILE",
+      "format": "fixed",
+      "record_length": 53,
+      "encoding": "ascii"
+    }
+  ],
+  "outputs": [],
+  "rules": [
+    "BR-COBTUPDT-001",
+    "BR-COBTUPDT-002",
+    "BR-COBTUPDT-007",
+    "BR-COBTUPDT-010"
+  ],
+  "source": "legacy-rerun"
+}

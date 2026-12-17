@@ -1,0 +1,6 @@
+OPEN FILE OK
+PROCESSING   A08CASH BACK                                         
+ADDING RECORD
+RECORD INSERTED SUCCESSFULLY
+PROCESSING   X09BAD ACTION                                        
+ERROR: TYPE NOT VALID                                                           

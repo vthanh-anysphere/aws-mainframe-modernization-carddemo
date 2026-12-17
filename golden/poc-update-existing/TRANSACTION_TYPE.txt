@@ -1,0 +1,7 @@
+01|PURCHASE RETAIL                                   
+02|PAYMENT
+03|CREDIT
+04|AUTHORIZATION
+05|REFUND TO CARD                                    
+06|REVERAL
+07|ADJUSTMENT

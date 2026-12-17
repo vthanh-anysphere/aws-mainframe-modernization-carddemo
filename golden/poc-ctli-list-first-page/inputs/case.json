@@ -1,0 +1,41 @@
+{
+  "schema": "parity-case/v1",
+  "case": "poc-ctli-list-first-page",
+  "description": "CICS + Db2: first entry of the transaction-type list (7 rows, page 1)",
+  "kind": "online",
+  "programs": [
+    "COTRTLIC"
+  ],
+  "entry": {
+    "job": null,
+    "step": null,
+    "transaction": "CTLI"
+  },
+  "measured": false,
+  "reason": "Not measured: COTRTLIC needs a CICS runtime and Db2, which this environment does not have, and no online recordings exist in the export. Its rules are proved by unit tests only.",
+  "run_date": "2026-12-17",
+  "parm": "",
+  "env": {},
+  "inputs": [
+    {
+      "file": "request.json",
+      "dd": null,
+      "format": "json",
+      "record_length": null,
+      "encoding": "ascii"
+    }
+  ],
+  "outputs": [],
+  "rules": [
+    "BR-COTRTLIC-014",
+    "BR-COTRTLIC-017",
+    "BR-COTRTLIC-021",
+    "BR-COTRTLIC-022",
+    "BR-COTRTLIC-024",
+    "BR-COTRTLIC-027",
+    "BR-COTRTLIC-035",
+    "BR-COTRTLIC-037",
+    "BR-COTRTLIC-038"
+  ],
+  "source": "online-recording"
+}

@@ -1,0 +1,20 @@
+{
+  "transaction": "CTTU",
+  "steps": [
+    {
+      "aid": "ENTER",
+      "map": {
+        "TRTYPCDI": "08"
+      }
+    },
+    {
+      "aid": "PF05",
+      "map": {
+        "TRTYDSCI": "CASH BACK"
+      }
+    },
+    {
+      "aid": "PF05"
+    }
+  ]
+}

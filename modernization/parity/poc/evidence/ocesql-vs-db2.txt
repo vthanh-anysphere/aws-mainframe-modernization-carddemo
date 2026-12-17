@@ -1,0 +1,29 @@
+# Open-COBOL-ESQL e116b6a vs Db2 behaviour, observed running unmodified COBTUPDT (Dec 17 2026)
+
+## 1. Update and delete of a code that does not exist (Db2: SQLCODE +100 -> 'No records found.', RC 4)
+OPEN FILE OK
+PROCESSING   U99NO SUCH TYPE                                      
+UPDATING RECORD
+RECORD UPDATED SUCCESSFULLY
+PROCESSING   D98                                                  
+DELETING RECORD
+RECORD DELETED SUCCESSFULLY
+exit=0
+
+## 2. Duplicate add, then a valid add (Db2: SQLCODE -803 for the first, second insert succeeds)
+OPEN FILE OK
+PROCESSING   A01DUPLICATE                                         
+ADDING RECORD
+Error accessing: TRANSACTION_TYPE table. SQLCODE: -403                          
+PROCESSING   A10AFTER THE ERROR                                   
+ADDING RECORD
+Error accessing: TRANSACTION_TYPE table. SQLCODE: -400                          
+exit=4
+0
+
+## 3. Delete of a type that categories refer to (Db2: SQLCODE -532)
+OPEN FILE OK
+PROCESSING   D02                                                  
+DELETING RECORD
+Error accessing: TRANSACTION_TYPE table. SQLCODE: -400                          
+exit=4

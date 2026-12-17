@@ -1,0 +1,36 @@
+{
+  "schema": "parity-case/v1",
+  "case": "poc-cdra-account-inquiry",
+  "description": "CICS + IBM MQ: INQA request for account 00000000001 on the request queue",
+  "kind": "online",
+  "programs": [
+    "COACCT01"
+  ],
+  "entry": {
+    "job": null,
+    "step": null,
+    "transaction": "CDRA"
+  },
+  "measured": false,
+  "reason": "Not measured: COACCT01 needs a CICS runtime and IBM MQ, which this environment does not have, and no online recordings exist in the export. Its rules are proved by unit tests only.",
+  "run_date": "2026-12-17",
+  "parm": "",
+  "env": {},
+  "inputs": [
+    {
+      "file": "request.json",
+      "dd": null,
+      "format": "json",
+      "record_length": null,
+      "encoding": "ascii"
+    }
+  ],
+  "outputs": [],
+  "rules": [
+    "BR-COACCT01-004",
+    "BR-COACCT01-006",
+    "BR-COACCT01-012",
+    "BR-COACCT01-017"
+  ],
+  "source": "online-recording"
+}

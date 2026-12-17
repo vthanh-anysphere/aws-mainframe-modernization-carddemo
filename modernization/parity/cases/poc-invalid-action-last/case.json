@@ -1,0 +1,54 @@
+{
+  "schema": "parity-case/v1",
+  "case": "poc-invalid-action-last",
+  "description": "Unknown action after a good add; error is the last record so no SQL follows it",
+  "kind": "batch",
+  "programs": [
+    "COBTUPDT"
+  ],
+  "entry": {
+    "job": "MNTTRDB2",
+    "step": "STEP1",
+    "transaction": null
+  },
+  "measured": true,
+  "reason": null,
+  "run_date": "2026-12-17",
+  "parm": "",
+  "env": {},
+  "inputs": [
+    {
+      "file": "INPFILE.DAT",
+      "dd": "INPFILE",
+      "format": "fixed",
+      "record_length": 53,
+      "encoding": "ascii"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "SYSOUT.txt",
+      "dd": "SYSOUT",
+      "format": "line",
+      "encoding": "ascii"
+    },
+    {
+      "file": "TRANSACTION_TYPE.txt",
+      "dd": null,
+      "format": "line",
+      "encoding": "ascii"
+    },
+    {
+      "file": "RETURN_CODE.txt",
+      "dd": null,
+      "format": "line",
+      "encoding": "ascii"
+    }
+  ],
+  "rules": [
+    "BR-COBTUPDT-001",
+    "BR-COBTUPDT-002",
+    "BR-COBTUPDT-010"
+  ],
+  "source": "legacy-rerun"
+}

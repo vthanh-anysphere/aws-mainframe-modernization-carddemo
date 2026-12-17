@@ -1,0 +1,41 @@
+{
+  "schema": "parity-case/v1",
+  "case": "poc-cttu-add-type",
+  "description": "CICS + Db2: look up code 08 (not found) and add it with F5",
+  "kind": "online",
+  "programs": [
+    "COTRTUPC"
+  ],
+  "entry": {
+    "job": null,
+    "step": null,
+    "transaction": "CTTU"
+  },
+  "measured": false,
+  "reason": "Not measured: COTRTUPC needs a CICS runtime and Db2, which this environment does not have, and no online recordings exist in the export. Its rules are proved by unit tests only.",
+  "run_date": "2026-12-17",
+  "parm": "",
+  "env": {},
+  "inputs": [
+    {
+      "file": "request.json",
+      "dd": null,
+      "format": "json",
+      "record_length": null,
+      "encoding": "ascii"
+    }
+  ],
+  "outputs": [],
+  "rules": [
+    "BR-COTRTUPC-007",
+    "BR-COTRTUPC-014",
+    "BR-COTRTUPC-016",
+    "BR-COTRTUPC-019",
+    "BR-COTRTUPC-021",
+    "BR-COTRTUPC-024",
+    "BR-COTRTUPC-025",
+    "BR-COTRTUPC-033",
+    "BR-COTRTUPC-034"
+  ],
+  "source": "online-recording"
+}
