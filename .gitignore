@@ -13,3 +13,7 @@ batch-app/markers/*
 # <<< modernization kit
 
 __pycache__/
+
+# migrated build output and parity actuals
+migrated/target*/
+migrated-out/

@@ -89,6 +89,11 @@
           "note": "account table matches CVACT01Y byte layout with exact NUMERIC(12,2); V1 applied cleanly to PostgreSQL 16.16; unmapped copybooks deferred with reasons.",
           "approved_at": "2026-12-17T07:11:13.793Z",
           "outputs_hash": "d42d498e42fb473f"
+        },
+        "6-generate": {
+          "status": "passed",
+          "at": "2026-12-17T07:12:52.127Z",
+          "runtime": "ide"
         }
       },
       "definition": {
