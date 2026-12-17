@@ -1,0 +1,5 @@
+app/app-transaction-type-db2/cpy/CSDB2RWY.cpy:1: error: syntax error, unexpected Identifier or Literal, expecting .
+app/app-transaction-type-db2/cbl/COTRTLIC.cbl:304: error: 'EXEC' is a reserved word, but isn't supported
+app/app-transaction-type-db2/cbl/COTRTLIC.cbl:304: warning: PROCEDURE DIVISION header missing - assumed [-Wothers]
+app/app-transaction-type-db2/cbl/COTRTLIC.cbl:304: error: syntax error, unexpected Identifier
+app/app-transaction-type-db2/cbl/COTRTLIC.cbl:304: error: 'SQL' is a reserved word, but isn't supported

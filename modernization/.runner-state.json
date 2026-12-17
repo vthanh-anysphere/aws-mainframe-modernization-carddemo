@@ -62,6 +62,11 @@
           "note": "Tables, PKs and RESTRICT FK carried from Db2 DDL; V2 applied and FK verified on PostgreSQL 16.16; padding and collation decisions preserve legacy behaviour.",
           "approved_at": "2026-12-17T07:11:14.084Z",
           "outputs_hash": "4bc0cdb31de4c540"
+        },
+        "5-harness": {
+          "status": "passed",
+          "at": "2026-12-17T07:11:54.472Z",
+          "runtime": "ide"
         }
       },
       "definition": {

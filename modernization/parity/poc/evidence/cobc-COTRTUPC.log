@@ -1,0 +1,8 @@
+app/app-transaction-type-db2/cbl/COTRTUPC.cbl:257: error: DFHBMSCA: No such file or directory
+app/app-transaction-type-db2/cbl/COTRTUPC.cbl:258: error: DFHAID: No such file or directory
+app/app-transaction-type-db2/cbl/COTRTUPC.cbl:284: error: SQLCA: No such file or directory
+app/app-transaction-type-db2/cbl/COTRTUPC.cbl:284: error: syntax error, unexpected Identifier or Literal, expecting .
+app/app-transaction-type-db2/cbl/COTRTUPC.cbl:282: error: 'EXEC' is a reserved word, but isn't supported
+app/app-transaction-type-db2/cbl/COTRTUPC.cbl:282: warning: PROCEDURE DIVISION header missing - assumed [-Wothers]
+app/app-transaction-type-db2/cbl/COTRTUPC.cbl:282: error: syntax error, unexpected Identifier
+app/app-transaction-type-db2/cbl/COTRTUPC.cbl:282: error: 'SQL' is a reserved word, but isn't supported

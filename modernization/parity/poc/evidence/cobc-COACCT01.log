@@ -1,0 +1,34 @@
+app/app-vsam-mq/cbl/COACCT01.cbl:71: error: CMQGMOV: No such file or directory
+app/app-vsam-mq/cbl/COACCT01.cbl:75: error: CMQPMOV: No such file or directory
+app/app-vsam-mq/cbl/COACCT01.cbl:79: error: CMQMDV: No such file or directory
+app/app-vsam-mq/cbl/COACCT01.cbl:83: error: CMQODV: No such file or directory
+app/app-vsam-mq/cbl/COACCT01.cbl:87: error: CMQV: No such file or directory
+app/app-vsam-mq/cbl/COACCT01.cbl:90: error: CMQTML: No such file or directory
+app/app-vsam-mq/cbl/COACCT01.cbl:70: error: PICTURE clause required for 'MQ-GET-MESSAGE-OPTIONS'
+app/app-vsam-mq/cbl/COACCT01.cbl:74: error: PICTURE clause required for 'MQ-PUT-MESSAGE-OPTIONS'
+app/app-vsam-mq/cbl/COACCT01.cbl:78: error: PICTURE clause required for 'MQ-MESSAGE-DESCRIPTOR'
+app/app-vsam-mq/cbl/COACCT01.cbl:82: error: PICTURE clause required for 'MQ-OBJECT-DESCRIPTOR'
+app/app-vsam-mq/cbl/COACCT01.cbl:86: error: PICTURE clause required for 'MQ-CONSTANTS'
+app/app-vsam-mq/cbl/COACCT01.cbl:89: error: PICTURE clause required for 'MQ-GET-QUEUE-MESSAGE'
+app/app-vsam-mq/cbl/COACCT01.cbl: in paragraph '1000-CONTROL':
+app/app-vsam-mq/cbl/COACCT01.cbl:191: error: 'EXEC' is a reserved word, but isn't supported
+app/app-vsam-mq/cbl/COACCT01.cbl:191: error: 'EXEC' cannot be used here
+app/app-vsam-mq/cbl/COACCT01.cbl:191: error: syntax error, unexpected Identifier, expecting TIMES
+app/app-vsam-mq/cbl/COACCT01.cbl:195: error: 'END-EXEC' is a reserved word, but isn't supported
+app/app-vsam-mq/cbl/COACCT01.cbl:196: error: 'NORMAL' cannot be used here
+app/app-vsam-mq/cbl/COACCT01.cbl:196: error: 'DFHRESP' is not defined
+app/app-vsam-mq/cbl/COACCT01.cbl:197: error: 'MQTM-QNAME' is not defined
+app/app-vsam-mq/cbl/COACCT01.cbl:218: warning: ignoring redundant . [-Wothers]
+app/app-vsam-mq/cbl/COACCT01.cbl: in paragraph '2300-OPEN-INPUT-QUEUE':
+app/app-vsam-mq/cbl/COACCT01.cbl:224: error: 'MQOD-OBJECTQMGRNAME' is not defined
+app/app-vsam-mq/cbl/COACCT01.cbl:225: error: 'MQOD-OBJECTNAME' is not defined
+app/app-vsam-mq/cbl/COACCT01.cbl:227: error: 'MQOO-INPUT-SHARED' is not defined
+app/app-vsam-mq/cbl/COACCT01.cbl:228: error: 'MQOO-SAVE-ALL-CONTEXT' is not defined
+app/app-vsam-mq/cbl/COACCT01.cbl:229: error: 'MQOO-FAIL-IF-QUIESCING' is not defined
+app/app-vsam-mq/cbl/COACCT01.cbl:239: error: 'MQCC-OK' is not defined
+app/app-vsam-mq/cbl/COACCT01.cbl: in paragraph '2400-OPEN-OUTPUT-QUEUE':
+app/app-vsam-mq/cbl/COACCT01.cbl:261: error: 'MQOO-OUTPUT' is not defined
+app/app-vsam-mq/cbl/COACCT01.cbl:262: error: 'MQOO-PASS-ALL-CONTEXT' is not defined
+app/app-vsam-mq/cbl/COACCT01.cbl: in paragraph '4000-MAIN-PROCESS':
+app/app-vsam-mq/cbl/COACCT01.cbl:324: error: 'EXEC' is a reserved word, but isn't supported
+app/app-vsam-mq/cbl/COACCT01.cbl:324: error: 'EXEC' is not a statement

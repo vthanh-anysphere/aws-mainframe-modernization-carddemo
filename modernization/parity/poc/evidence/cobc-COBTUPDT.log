@@ -1,0 +1,7 @@
+app/app-transaction-type-db2/cbl/COBTUPDT.cbl:52: error: SQLCA: No such file or directory
+app/app-transaction-type-db2/cbl/COBTUPDT.cbl:52: error: syntax error, unexpected Identifier or Literal, expecting .
+app/app-transaction-type-db2/cbl/COBTUPDT.cbl:50: error: 'EXEC' is a reserved word, but isn't supported
+app/app-transaction-type-db2/cbl/COBTUPDT.cbl:34: error: 'WS-INF-STATUS' is not defined
+app/app-transaction-type-db2/cbl/COBTUPDT.cbl:50: warning: PROCEDURE DIVISION header missing - assumed [-Wothers]
+app/app-transaction-type-db2/cbl/COBTUPDT.cbl:50: error: syntax error, unexpected Identifier
+app/app-transaction-type-db2/cbl/COBTUPDT.cbl:50: error: 'SQL' is a reserved word, but isn't supported

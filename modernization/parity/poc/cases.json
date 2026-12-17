@@ -1,0 +1,29 @@
+{
+  "$comment": "Parity cases of scope poc. runnable=false means no golden can be produced off-mainframe; such a case is reported as NOT MEASURED and never synthesised.",
+  "scope": "poc",
+  "cases": [
+    {"name": "poc-cobtupdt-maint", "entry": "job MNTTRDB2 / COBTUPDT", "runnable": false,
+     "needs": ["Db2 (EXEC SQL, SQLCA, DCLGEN)", "DSN RUN under IKJEFT01"],
+     "evidence": "modernization/parity/poc/evidence/cobc-COBTUPDT.log",
+     "rules": ["BR-COBTUPDT-001", "BR-COBTUPDT-002", "BR-COBTUPDT-003", "BR-COBTUPDT-004", "BR-COBTUPDT-005", "BR-COBTUPDT-006", "BR-COBTUPDT-007", "BR-COBTUPDT-014", "BR-COBTUPDT-015"]},
+    {"name": "poc-tranextr-unload", "entry": "job TRANEXTR (DSNTIAUL)", "runnable": false,
+     "needs": ["Db2 utility DSNTIAUL"], "evidence": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:88",
+     "rules": []},
+    {"name": "poc-ctli-list", "entry": "CICS CTLI / COTRTLIC", "runnable": false,
+     "needs": ["CICS translator and runtime (EXEC CICS, BMS COTRTLI)", "Db2"],
+     "evidence": "modernization/parity/poc/evidence/cobc-COTRTLIC.log", "rules": []},
+    {"name": "poc-ctli-delete", "entry": "CICS CTLI / COTRTLIC", "runnable": false,
+     "needs": ["CICS", "Db2"], "evidence": "modernization/parity/poc/evidence/cobc-COTRTLIC.log", "rules": []},
+    {"name": "poc-cttu-add", "entry": "CICS CTTU / COTRTUPC", "runnable": false,
+     "needs": ["CICS translator and runtime (EXEC CICS, BMS COTRTUP)", "Db2"],
+     "evidence": "modernization/parity/poc/evidence/cobc-COTRTUPC.log", "rules": []},
+    {"name": "poc-cttu-update", "entry": "CICS CTTU / COTRTUPC", "runnable": false,
+     "needs": ["CICS", "Db2"], "evidence": "modernization/parity/poc/evidence/cobc-COTRTUPC.log", "rules": []},
+    {"name": "poc-cdra-account-inquiry", "entry": "CICS CDRA / COACCT01 (MQ-triggered)", "runnable": false,
+     "needs": ["CICS (RETRIEVE, READ FILE ACCTDAT)", "IBM MQ (MQOPEN/MQGET/MQPUT, CMQ* copybooks)"],
+     "evidence": "modernization/parity/poc/evidence/cobc-COACCT01.log", "rules": []},
+    {"name": "poc-cdrd-date-inquiry", "entry": "CICS CDRD / CODATE01 (MQ-triggered)", "runnable": false,
+     "needs": ["CICS (ASKTIME/FORMATTIME)", "IBM MQ"],
+     "evidence": "modernization/parity/poc/evidence/cobc-CODATE01.log", "rules": []}
+  ]
+}
