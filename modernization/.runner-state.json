@@ -66,6 +66,19 @@
           "at": "2026-12-17T17:39:27.425Z",
           "runtime": "ide",
           "outputs_hash": "be6edcf7b1a959ee"
+        },
+        "6-generate": {
+          "status": "passed",
+          "at": "2026-12-17T17:51:51.282Z",
+          "runtime": "ide"
+        },
+        "7-verify": {
+          "status": "failed",
+          "at": "2026-12-17T17:52:56.410Z",
+          "runtime": "ide",
+          "gate_failures": [
+            "command failed (exit 1): python3 ../cobol-modernization-package/tools/parity.py --golden golden --actual migrated-out --threshold 95 --config modernization/parity/parity.config.json --catalog modernization/rules --report modernization/parity/poc/report.md --json modernization/parity/poc/report.json --cases 'poc-*' --programs 'COACCT01,COBTUPDT,CODATE01,COTRTLIC,COTRTUPC'"
+          ]
         }
       },
       "definition": {

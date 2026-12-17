@@ -1,0 +1,469 @@
+{
+  "summary": {
+    "cases": 16,
+    "cases_measured": 7,
+    "cases_not_measured": 9,
+    "cases_passing": 7,
+    "functional_parity_pct": 43.75,
+    "measured_parity_pct": 100.0,
+    "record_parity_pct": 100.0,
+    "threshold_pct": 95.0,
+    "normalisations_config": "modernization/parity/parity.config.json",
+    "normalisations_applied": [],
+    "meets_threshold": false,
+    "programs": {
+      "total": 5,
+      "measured": 1,
+      "passing": 1,
+      "not_measured": [
+        "COACCT01",
+        "CODATE01",
+        "COTRTLIC",
+        "COTRTUPC"
+      ]
+    },
+    "rules": {
+      "approved": 31,
+      "exercised": 5,
+      "passing": 5,
+      "not_exercised": [
+        "BR-COACCT01-004",
+        "BR-COACCT01-006",
+        "BR-COACCT01-012",
+        "BR-COACCT01-017",
+        "BR-COBTUPDT-007",
+        "BR-COBTUPDT-008",
+        "BR-CODATE01-008",
+        "BR-CODATE01-013",
+        "BR-COTRTLIC-014",
+        "BR-COTRTLIC-017",
+        "BR-COTRTLIC-021",
+        "BR-COTRTLIC-022",
+        "BR-COTRTLIC-024",
+        "BR-COTRTLIC-027",
+        "BR-COTRTLIC-035",
+        "BR-COTRTLIC-037",
+        "BR-COTRTLIC-038",
+        "BR-COTRTUPC-007",
+        "BR-COTRTUPC-014",
+        "BR-COTRTUPC-016",
+        "BR-COTRTUPC-019",
+        "BR-COTRTUPC-021",
+        "BR-COTRTUPC-024",
+        "BR-COTRTUPC-025",
+        "BR-COTRTUPC-033",
+        "BR-COTRTUPC-034"
+      ]
+    }
+  },
+  "results": [
+    {
+      "case": "poc-add-new-types",
+      "measured": true,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-001",
+        "BR-COBTUPDT-002",
+        "BR-COBTUPDT-010"
+      ],
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN_CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSOUT.txt",
+          "status": "identical",
+          "records": 7,
+          "matching": 7,
+          "first_diff": null
+        },
+        {
+          "file": "TRANSACTION_TYPE.txt",
+          "status": "identical",
+          "records": 9,
+          "matching": 9,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-add-then-delete",
+      "measured": true,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-001",
+        "BR-COBTUPDT-002",
+        "BR-COBTUPDT-006",
+        "BR-COBTUPDT-010"
+      ],
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN_CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSOUT.txt",
+          "status": "identical",
+          "records": 7,
+          "matching": 7,
+          "first_diff": null
+        },
+        {
+          "file": "TRANSACTION_TYPE.txt",
+          "status": "identical",
+          "records": 7,
+          "matching": 7,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-cdra-account-inquiry",
+      "measured": false,
+      "programs": [
+        "COACCT01"
+      ],
+      "rules": [
+        "BR-COACCT01-004",
+        "BR-COACCT01-006",
+        "BR-COACCT01-012",
+        "BR-COACCT01-017"
+      ],
+      "pass": false,
+      "reason": "Not measured: COACCT01 needs a CICS runtime and IBM MQ, which this environment does not have, and no online recordings exist in the export. Its rules are proved by unit tests only.",
+      "files": []
+    },
+    {
+      "case": "poc-cdrd-date-request",
+      "measured": false,
+      "programs": [
+        "CODATE01"
+      ],
+      "rules": [
+        "BR-CODATE01-008",
+        "BR-CODATE01-013"
+      ],
+      "pass": false,
+      "reason": "Not measured: CODATE01 needs a CICS runtime and IBM MQ, which this environment does not have, and no online recordings exist in the export. Its rules are proved by unit tests only.",
+      "files": []
+    },
+    {
+      "case": "poc-comment-lines",
+      "measured": true,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-001",
+        "BR-COBTUPDT-002",
+        "BR-COBTUPDT-010"
+      ],
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN_CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSOUT.txt",
+          "status": "identical",
+          "records": 8,
+          "matching": 8,
+          "first_diff": null
+        },
+        {
+          "file": "TRANSACTION_TYPE.txt",
+          "status": "identical",
+          "records": 8,
+          "matching": 8,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-ctli-list-first-page",
+      "measured": false,
+      "programs": [
+        "COTRTLIC"
+      ],
+      "rules": [
+        "BR-COTRTLIC-014",
+        "BR-COTRTLIC-017",
+        "BR-COTRTLIC-021",
+        "BR-COTRTLIC-022",
+        "BR-COTRTLIC-024",
+        "BR-COTRTLIC-027",
+        "BR-COTRTLIC-035",
+        "BR-COTRTLIC-037",
+        "BR-COTRTLIC-038"
+      ],
+      "pass": false,
+      "reason": "Not measured: COTRTLIC needs a CICS runtime and Db2, which this environment does not have, and no online recordings exist in the export. Its rules are proved by unit tests only.",
+      "files": []
+    },
+    {
+      "case": "poc-cttu-add-type",
+      "measured": false,
+      "programs": [
+        "COTRTUPC"
+      ],
+      "rules": [
+        "BR-COTRTUPC-007",
+        "BR-COTRTUPC-014",
+        "BR-COTRTUPC-016",
+        "BR-COTRTUPC-019",
+        "BR-COTRTUPC-021",
+        "BR-COTRTUPC-024",
+        "BR-COTRTUPC-025",
+        "BR-COTRTUPC-033",
+        "BR-COTRTUPC-034"
+      ],
+      "pass": false,
+      "reason": "Not measured: COTRTUPC needs a CICS runtime and Db2, which this environment does not have, and no online recordings exist in the export. Its rules are proved by unit tests only.",
+      "files": []
+    },
+    {
+      "case": "poc-delete-missing",
+      "measured": false,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-001",
+        "BR-COBTUPDT-002",
+        "BR-COBTUPDT-007",
+        "BR-COBTUPDT-010"
+      ],
+      "pass": false,
+      "reason": "Not measured: Open-COBOL-ESQL returns SQLCODE 0, not +100, for a DELETE that removes no row (same evidence). Needs a Db2 run.",
+      "files": []
+    },
+    {
+      "case": "poc-delete-referenced",
+      "measured": false,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-001",
+        "BR-COBTUPDT-002",
+        "BR-COBTUPDT-008",
+        "BR-COBTUPDT-010"
+      ],
+      "pass": false,
+      "reason": "Not measured: deleting a type that categories refer to gives SQLCODE -400 under Open-COBOL-ESQL where Db2 gives -532 (evidence file, section 3). Needs a Db2 run.",
+      "files": []
+    },
+    {
+      "case": "poc-duplicate-add",
+      "measured": false,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-001",
+        "BR-COBTUPDT-002",
+        "BR-COBTUPDT-008",
+        "BR-COBTUPDT-010"
+      ],
+      "pass": false,
+      "reason": "Not measured: PostgreSQL via Open-COBOL-ESQL reports SQLCODE -403 where Db2 reports -803, so the logged message differs (evidence file, section 2). Needs a Db2 run.",
+      "files": []
+    },
+    {
+      "case": "poc-error-then-continue",
+      "measured": false,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-001",
+        "BR-COBTUPDT-002",
+        "BR-COBTUPDT-008",
+        "BR-COBTUPDT-010"
+      ],
+      "pass": false,
+      "reason": "Not measured: after any SQL error PostgreSQL aborts the whole transaction, so later valid records fail (-400) and earlier ones are rolled back, while Db2 fails only the one statement and commits the rest (evidence file, section 2). This case also exercises the leftover-message tail (BR-COBTUPDT-009). Needs a Db2 run.",
+      "files": []
+    },
+    {
+      "case": "poc-invalid-action-last",
+      "measured": true,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-001",
+        "BR-COBTUPDT-002",
+        "BR-COBTUPDT-010"
+      ],
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN_CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSOUT.txt",
+          "status": "identical",
+          "records": 6,
+          "matching": 6,
+          "first_diff": null
+        },
+        {
+          "file": "TRANSACTION_TYPE.txt",
+          "status": "identical",
+          "records": 8,
+          "matching": 8,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-invalid-action-lowercase",
+      "measured": true,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-001",
+        "BR-COBTUPDT-002",
+        "BR-COBTUPDT-010"
+      ],
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN_CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSOUT.txt",
+          "status": "identical",
+          "records": 3,
+          "matching": 3,
+          "first_diff": null
+        },
+        {
+          "file": "TRANSACTION_TYPE.txt",
+          "status": "identical",
+          "records": 7,
+          "matching": 7,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-mixed-batch",
+      "measured": true,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-001",
+        "BR-COBTUPDT-002",
+        "BR-COBTUPDT-005",
+        "BR-COBTUPDT-006",
+        "BR-COBTUPDT-010"
+      ],
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN_CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSOUT.txt",
+          "status": "identical",
+          "records": 18,
+          "matching": 18,
+          "first_diff": null
+        },
+        {
+          "file": "TRANSACTION_TYPE.txt",
+          "status": "identical",
+          "records": 8,
+          "matching": 8,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-update-existing",
+      "measured": true,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-001",
+        "BR-COBTUPDT-002",
+        "BR-COBTUPDT-005",
+        "BR-COBTUPDT-010"
+      ],
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN_CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSOUT.txt",
+          "status": "identical",
+          "records": 7,
+          "matching": 7,
+          "first_diff": null
+        },
+        {
+          "file": "TRANSACTION_TYPE.txt",
+          "status": "identical",
+          "records": 7,
+          "matching": 7,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-update-missing",
+      "measured": false,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-001",
+        "BR-COBTUPDT-002",
+        "BR-COBTUPDT-007",
+        "BR-COBTUPDT-010"
+      ],
+      "pass": false,
+      "reason": "Not measured: Open-COBOL-ESQL (e116b6a) returns SQLCODE 0, not +100, for an UPDATE that changes no row, so the legacy run prints 'RECORD UPDATED SUCCESSFULLY' where Db2 prints 'No records found.' and sets RC 4 (evidence: modernization/parity/poc/evidence/ocesql-vs-db2.txt). Needs a Db2 run.",
+      "files": []
+    }
+  ]
+}
