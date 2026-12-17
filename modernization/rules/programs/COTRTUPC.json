@@ -726,26 +726,20 @@
     },
     {
       "id": "BR-COTRTUPC-014",
-      "title": "Not-found screen: same code re-searches, a different code skips the search",
-      "statement": "While the 'not found' screen is shown, pressing Enter with the same code repeats the lookup (and shows 'No record found for this key in database' again if still absent). Entering a different valid code does not look it up: the program treats the new code as a changed entry, reports 'Transaction Desc must be supplied.' (the description was empty) and opens the description for input with the new code locked. Completing and saving then updates or inserts the row for the new code without its current description ever being displayed.",
+      "title": "Not-found screen: any non-blank code typed is looked up again, unedited",
+      "statement": "While the 'not found' screen is shown, pressing Enter with any non-blank code (the same one or a different one) repeats the lookup with exactly what was typed, trimmed and blank-padded to 2 characters: the numeric edit is skipped, so '5' is looked up as '5 ' (not '05') and 'A1' as 'A1'. The code is first stored as the new value (1150) and then compared with itself (1200), so the comparison always matches. If the code is absent the screen repeats 'No record found for this key in database'; pressing F5 then lets the user enter a description and save, which inserts a row with the unedited code. A blank or '*' code is not stored, so the normal edits run.",
       "kind": "routing",
       "source": [
         {
           "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
           "start_line": 652,
-          "end_line": 661,
+          "end_line": 672,
           "paragraph": "1150-STORE-MAP-IN-NEW"
         },
         {
           "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
           "start_line": 698,
           "end_line": 710,
-          "paragraph": "1200-EDIT-MAP-INPUTS"
-        },
-        {
-          "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
-          "start_line": 734,
-          "end_line": 764,
           "paragraph": "1200-EDIT-MAP-INPUTS"
         }
       ],
@@ -757,7 +751,7 @@
       ],
       "status": "proposed",
       "approved_by": null,
-      "open_question": "Suspected defect: a different code typed on the not-found screen bypasses the lookup and can overwrite an existing type's description unseen. Preserve for parity or fix?"
+      "open_question": "Suspected defect: on the not-found screen the type-code edit (2-digit, non-zero, BR-COTRTUPC-004) is bypassed, so non-numeric or 1-character codes can be looked up and inserted. Corrected in phase 6 from the earlier statement (which said a different code skips the lookup; that path is unreachable). Preserve for parity or fix?"
     },
     {
       "id": "BR-COTRTUPC-015",

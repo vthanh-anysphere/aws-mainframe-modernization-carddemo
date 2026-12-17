@@ -35,9 +35,9 @@
     "poc": {
       "phases": {
         "3-rules": {
-          "at": "2026-12-17T07:10:17.643Z",
+          "at": "2026-12-17T07:22:40.225Z",
           "runtime": "ide",
-          "outputs_hash": "fe773d66d3558f58",
+          "outputs_hash": "f409645192606372",
           "history": [
             {
               "event": "approval-cleared",
@@ -47,12 +47,21 @@
               "cleared_at": "2026-12-17T07:10:17.643Z",
               "runtime": "ide",
               "reason": "gate re-run: awaiting-approval"
+            },
+            {
+              "event": "approval-cleared",
+              "approved_by": "agent (delegated by repo owner, POC run)",
+              "approved_at": "2026-12-17T07:10:17.911Z",
+              "note": "Spot-checked citations against source; 119 rules trace cleanly. 33 unambiguous rules approved; 86 with open questions stay proposed and are preserved bug-for-bug for parity pending a real SME (supersedes the previous note's miscount).",
+              "cleared_at": "2026-12-17T07:22:40.225Z",
+              "runtime": "ide",
+              "reason": "gate re-run: awaiting-approval"
             }
           ],
           "status": "approved",
           "approved_by": "agent (delegated by repo owner, POC run)",
-          "note": "Spot-checked citations against source; 119 rules trace cleanly. 33 unambiguous rules approved; 86 with open questions stay proposed and are preserved bug-for-bug for parity pending a real SME (supersedes the previous note's miscount).",
-          "approved_at": "2026-12-17T07:10:17.911Z"
+          "note": "Re-approval after phase 6 found BR-COTRTUPC-014 misdescribed (any non-blank code on the not-found screen is re-read without the code edit). The rule was corrected and is still proposed, with its open question; still 33 approved, 86 proposed; trace_check 0 errors.",
+          "approved_at": "2026-12-17T07:22:42.201Z"
         },
         "4-data": {
           "status": "approved",
