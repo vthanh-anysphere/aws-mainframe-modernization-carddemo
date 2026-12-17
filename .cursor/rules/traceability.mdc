@@ -1,0 +1,13 @@
+---
+description: Business-rule catalog and traceability conventions
+globs: "modernization/rules/**,migrated/src/**"
+alwaysApply: false
+---
+
+# Traceability
+
+- Rule ids look like `BR-<PROGRAM>-<NNN>`. They are permanent, so never renumber or reuse one.
+- Each rule needs a plain-language statement, one or more source citations (`file`, `start_line`, `end_line`), the data items involved, and a status.
+- Agents create rules as `proposed`. Only a named human sets `approved` and `approved_by`.
+- An approved rule is implemented in `src/main` (it carries its id) and tested in `src/test` (the id appears in the test).
+- `tools/trace_check.py` is the gate. Run it after every catalog or code change that touches rules.

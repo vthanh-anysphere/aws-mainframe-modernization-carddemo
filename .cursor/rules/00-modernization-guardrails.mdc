@@ -1,0 +1,15 @@
+---
+description: Non-negotiable guardrails for every agent action in a mainframe modernization workspace
+alwaysApply: true
+---
+
+# Modernization guardrails
+
+- **Read-only sources of truth.** Never modify the legacy tree (`paths.legacy` in `modernize.config.json`) or golden outputs (`parity.goldenPath`). A hook enforces this. If the Java disagrees with them, the Java is wrong.
+- **Phase discipline.** Work in the current phase only (see the `mainframe-modernization` skill). Start each phase with `node <kit>/runner/modernize.mjs run <phase> --runtime ide` (it runs the deterministic tools and prints the phase prompt) and finish with `node <kit>/runner/modernize.mjs gate <phase>`, which runs the gate and records pass/fail in `.runner-state.json`. A phase is done only when that recorded gate passes. Never edit `.runner-state.json` by hand.
+- **Evidence or it didn't happen.** Every claim about legacy behaviour cites `file:line` (physical lines, not COBOL sequence numbers).
+- **Behaviour parity first.** Reproduce legacy behaviour exactly, including quirks and defects. Record suspected defects (rule `open_question` and `migrated/MIGRATION_NOTES.md`); fixes are separate, human-approved changes.
+- **Exact decimals.** `BigDecimal` in Java and `NUMERIC(p,s)` in PostgreSQL for every decimal or money field. No floating point.
+- **Humans approve.** Agents never set `approved`/`approved_by` in the rule catalog, never approve a phase (never run `modernize.mjs approve`, not even with `--force`; the runner refuses it in an agent session. Only when the named approver has explicitly delegated an approval to you for this run, use `approve --delegated-by "Name, role"`, which records and shows the delegation), and never add an unapproved parity normalisation.
+- **No secrets in code.** Credentials come from the environment or a secret store, never from files in the repo.
+- **Generic names.** Use neutral names in code, docs and commits; don't copy customer, vendor or person names from legacy comments into new artifacts.

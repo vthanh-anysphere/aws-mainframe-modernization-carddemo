@@ -1,0 +1,15 @@
+---
+description: PostgreSQL schema conventions for data migrated from Db2, IMS and VSAM
+globs: "**/db/migration/*.sql,modernization/data/**"
+alwaysApply: false
+---
+
+# PostgreSQL target conventions
+
+- Schema changes go through Flyway migrations only (`V<n>__<description>.sql`). Never edit an applied migration.
+- Exact types: `NUMERIC(p,s)` from the PIC, `SMALLINT/INTEGER/BIGINT` for COMP, and `CHAR(n)` (n<=8) or `VARCHAR(n)` for X. No `REAL` or `DOUBLE PRECISION` for business values.
+- Keys: the VSAM record key, Db2 PK or IMS key field becomes the primary key. IMS parent keys become foreign keys. File order becomes an explicit ordinal column.
+- 88-levels become `CHECK` constraints. OCCURS becomes child tables. REDEFINES becomes a discriminator column or separate tables, with the decision documented.
+- Two-digit-year dates stay as stored until the business approves a windowing rule (that is itself a business rule).
+- Every table has a documented reconciliation check (count, sum and hash) in `DATA_MAPPING.md`.
+- Least privilege: separate migration, application and read-only roles. No superuser in the application.

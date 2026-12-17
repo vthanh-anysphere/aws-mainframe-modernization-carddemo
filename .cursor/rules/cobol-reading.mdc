@@ -1,0 +1,14 @@
+---
+description: How to read fixed-format COBOL, copybooks, JCL, PL/I and Assembler in the legacy tree
+globs: legacy/**
+alwaysApply: false
+---
+
+# Reading legacy source
+
+- Fixed-format COBOL: columns 1-6 are sequence numbers, column 7 is the indicator (`*`/`/` comment, `-` continuation, `D` debug), and code ends at column 72. Ignore 73-80.
+- Read copybooks before programs. The copybook is the only authority on field positions, implied decimals (`V`), signs (`S`) and storage (`COMP`, `COMP-3`).
+- Follow `PERFORM ... THRU`, `GO TO` and fall-through literally. Build a paragraph map before summarising control flow.
+- `REDEFINES`, `OCCURS DEPENDING ON` and `ALTER` change meaning at run time. Call them out explicitly.
+- JCL: `EXEC PGM=` names the program, `DD` statements bind file names to datasets, and `PARM=` and SYSIN control cards are inputs too.
+- Never edit anything here (a hook blocks writes).

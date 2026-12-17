@@ -6,3 +6,9 @@ batch-app/markers/*
 /.idea/
 .DS_Store
 **/.DS_Store
+
+# >>> modernization kit: per-machine symlinks, recreated by bash .cursor/modernization-kit/setup.sh
+/tools
+/templates
+# <<< modernization kit
+__pycache__/
