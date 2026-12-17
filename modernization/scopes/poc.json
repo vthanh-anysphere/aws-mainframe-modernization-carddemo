@@ -1,0 +1,20 @@
+{
+  "schema": "migration-scope/v1",
+  "id": "poc",
+  "kind": "business",
+  "title": "POC: VSAM/MQ and transaction-type Db2 modules",
+  "seeds": {
+    "transactions": [],
+    "jobs": [],
+    "modules": [
+      "app/app-vsam-mq",
+      "app/app-transaction-type-db2"
+    ],
+    "programs": [],
+    "waves": []
+  },
+  "exclude": [],
+  "depends_on": [],
+  "follow_navigation": false,
+  "poc": true
+}

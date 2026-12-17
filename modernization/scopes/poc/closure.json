@@ -1,0 +1,526 @@
+{
+  "schema": "migration-scope/v1",
+  "id": "poc",
+  "title": "POC: VSAM/MQ and transaction-type Db2 modules",
+  "kind": "business",
+  "seeds": {
+    "transactions": [],
+    "jobs": [],
+    "modules": [
+      "app/app-vsam-mq",
+      "app/app-transaction-type-db2"
+    ],
+    "programs": [],
+    "waves": []
+  },
+  "exclude": [],
+  "follow_navigation": false,
+  "depends_on": [],
+  "poc": true,
+  "parity": {},
+  "programs": {
+    "owned": [
+      {
+        "program": "COACCT01",
+        "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+        "loc": 500,
+        "runtime": "online",
+        "language": "cobol",
+        "wave": 0,
+        "reached_via": "module app/app-vsam-mq",
+        "below_deep": [
+          {
+            "name": "IBM MQ",
+            "support": "partial"
+          }
+        ]
+      },
+      {
+        "program": "COBTUPDT",
+        "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+        "loc": 177,
+        "runtime": "batch",
+        "language": "cobol",
+        "wave": 0,
+        "reached_via": "module app/app-transaction-type-db2"
+      },
+      {
+        "program": "CODATE01",
+        "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+        "loc": 409,
+        "runtime": "online",
+        "language": "cobol",
+        "wave": 0,
+        "reached_via": "module app/app-vsam-mq",
+        "below_deep": [
+          {
+            "name": "IBM MQ",
+            "support": "partial"
+          }
+        ]
+      },
+      {
+        "program": "COTRTLIC",
+        "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+        "loc": 1597,
+        "runtime": "online",
+        "language": "cobol",
+        "wave": 2,
+        "reached_via": "module app/app-transaction-type-db2"
+      },
+      {
+        "program": "COTRTUPC",
+        "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+        "loc": 1241,
+        "runtime": "online",
+        "language": "cobol",
+        "wave": 1,
+        "reached_via": "module app/app-transaction-type-db2"
+      }
+    ],
+    "depends_on": []
+  },
+  "loc": 3924,
+  "waves": [
+    0,
+    1,
+    2
+  ],
+  "entry_points": {
+    "transactions": [
+      {
+        "transid": "CDRA",
+        "program": "COACCT01",
+        "runtime": "CICS",
+        "evidence": "app/app-vsam-mq/csd/CRDDEMOM.csd:17"
+      },
+      {
+        "transid": "CDRD",
+        "program": "CODATE01",
+        "runtime": "CICS",
+        "evidence": "app/app-vsam-mq/csd/CRDDEMOM.csd:27"
+      },
+      {
+        "transid": "CTLI",
+        "program": "COTRTLIC",
+        "runtime": "CICS",
+        "evidence": "app/app-transaction-type-db2/csd/CRDDEMOD.csd:25"
+      },
+      {
+        "transid": "CTTU",
+        "program": "COTRTUPC",
+        "runtime": "CICS",
+        "evidence": "app/app-transaction-type-db2/csd/CRDDEMOD.csd:35"
+      }
+    ],
+    "jobs": [
+      "CREADB2",
+      "MNTTRDB2",
+      "TRANEXTR"
+    ]
+  },
+  "mq_queues": [
+    "CARD.DEMO.ERROR",
+    "CARD.DEMO.REPLY.ACCT",
+    "CARD.DEMO.REPLY.DATE"
+  ],
+  "copybooks": {
+    "owned": [
+      {
+        "copybook": "COTRTLI"
+      },
+      {
+        "copybook": "COTRTUP"
+      },
+      {
+        "copybook": "CSDB2RPY"
+      },
+      {
+        "copybook": "CSDB2RWY"
+      },
+      {
+        "copybook": "DCLTRCAT"
+      }
+    ],
+    "shared": [
+      {
+        "copybook": "COCOM01Y",
+        "owner": "shared",
+        "used_outside_by": [
+          "COACTUPC",
+          "COACTVWC",
+          "COADM01C",
+          "COBIL00C",
+          "COCRDLIC",
+          "COCRDSLC",
+          "COCRDUPC",
+          "COMEN01C",
+          "COPAUS0C",
+          "COPAUS1C",
+          "CORPT00C",
+          "COSGN00C",
+          "COTRN00C",
+          "COTRN01C",
+          "COTRN02C",
+          "COUSR00C",
+          "COUSR01C",
+          "COUSR02C",
+          "COUSR03C"
+        ]
+      },
+      {
+        "copybook": "COTTL01Y",
+        "owner": "shared",
+        "used_outside_by": [
+          "COACTUPC",
+          "COACTVWC",
+          "COADM01C",
+          "COBIL00C",
+          "COCRDLIC",
+          "COCRDSLC",
+          "COCRDUPC",
+          "COMEN01C",
+          "COPAUS0C",
+          "COPAUS1C",
+          "CORPT00C",
+          "COSGN00C",
+          "COTRN00C",
+          "COTRN01C",
+          "COTRN02C",
+          "COUSR00C",
+          "COUSR01C",
+          "COUSR02C",
+          "COUSR03C"
+        ]
+      },
+      {
+        "copybook": "CSDAT01Y",
+        "owner": "shared",
+        "used_outside_by": [
+          "COACTUPC",
+          "COACTVWC",
+          "COADM01C",
+          "COBIL00C",
+          "COCRDLIC",
+          "COCRDSLC",
+          "COCRDUPC",
+          "COMEN01C",
+          "COPAUS0C",
+          "COPAUS1C",
+          "CORPT00C",
+          "COSGN00C",
+          "COTRN00C",
+          "COTRN01C",
+          "COTRN02C",
+          "COUSR00C",
+          "COUSR01C",
+          "COUSR02C",
+          "COUSR03C"
+        ]
+      },
+      {
+        "copybook": "CSMSG01Y",
+        "owner": "shared",
+        "used_outside_by": [
+          "COACTUPC",
+          "COACTVWC",
+          "COADM01C",
+          "COBIL00C",
+          "COCRDLIC",
+          "COCRDSLC",
+          "COCRDUPC",
+          "COMEN01C",
+          "COPAUS0C",
+          "COPAUS1C",
+          "CORPT00C",
+          "COSGN00C",
+          "COTRN00C",
+          "COTRN01C",
+          "COTRN02C",
+          "COUSR00C",
+          "COUSR01C",
+          "COUSR02C",
+          "COUSR03C"
+        ]
+      },
+      {
+        "copybook": "CSMSG02Y",
+        "owner": "shared",
+        "used_outside_by": [
+          "COACTUPC",
+          "COACTVWC",
+          "COCRDSLC",
+          "COCRDUPC",
+          "COPAUS0C",
+          "COPAUS1C"
+        ]
+      },
+      {
+        "copybook": "CSSETATY",
+        "owner": "shared",
+        "used_outside_by": [
+          "COACTUPC"
+        ]
+      },
+      {
+        "copybook": "CSSTRPFY",
+        "owner": "shared",
+        "used_outside_by": [
+          "COACTUPC",
+          "COACTVWC",
+          "COCRDLIC",
+          "COCRDSLC",
+          "COCRDUPC"
+        ]
+      },
+      {
+        "copybook": "CSUSR01Y",
+        "owner": "shared",
+        "used_outside_by": [
+          "COACTUPC",
+          "COACTVWC",
+          "COADM01C",
+          "COCRDLIC",
+          "COCRDSLC",
+          "COCRDUPC",
+          "COMEN01C",
+          "COSGN00C",
+          "COUSR00C",
+          "COUSR01C",
+          "COUSR02C",
+          "COUSR03C"
+        ]
+      },
+      {
+        "copybook": "CSUTLDWY",
+        "owner": "shared",
+        "used_outside_by": [
+          "COACTUPC"
+        ]
+      },
+      {
+        "copybook": "CVACT01Y",
+        "owner": "shared",
+        "used_outside_by": [
+          "CBACT01C",
+          "CBACT04C",
+          "CBEXPORT",
+          "CBIMPORT",
+          "CBSTM03A",
+          "CBTRN01C",
+          "CBTRN02C",
+          "COACTUPC",
+          "COACTVWC",
+          "COBIL00C",
+          "COPAUA0C",
+          "COPAUS0C",
+          "COTRN02C"
+        ]
+      },
+      {
+        "copybook": "CVACT02Y",
+        "owner": "shared",
+        "used_outside_by": [
+          "CBACT02C",
+          "CBEXPORT",
+          "CBIMPORT",
+          "CBTRN01C",
+          "COACTVWC",
+          "COCRDLIC",
+          "COCRDSLC",
+          "COCRDUPC",
+          "COPAUS0C"
+        ]
+      },
+      {
+        "copybook": "CVCRD01Y",
+        "owner": "shared",
+        "used_outside_by": [
+          "COACTUPC",
+          "COACTVWC",
+          "COCRDLIC",
+          "COCRDSLC",
+          "COCRDUPC"
+        ]
+      },
+      {
+        "copybook": "DCLTRTYP",
+        "owner": "shared",
+        "used_outside_by": []
+      }
+    ]
+  },
+  "data_stores": [
+    {
+      "store": "DB2:TRANSACTION_TYPE",
+      "owner": "poc",
+      "readers_in": [
+        "COTRTLIC",
+        "COTRTUPC"
+      ],
+      "writers_in": [
+        "COBTUPDT",
+        "COTRTLIC",
+        "COTRTUPC"
+      ],
+      "readers_out": [],
+      "writers_out": [],
+      "scope_jobs_writing": []
+    },
+    {
+      "store": "DB2:TRANSACTION_TYPE_CATEGORY",
+      "owner": "poc",
+      "readers_in": [],
+      "writers_in": [],
+      "readers_out": [],
+      "writers_out": [],
+      "scope_jobs_writing": []
+    },
+    {
+      "store": "DSN:AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+      "owner": "shared",
+      "readers_in": [
+        "COACCT01"
+      ],
+      "writers_in": [],
+      "readers_out": [
+        "CBACT01C",
+        "CBEXPORT",
+        "COACTUPC",
+        "COACTVWC",
+        "COBIL00C",
+        "COPAUA0C",
+        "COPAUS0C"
+      ],
+      "writers_out": [
+        "CBACT04C",
+        "CBTRN02C",
+        "COACTUPC",
+        "COBIL00C"
+      ],
+      "scope_jobs_writing": []
+    },
+    {
+      "store": "DSN:AWS.M2.CARDDEMO.TRANCATG.PS",
+      "owner": "poc",
+      "readers_in": [],
+      "writers_in": [],
+      "readers_out": [],
+      "writers_out": [],
+      "scope_jobs_writing": [
+        "TRANEXTR"
+      ]
+    },
+    {
+      "store": "DSN:AWS.M2.CARDDEMO.TRANCATG.PS.BKUP",
+      "owner": "poc",
+      "readers_in": [],
+      "writers_in": [],
+      "readers_out": [],
+      "writers_out": [],
+      "scope_jobs_writing": [
+        "TRANEXTR"
+      ]
+    },
+    {
+      "store": "DSN:AWS.M2.CARDDEMO.TRANTYPE.BKUP",
+      "owner": "poc",
+      "readers_in": [],
+      "writers_in": [],
+      "readers_out": [],
+      "writers_out": [],
+      "scope_jobs_writing": [
+        "TRANEXTR"
+      ]
+    },
+    {
+      "store": "DSN:AWS.M2.CARDDEMO.TRANTYPE.PS",
+      "owner": "poc",
+      "readers_in": [],
+      "writers_in": [],
+      "readers_out": [],
+      "writers_out": [],
+      "scope_jobs_writing": [
+        "TRANEXTR"
+      ]
+    },
+    {
+      "store": "DSN:INPFILE",
+      "owner": "poc",
+      "readers_in": [
+        "COBTUPDT"
+      ],
+      "writers_in": [],
+      "readers_out": [],
+      "writers_out": [],
+      "scope_jobs_writing": []
+    }
+  ],
+  "boundary": [
+    {
+      "id": "data:DSN:AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+      "kind": "data",
+      "store": "DSN:AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+      "detail": "outside writers: CBACT04C, CBTRN02C, COACTUPC, COBIL00C",
+      "evidence": "app/app-vsam-mq/cbl/COACCT01.cbl:396",
+      "allowed": [
+        "legacy-system-of-record",
+        "migrate-with-sync-back"
+      ],
+      "default": "legacy-system-of-record"
+    },
+    {
+      "id": "lineage-out:DSN:AWS.M2.CARDDEMO.TRANCATG.PS->DSN:AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS",
+      "kind": "lineage-out",
+      "store": "DSN:AWS.M2.CARDDEMO.TRANCATG.PS",
+      "to": "DSN:AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS",
+      "detail": "via TRANCATG STEP15; used outside by CBTRN03C",
+      "evidence": "app/jcl/TRANCATG.jcl:54",
+      "allowed": [
+        "feed-legacy",
+        "legacy-job-unchanged"
+      ],
+      "default": "feed-legacy"
+    },
+    {
+      "id": "lineage-out:DSN:AWS.M2.CARDDEMO.TRANTYPE.PS->DSN:AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS",
+      "kind": "lineage-out",
+      "store": "DSN:AWS.M2.CARDDEMO.TRANTYPE.PS",
+      "to": "DSN:AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS",
+      "detail": "via TRANTYPE STEP15; used outside by CBTRN03C",
+      "evidence": "app/jcl/TRANTYPE.jcl:54",
+      "allowed": [
+        "feed-legacy",
+        "legacy-job-unchanged"
+      ],
+      "default": "feed-legacy"
+    },
+    {
+      "id": "navigation:COTRTLIC->COADM01C",
+      "kind": "navigation",
+      "from": "COTRTLIC",
+      "to": "COADM01C",
+      "detail": "XCTL CDEMO-TO-PROGRAM candidate",
+      "evidence": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:620",
+      "allowed": [
+        "facade",
+        "disable"
+      ],
+      "default": "facade"
+    },
+    {
+      "id": "navigation:COTRTUPC->COADM01C",
+      "kind": "navigation",
+      "from": "COTRTUPC",
+      "to": "COADM01C",
+      "detail": "XCTL CDEMO-TO-PROGRAM",
+      "evidence": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:457",
+      "allowed": [
+        "facade",
+        "disable"
+      ],
+      "default": "facade"
+    }
+  ],
+  "closure_hash": "d9a849c11592e1a4"
+}

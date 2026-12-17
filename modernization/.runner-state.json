@@ -1,4 +1,5 @@
 {
+  "schema": "runner-state/v2",
   "phases": {
     "0-readiness": {
       "status": "passed",
@@ -21,6 +22,34 @@
       "approved_at": "2026-12-17T17:30:31.174Z",
       "delegated_by": "Vinny Thanh, repo owner",
       "approved_via": "agent (CURSOR_AGENT)"
+    }
+  },
+  "scopes": {
+    "poc": {
+      "phases": {},
+      "definition": {
+        "status": "approved",
+        "at": "2026-12-17T17:30:51.239Z",
+        "runtime": "ide",
+        "closure_hash": "d9a849c11592e1a4",
+        "approved_by": "Cursor cloud agent bc-43fde85c",
+        "approved_at": "2026-12-17T17:31:00.654Z",
+        "delegated_by": "Vinny Thanh, repo owner",
+        "approved_via": "agent (CURSOR_AGENT)"
+      }
+    },
+    "shared": {
+      "phases": {},
+      "definition": {
+        "status": "approved",
+        "at": "2026-12-17T17:30:58.732Z",
+        "runtime": "ide",
+        "closure_hash": "c159b4ee092ff355",
+        "approved_by": "Cursor cloud agent bc-43fde85c",
+        "approved_at": "2026-12-17T17:31:00.910Z",
+        "delegated_by": "Vinny Thanh, repo owner",
+        "approved_via": "agent (CURSOR_AGENT)"
+      }
     }
   }
 }
