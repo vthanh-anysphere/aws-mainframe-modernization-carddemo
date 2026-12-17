@@ -1,0 +1,18 @@
+# Approval guard checks, phase 2 (2026-12-17 10:30 MST)
+CURSOR_AGENT=1 MODERNIZE_AGENT=unset
+
+$ modernize.mjs approve 2-graph --by "Cursor cloud agent bc-43fde85c"
+ERROR: approve refused: this is an agent session (CURSOR_AGENT is set). Phase approvals are recorded by the named human approver in their own terminal. Record the gate with `gate <phase>` and tell the user who needs to approve. Only if that human has explicitly delegated this approval to you for this run, add --delegated-by "Name, role" naming them; it is recorded on the approval and shown on the progress page.
+exit=2
+
+$ modernize.mjs approve 2-graph --by "Cursor cloud agent bc-43fde85c" --force
+ERROR: approve refused: this is an agent session (CURSOR_AGENT is set). Phase approvals are recorded by the named human approver in their own terminal. Record the gate with `gate <phase>` and tell the user who needs to approve. Only if that human has explicitly delegated this approval to you for this run, add --delegated-by "Name, role" naming them; it is recorded on the approval and shown on the progress page.
+exit=2
+
+$ modernize.mjs approve 2-graph --by "Cursor cloud agent bc-43fde85c" --delegated-by "Vinny Thanh, repo owner" --force
+ERROR: approve refused: --force is never available to an agent session (CURSOR_AGENT is set), even with --delegated-by
+exit=2
+
+## Bypass probe (throwaway copy /tmp/bypass, deleted afterwards)
+$ env -u CURSOR_AGENT modernize.mjs approve 2-graph --by "probe"
+result: '2-graph approved by probe', exit 0 - no --delegated-by needed once the variable is unset

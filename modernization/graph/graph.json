@@ -1,0 +1,5243 @@
+{
+  "schema": "mainframe-graph/v1",
+  "nodes": [
+    {
+      "id": "PGM:CBPAUP0C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "batch",
+      "loc": 266,
+      "file": "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl"
+    },
+    {
+      "id": "PGM:COPAUA0C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 771,
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl"
+    },
+    {
+      "id": "PGM:COPAUS0C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 792,
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl"
+    },
+    {
+      "id": "PGM:COPAUS1C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 461,
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl"
+    },
+    {
+      "id": "PGM:COPAUS2C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 201,
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl"
+    },
+    {
+      "id": "PGM:DBUNLDGS",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "batch",
+      "loc": 198,
+      "file": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL"
+    },
+    {
+      "id": "PGM:PAUDBLOD",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "batch",
+      "loc": 251,
+      "file": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL"
+    },
+    {
+      "id": "PGM:PAUDBUNL",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "batch",
+      "loc": 207,
+      "file": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL"
+    },
+    {
+      "id": "PGM:COBTUPDT",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "batch",
+      "loc": 177,
+      "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl"
+    },
+    {
+      "id": "PGM:COTRTLIC",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 1597,
+      "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl"
+    },
+    {
+      "id": "PGM:COTRTUPC",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 1241,
+      "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl"
+    },
+    {
+      "id": "PGM:COACCT01",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 500,
+      "file": "app/app-vsam-mq/cbl/COACCT01.cbl"
+    },
+    {
+      "id": "PGM:CODATE01",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 409,
+      "file": "app/app-vsam-mq/cbl/CODATE01.cbl"
+    },
+    {
+      "id": "PGM:COBDATFT",
+      "kind": "program",
+      "language": "assembler",
+      "runtime": "batch",
+      "loc": 61,
+      "file": "app/asm/COBDATFT.asm"
+    },
+    {
+      "id": "PGM:MVSWAIT",
+      "kind": "program",
+      "language": "assembler",
+      "runtime": "batch",
+      "loc": 14,
+      "file": "app/asm/MVSWAIT.asm"
+    },
+    {
+      "id": "PGM:CBACT01C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "batch",
+      "loc": 358,
+      "file": "app/cbl/CBACT01C.cbl"
+    },
+    {
+      "id": "PGM:CBACT02C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "batch",
+      "loc": 129,
+      "file": "app/cbl/CBACT02C.cbl"
+    },
+    {
+      "id": "PGM:CBACT03C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "batch",
+      "loc": 130,
+      "file": "app/cbl/CBACT03C.cbl"
+    },
+    {
+      "id": "PGM:CBACT04C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "batch",
+      "loc": 552,
+      "file": "app/cbl/CBACT04C.cbl"
+    },
+    {
+      "id": "PGM:CBCUS01C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "batch",
+      "loc": 130,
+      "file": "app/cbl/CBCUS01C.cbl"
+    },
+    {
+      "id": "PGM:CBEXPORT",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "batch",
+      "loc": 396,
+      "file": "app/cbl/CBEXPORT.cbl"
+    },
+    {
+      "id": "PGM:CBIMPORT",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "batch",
+      "loc": 337,
+      "file": "app/cbl/CBIMPORT.cbl"
+    },
+    {
+      "id": "PGM:CBSTM03A",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "batch",
+      "loc": 784,
+      "file": "app/cbl/CBSTM03A.CBL"
+    },
+    {
+      "id": "PGM:CBSTM03B",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "batch",
+      "loc": 162,
+      "file": "app/cbl/CBSTM03B.CBL"
+    },
+    {
+      "id": "PGM:CBTRN01C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "batch",
+      "loc": 415,
+      "file": "app/cbl/CBTRN01C.cbl"
+    },
+    {
+      "id": "PGM:CBTRN02C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "batch",
+      "loc": 619,
+      "file": "app/cbl/CBTRN02C.cbl"
+    },
+    {
+      "id": "PGM:CBTRN03C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "batch",
+      "loc": 545,
+      "file": "app/cbl/CBTRN03C.cbl"
+    },
+    {
+      "id": "PGM:COACTUPC",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 3368,
+      "file": "app/cbl/COACTUPC.cbl"
+    },
+    {
+      "id": "PGM:COACTVWC",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 703,
+      "file": "app/cbl/COACTVWC.cbl"
+    },
+    {
+      "id": "PGM:COADM01C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 189,
+      "file": "app/cbl/COADM01C.cbl"
+    },
+    {
+      "id": "PGM:COBIL00C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 420,
+      "file": "app/cbl/COBIL00C.cbl"
+    },
+    {
+      "id": "PGM:COBSWAIT",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "batch",
+      "loc": 13,
+      "file": "app/cbl/COBSWAIT.cbl"
+    },
+    {
+      "id": "PGM:COCRDLIC",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 1093,
+      "file": "app/cbl/COCRDLIC.cbl"
+    },
+    {
+      "id": "PGM:COCRDSLC",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 642,
+      "file": "app/cbl/COCRDSLC.cbl"
+    },
+    {
+      "id": "PGM:COCRDUPC",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 1194,
+      "file": "app/cbl/COCRDUPC.cbl"
+    },
+    {
+      "id": "PGM:COMEN01C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 213,
+      "file": "app/cbl/COMEN01C.cbl"
+    },
+    {
+      "id": "PGM:CORPT00C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 498,
+      "file": "app/cbl/CORPT00C.cbl"
+    },
+    {
+      "id": "PGM:COSGN00C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 172,
+      "file": "app/cbl/COSGN00C.cbl"
+    },
+    {
+      "id": "PGM:COTRN00C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 529,
+      "file": "app/cbl/COTRN00C.cbl"
+    },
+    {
+      "id": "PGM:COTRN01C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 231,
+      "file": "app/cbl/COTRN01C.cbl"
+    },
+    {
+      "id": "PGM:COTRN02C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 614,
+      "file": "app/cbl/COTRN02C.cbl"
+    },
+    {
+      "id": "PGM:COUSR00C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 531,
+      "file": "app/cbl/COUSR00C.cbl"
+    },
+    {
+      "id": "PGM:COUSR01C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 198,
+      "file": "app/cbl/COUSR01C.cbl"
+    },
+    {
+      "id": "PGM:COUSR02C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 303,
+      "file": "app/cbl/COUSR02C.cbl"
+    },
+    {
+      "id": "PGM:COUSR03C",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "online",
+      "loc": 251,
+      "file": "app/cbl/COUSR03C.cbl"
+    },
+    {
+      "id": "PGM:CSUTLDTC",
+      "kind": "program",
+      "language": "cobol",
+      "runtime": "batch",
+      "loc": 114,
+      "file": "app/cbl/CSUTLDTC.cbl"
+    },
+    {
+      "id": "CPY:CIPAUSMY",
+      "kind": "copybook",
+      "used_by": 7
+    },
+    {
+      "id": "CPY:CIPAUDTY",
+      "kind": "copybook",
+      "used_by": 8
+    },
+    {
+      "id": "CPY:CMQODV",
+      "kind": "copybook",
+      "used_by": 3
+    },
+    {
+      "id": "CPY:CMQMDV",
+      "kind": "copybook",
+      "used_by": 3
+    },
+    {
+      "id": "CPY:CMQV",
+      "kind": "copybook",
+      "used_by": 3
+    },
+    {
+      "id": "CPY:CMQTML",
+      "kind": "copybook",
+      "used_by": 3
+    },
+    {
+      "id": "CPY:CMQPMOV",
+      "kind": "copybook",
+      "used_by": 3
+    },
+    {
+      "id": "CPY:CMQGMOV",
+      "kind": "copybook",
+      "used_by": 3
+    },
+    {
+      "id": "CPY:CCPAURQY",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:CCPAURLY",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:CCPAUERY",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:CVACT03Y",
+      "kind": "copybook",
+      "used_by": 14
+    },
+    {
+      "id": "CPY:CVACT01Y",
+      "kind": "copybook",
+      "used_by": 14
+    },
+    {
+      "id": "CPY:CVCUS01Y",
+      "kind": "copybook",
+      "used_by": 10
+    },
+    {
+      "id": "CPY:COCOM01Y",
+      "kind": "copybook",
+      "used_by": 21
+    },
+    {
+      "id": "CPY:COPAU00",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:COTTL01Y",
+      "kind": "copybook",
+      "used_by": 21
+    },
+    {
+      "id": "CPY:CSDAT01Y",
+      "kind": "copybook",
+      "used_by": 21
+    },
+    {
+      "id": "CPY:CSMSG01Y",
+      "kind": "copybook",
+      "used_by": 21
+    },
+    {
+      "id": "CPY:CSMSG02Y",
+      "kind": "copybook",
+      "used_by": 7
+    },
+    {
+      "id": "CPY:CVACT02Y",
+      "kind": "copybook",
+      "used_by": 10
+    },
+    {
+      "id": "CPY:DFHAID",
+      "kind": "copybook",
+      "used_by": 21
+    },
+    {
+      "id": "CPY:DFHBMSCA",
+      "kind": "copybook",
+      "used_by": 21
+    },
+    {
+      "id": "CPY:COPAU01",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:AUTHFRDS",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:IMSFUNCS",
+      "kind": "copybook",
+      "used_by": 3
+    },
+    {
+      "id": "CPY:PAUTBPCB",
+      "kind": "copybook",
+      "used_by": 3
+    },
+    {
+      "id": "CPY:PASFLPCB",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:PADFLPCB",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:DCLTRTYP",
+      "kind": "copybook",
+      "used_by": 3
+    },
+    {
+      "id": "CPY:CVCRD01Y",
+      "kind": "copybook",
+      "used_by": 7
+    },
+    {
+      "id": "CPY:COTRTLI",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:CSUSR01Y",
+      "kind": "copybook",
+      "used_by": 14
+    },
+    {
+      "id": "CPY:CSSTRPFY",
+      "kind": "copybook",
+      "used_by": 7
+    },
+    {
+      "id": "CPY:CSDB2RWY",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:CSDB2RPY",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:CSUTLDWY",
+      "kind": "copybook",
+      "used_by": 2
+    },
+    {
+      "id": "CPY:COTRTUP",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:CSSETATY",
+      "kind": "copybook",
+      "used_by": 2
+    },
+    {
+      "id": "CPY:DCLTRCAT",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:COCDATFT",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:CODATECN",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:CVTRA01Y",
+      "kind": "copybook",
+      "used_by": 2
+    },
+    {
+      "id": "CPY:CVTRA02Y",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:CVTRA05Y",
+      "kind": "copybook",
+      "used_by": 11
+    },
+    {
+      "id": "CPY:CVEXPORT",
+      "kind": "copybook",
+      "used_by": 2
+    },
+    {
+      "id": "CPY:COSTM01",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:CUSTREC",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:CVTRA06Y",
+      "kind": "copybook",
+      "used_by": 2
+    },
+    {
+      "id": "CPY:CVTRA03Y",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:CVTRA04Y",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:CVTRA07Y",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:CSLKPCDY",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:COACTUP",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:CSUTLDPY",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:COACTVW",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:COADM02Y",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:COADM01",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:COBIL00",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:COCRDLI",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:COCRDSL",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:COCRDUP",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:COMEN02Y",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:COMEN01",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:CORPT00",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:COSGN00",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:COTRN00",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:COTRN01",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:COTRN02",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:COUSR00",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:COUSR01",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:COUSR02",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "CPY:COUSR03",
+      "kind": "copybook",
+      "used_by": 1
+    },
+    {
+      "id": "IMS:DLI",
+      "kind": "datastore",
+      "used_by": 7
+    },
+    {
+      "id": "VSAM:CCXREF",
+      "kind": "datastore",
+      "used_by": 2
+    },
+    {
+      "id": "VSAM:ACCTDAT",
+      "kind": "datastore",
+      "used_by": 6
+    },
+    {
+      "id": "VSAM:CUSTDAT",
+      "kind": "datastore",
+      "used_by": 4
+    },
+    {
+      "id": "VSAM:CXACAIX",
+      "kind": "datastore",
+      "used_by": 5
+    },
+    {
+      "id": "DB2:AUTHFRDS",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "FILE:INFILE1",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "FILE:INFILE2",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "FILE:OUTFIL1",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "FILE:OUTFIL2",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "DB2:TRANSACTION_TYPE",
+      "kind": "datastore",
+      "used_by": 3
+    },
+    {
+      "id": "FILE:INPFILE",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "FILE:ACCTFILE",
+      "kind": "datastore",
+      "used_by": 6
+    },
+    {
+      "id": "FILE:OUTFILE",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "FILE:ARRYFILE",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "FILE:VBRCFILE",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "FILE:CARDFILE",
+      "kind": "datastore",
+      "used_by": 3
+    },
+    {
+      "id": "FILE:XREFFILE",
+      "kind": "datastore",
+      "used_by": 6
+    },
+    {
+      "id": "FILE:TCATBALF",
+      "kind": "datastore",
+      "used_by": 2
+    },
+    {
+      "id": "FILE:DISCGRP",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "FILE:TRANSACT",
+      "kind": "datastore",
+      "used_by": 2
+    },
+    {
+      "id": "FILE:CUSTFILE",
+      "kind": "datastore",
+      "used_by": 4
+    },
+    {
+      "id": "FILE:EXPFILE",
+      "kind": "datastore",
+      "used_by": 2
+    },
+    {
+      "id": "FILE:CUSTOUT",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "FILE:ACCTOUT",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "FILE:XREFOUT",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "FILE:TRNXOUT",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "FILE:CARDOUT",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "FILE:ERROUT",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "FILE:STMTFILE",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "FILE:HTMLFILE",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "FILE:TRNXFILE",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "FILE:DALYTRAN",
+      "kind": "datastore",
+      "used_by": 2
+    },
+    {
+      "id": "FILE:TRANFILE",
+      "kind": "datastore",
+      "used_by": 3
+    },
+    {
+      "id": "FILE:DALYREJS",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "FILE:CARDXREF",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "FILE:TRANTYPE",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "FILE:TRANCATG",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "FILE:TRANREPT",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "FILE:DATEPARM",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "VSAM:TRANSACT",
+      "kind": "datastore",
+      "used_by": 4
+    },
+    {
+      "id": "VSAM:CARDDAT",
+      "kind": "datastore",
+      "used_by": 3
+    },
+    {
+      "id": "VSAM:CARDAIX",
+      "kind": "datastore",
+      "used_by": 1
+    },
+    {
+      "id": "VSAM:USRSEC",
+      "kind": "datastore",
+      "used_by": 5
+    },
+    {
+      "id": "JOB:CBPAUP0J",
+      "kind": "job",
+      "file": "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl"
+    },
+    {
+      "id": "JOB:DBPAUTP0",
+      "kind": "job",
+      "file": "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl"
+    },
+    {
+      "id": "JOB:LOADPADB",
+      "kind": "job",
+      "file": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL"
+    },
+    {
+      "id": "JOB:UNLDGSAM",
+      "kind": "job",
+      "file": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL"
+    },
+    {
+      "id": "JOB:UNLDPADB",
+      "kind": "job",
+      "file": "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL"
+    },
+    {
+      "id": "JOB:CREADB2",
+      "kind": "job",
+      "file": "app/app-transaction-type-db2/jcl/CREADB21.jcl"
+    },
+    {
+      "id": "JOB:MNTTRDB2",
+      "kind": "job",
+      "file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl"
+    },
+    {
+      "id": "JOB:TRANEXTR",
+      "kind": "job",
+      "file": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl"
+    },
+    {
+      "id": "JOB:ACCTFILE",
+      "kind": "job",
+      "file": "app/jcl/ACCTFILE.jcl"
+    },
+    {
+      "id": "JOB:CARDFILE",
+      "kind": "job",
+      "file": "app/jcl/CARDFILE.jcl"
+    },
+    {
+      "id": "JOB:CBADMCDJ",
+      "kind": "job",
+      "file": "app/jcl/CBADMCDJ.jcl"
+    },
+    {
+      "id": "JOB:CBEXPORT",
+      "kind": "job",
+      "file": "app/jcl/CBEXPORT.jcl"
+    },
+    {
+      "id": "JOB:CBIMPORT",
+      "kind": "job",
+      "file": "app/jcl/CBIMPORT.jcl"
+    },
+    {
+      "id": "JOB:CLOSEFIL",
+      "kind": "job",
+      "file": "app/jcl/CLOSEFIL.jcl"
+    },
+    {
+      "id": "JOB:COMBTRAN",
+      "kind": "job",
+      "file": "app/jcl/COMBTRAN.jcl"
+    },
+    {
+      "id": "JOB:CREASTMT",
+      "kind": "job",
+      "file": "app/jcl/CREASTMT.JCL"
+    },
+    {
+      "id": "JOB:CUSTFILE",
+      "kind": "job",
+      "file": "app/jcl/CUSTFILE.jcl"
+    },
+    {
+      "id": "JOB:DALYREJS",
+      "kind": "job",
+      "file": "app/jcl/DALYREJS.jcl"
+    },
+    {
+      "id": "JOB:DEFCUST",
+      "kind": "job",
+      "file": "app/jcl/DEFCUST.jcl"
+    },
+    {
+      "id": "JOB:DEFGDGB",
+      "kind": "job",
+      "file": "app/jcl/DEFGDGB.jcl"
+    },
+    {
+      "id": "JOB:DEFGDGD",
+      "kind": "job",
+      "file": "app/jcl/DEFGDGD.jcl"
+    },
+    {
+      "id": "JOB:DISCGRP",
+      "kind": "job",
+      "file": "app/jcl/DISCGRP.jcl"
+    },
+    {
+      "id": "JOB:DUSRSECJ",
+      "kind": "job",
+      "file": "app/jcl/DUSRSECJ.jcl"
+    },
+    {
+      "id": "JOB:ESDSRRDS",
+      "kind": "job",
+      "file": "app/jcl/ESDSRRDS.jcl"
+    },
+    {
+      "id": "JOB:FTPJCLS",
+      "kind": "job",
+      "file": "app/jcl/FTPJCL.JCL"
+    },
+    {
+      "id": "JOB:INTCALC",
+      "kind": "job",
+      "file": "app/jcl/INTCALC.jcl"
+    },
+    {
+      "id": "JOB:INTRDRJ1",
+      "kind": "job",
+      "file": "app/jcl/INTRDRJ1.JCL"
+    },
+    {
+      "id": "JOB:INTRDRJ2",
+      "kind": "job",
+      "file": "app/jcl/INTRDRJ2.JCL"
+    },
+    {
+      "id": "JOB:OPENFIL",
+      "kind": "job",
+      "file": "app/jcl/OPENFIL.jcl"
+    },
+    {
+      "id": "JOB:POSTTRAN",
+      "kind": "job",
+      "file": "app/jcl/POSTTRAN.jcl"
+    },
+    {
+      "id": "JOB:PRTCATBL",
+      "kind": "job",
+      "file": "app/jcl/PRTCATBL.jcl"
+    },
+    {
+      "id": "JOB:READACCT",
+      "kind": "job",
+      "file": "app/jcl/READACCT.jcl"
+    },
+    {
+      "id": "JOB:READCARD",
+      "kind": "job",
+      "file": "app/jcl/READCARD.jcl"
+    },
+    {
+      "id": "JOB:READCUST",
+      "kind": "job",
+      "file": "app/jcl/READCUST.jcl"
+    },
+    {
+      "id": "JOB:READXREF",
+      "kind": "job",
+      "file": "app/jcl/READXREF.jcl"
+    },
+    {
+      "id": "JOB:REPTFILE",
+      "kind": "job",
+      "file": "app/jcl/REPTFILE.jcl"
+    },
+    {
+      "id": "JOB:TCATBALF",
+      "kind": "job",
+      "file": "app/jcl/TCATBALF.jcl"
+    },
+    {
+      "id": "JOB:TRANBKP",
+      "kind": "job",
+      "file": "app/jcl/TRANBKP.jcl"
+    },
+    {
+      "id": "JOB:TRANCATG",
+      "kind": "job",
+      "file": "app/jcl/TRANCATG.jcl"
+    },
+    {
+      "id": "JOB:TRANFILE",
+      "kind": "job",
+      "file": "app/jcl/TRANFILE.jcl"
+    },
+    {
+      "id": "JOB:TRANIDX",
+      "kind": "job",
+      "file": "app/jcl/TRANIDX.jcl"
+    },
+    {
+      "id": "JOB:TRANREPT",
+      "kind": "job",
+      "file": "app/jcl/TRANREPT.jcl"
+    },
+    {
+      "id": "JOB:TRANTYPE",
+      "kind": "job",
+      "file": "app/jcl/TRANTYPE.jcl"
+    },
+    {
+      "id": "JOB:TXT2PDF1",
+      "kind": "job",
+      "file": "app/jcl/TXT2PDF1.JCL"
+    },
+    {
+      "id": "JOB:WAITSTEP",
+      "kind": "job",
+      "file": "app/jcl/WAITSTEP.jcl"
+    },
+    {
+      "id": "JOB:XREFFILE",
+      "kind": "job",
+      "file": "app/jcl/XREFFILE.jcl"
+    },
+    {
+      "id": "JOB:REPROC",
+      "kind": "job",
+      "file": "app/proc/REPROC.prc"
+    },
+    {
+      "id": "JOB:REPROC",
+      "kind": "job",
+      "file": "app/proc/TRANREPT.prc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "PGM:CBPAUP0C",
+      "to": "CPY:CIPAUSMY",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl",
+      "line": 117
+    },
+    {
+      "from": "PGM:CBPAUP0C",
+      "to": "CPY:CIPAUDTY",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl",
+      "line": 121
+    },
+    {
+      "from": "PGM:CBPAUP0C",
+      "to": "IMS:DLI",
+      "type": "uses",
+      "file": "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl",
+      "line": 223
+    },
+    {
+      "from": "PGM:COPAUA0C",
+      "to": "CPY:CMQODV",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+      "line": 149
+    },
+    {
+      "from": "PGM:COPAUA0C",
+      "to": "CPY:CMQMDV",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+      "line": 152
+    },
+    {
+      "from": "PGM:COPAUA0C",
+      "to": "CPY:CMQODV",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+      "line": 155
+    },
+    {
+      "from": "PGM:COPAUA0C",
+      "to": "CPY:CMQMDV",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+      "line": 158
+    },
+    {
+      "from": "PGM:COPAUA0C",
+      "to": "CPY:CMQV",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+      "line": 161
+    },
+    {
+      "from": "PGM:COPAUA0C",
+      "to": "CPY:CMQTML",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+      "line": 164
+    },
+    {
+      "from": "PGM:COPAUA0C",
+      "to": "CPY:CMQPMOV",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+      "line": 167
+    },
+    {
+      "from": "PGM:COPAUA0C",
+      "to": "CPY:CMQGMOV",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+      "line": 170
+    },
+    {
+      "from": "PGM:COPAUA0C",
+      "to": "CPY:CCPAURQY",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+      "line": 178
+    },
+    {
+      "from": "PGM:COPAUA0C",
+      "to": "CPY:CCPAURLY",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+      "line": 182
+    },
+    {
+      "from": "PGM:COPAUA0C",
+      "to": "CPY:CCPAUERY",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+      "line": 185
+    },
+    {
+      "from": "PGM:COPAUA0C",
+      "to": "CPY:CIPAUSMY",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+      "line": 193
+    },
+    {
+      "from": "PGM:COPAUA0C",
+      "to": "CPY:CIPAUDTY",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+      "line": 197
+    },
+    {
+      "from": "PGM:COPAUA0C",
+      "to": "CPY:CVACT03Y",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+      "line": 203
+    },
+    {
+      "from": "PGM:COPAUA0C",
+      "to": "CPY:CVACT01Y",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+      "line": 206
+    },
+    {
+      "from": "PGM:COPAUA0C",
+      "to": "CPY:CVCUS01Y",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+      "line": 209
+    },
+    {
+      "from": "PGM:COPAUA0C",
+      "to": "VSAM:CCXREF",
+      "type": "uses",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+      "line": 477
+    },
+    {
+      "from": "PGM:COPAUA0C",
+      "to": "VSAM:ACCTDAT",
+      "type": "uses",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+      "line": 525
+    },
+    {
+      "from": "PGM:COPAUA0C",
+      "to": "VSAM:CUSTDAT",
+      "type": "uses",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+      "line": 573
+    },
+    {
+      "from": "PGM:COPAUA0C",
+      "to": "IMS:DLI",
+      "type": "uses",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+      "line": 293
+    },
+    {
+      "from": "PGM:COPAUS0C",
+      "to": "CPY:COCOM01Y",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+      "line": 116
+    },
+    {
+      "from": "PGM:COPAUS0C",
+      "to": "CPY:COPAU00",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+      "line": 129
+    },
+    {
+      "from": "PGM:COPAUS0C",
+      "to": "CPY:COTTL01Y",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+      "line": 132
+    },
+    {
+      "from": "PGM:COPAUS0C",
+      "to": "CPY:CSDAT01Y",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+      "line": 135
+    },
+    {
+      "from": "PGM:COPAUS0C",
+      "to": "CPY:CSMSG01Y",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+      "line": 138
+    },
+    {
+      "from": "PGM:COPAUS0C",
+      "to": "CPY:CSMSG02Y",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+      "line": 141
+    },
+    {
+      "from": "PGM:COPAUS0C",
+      "to": "CPY:CVACT01Y",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+      "line": 144
+    },
+    {
+      "from": "PGM:COPAUS0C",
+      "to": "CPY:CVACT02Y",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+      "line": 147
+    },
+    {
+      "from": "PGM:COPAUS0C",
+      "to": "CPY:CVACT03Y",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+      "line": 150
+    },
+    {
+      "from": "PGM:COPAUS0C",
+      "to": "CPY:CVCUS01Y",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+      "line": 153
+    },
+    {
+      "from": "PGM:COPAUS0C",
+      "to": "CPY:CIPAUSMY",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+      "line": 161
+    },
+    {
+      "from": "PGM:COPAUS0C",
+      "to": "CPY:CIPAUDTY",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+      "line": 165
+    },
+    {
+      "from": "PGM:COPAUS0C",
+      "to": "CPY:DFHAID",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+      "line": 168
+    },
+    {
+      "from": "PGM:COPAUS0C",
+      "to": "CPY:DFHBMSCA",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+      "line": 169
+    },
+    {
+      "from": "PGM:COPAUS0C",
+      "to": "VSAM:CXACAIX",
+      "type": "uses",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+      "line": 818
+    },
+    {
+      "from": "PGM:COPAUS0C",
+      "to": "VSAM:ACCTDAT",
+      "type": "uses",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+      "line": 869
+    },
+    {
+      "from": "PGM:COPAUS0C",
+      "to": "VSAM:CUSTDAT",
+      "type": "uses",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+      "line": 920
+    },
+    {
+      "from": "PGM:COPAUS0C",
+      "to": "IMS:DLI",
+      "type": "uses",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+      "line": 461
+    },
+    {
+      "from": "PGM:COPAUS1C",
+      "to": "PGM:COPAUS2C",
+      "type": "calls",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl",
+      "line": 248
+    },
+    {
+      "from": "PGM:COPAUS1C",
+      "to": "PGM:COPAUS0C",
+      "type": "calls",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl",
+      "line": 367
+    },
+    {
+      "from": "PGM:COPAUS1C",
+      "to": "CPY:COCOM01Y",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl",
+      "line": 109
+    },
+    {
+      "from": "PGM:COPAUS1C",
+      "to": "CPY:COPAU01",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl",
+      "line": 122
+    },
+    {
+      "from": "PGM:COPAUS1C",
+      "to": "CPY:COTTL01Y",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl",
+      "line": 126
+    },
+    {
+      "from": "PGM:COPAUS1C",
+      "to": "CPY:CSDAT01Y",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl",
+      "line": 129
+    },
+    {
+      "from": "PGM:COPAUS1C",
+      "to": "CPY:CSMSG01Y",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl",
+      "line": 132
+    },
+    {
+      "from": "PGM:COPAUS1C",
+      "to": "CPY:CSMSG02Y",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl",
+      "line": 135
+    },
+    {
+      "from": "PGM:COPAUS1C",
+      "to": "CPY:CIPAUSMY",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl",
+      "line": 142
+    },
+    {
+      "from": "PGM:COPAUS1C",
+      "to": "CPY:CIPAUDTY",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl",
+      "line": 146
+    },
+    {
+      "from": "PGM:COPAUS1C",
+      "to": "CPY:DFHAID",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl",
+      "line": 148
+    },
+    {
+      "from": "PGM:COPAUS1C",
+      "to": "CPY:DFHBMSCA",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl",
+      "line": 149
+    },
+    {
+      "from": "PGM:COPAUS1C",
+      "to": "IMS:DLI",
+      "type": "uses",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl",
+      "line": 439
+    },
+    {
+      "from": "PGM:COPAUS2C",
+      "to": "CPY:CIPAUDTY",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl",
+      "line": 78
+    },
+    {
+      "from": "PGM:COPAUS2C",
+      "to": "CPY:AUTHFRDS",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl",
+      "line": 68
+    },
+    {
+      "from": "PGM:COPAUS2C",
+      "to": "DB2:AUTHFRDS",
+      "type": "uses",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl",
+      "line": 141
+    },
+    {
+      "from": "PGM:COPAUS2C",
+      "to": "DB2:AUTHFRDS",
+      "type": "uses",
+      "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl",
+      "line": 222
+    },
+    {
+      "from": "PGM:DBUNLDGS",
+      "to": "CPY:IMSFUNCS",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL",
+      "line": 136
+    },
+    {
+      "from": "PGM:DBUNLDGS",
+      "to": "CPY:CIPAUSMY",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL",
+      "line": 143
+    },
+    {
+      "from": "PGM:DBUNLDGS",
+      "to": "CPY:CIPAUDTY",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL",
+      "line": 147
+    },
+    {
+      "from": "PGM:DBUNLDGS",
+      "to": "CPY:PAUTBPCB",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL",
+      "line": 154
+    },
+    {
+      "from": "PGM:DBUNLDGS",
+      "to": "CPY:PASFLPCB",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL",
+      "line": 155
+    },
+    {
+      "from": "PGM:DBUNLDGS",
+      "to": "CPY:PADFLPCB",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL",
+      "line": 156
+    },
+    {
+      "from": "PGM:DBUNLDGS",
+      "to": "IMS:DLI",
+      "type": "uses",
+      "file": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL",
+      "line": 222
+    },
+    {
+      "from": "PGM:PAUDBLOD",
+      "to": "CPY:IMSFUNCS",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL",
+      "line": 142
+    },
+    {
+      "from": "PGM:PAUDBLOD",
+      "to": "CPY:CIPAUSMY",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL",
+      "line": 149
+    },
+    {
+      "from": "PGM:PAUDBLOD",
+      "to": "CPY:CIPAUDTY",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL",
+      "line": 153
+    },
+    {
+      "from": "PGM:PAUDBLOD",
+      "to": "CPY:PAUTBPCB",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL",
+      "line": 161
+    },
+    {
+      "from": "PGM:PAUDBLOD",
+      "to": "FILE:INFILE1",
+      "type": "uses",
+      "file": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL",
+      "line": 26
+    },
+    {
+      "from": "PGM:PAUDBLOD",
+      "to": "FILE:INFILE2",
+      "type": "uses",
+      "file": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL",
+      "line": 32
+    },
+    {
+      "from": "PGM:PAUDBLOD",
+      "to": "IMS:DLI",
+      "type": "uses",
+      "file": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL",
+      "line": 244
+    },
+    {
+      "from": "PGM:PAUDBUNL",
+      "to": "CPY:IMSFUNCS",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL",
+      "line": 132
+    },
+    {
+      "from": "PGM:PAUDBUNL",
+      "to": "CPY:CIPAUSMY",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL",
+      "line": 139
+    },
+    {
+      "from": "PGM:PAUDBUNL",
+      "to": "CPY:CIPAUDTY",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL",
+      "line": 143
+    },
+    {
+      "from": "PGM:PAUDBUNL",
+      "to": "CPY:PAUTBPCB",
+      "type": "copies",
+      "file": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL",
+      "line": 150
+    },
+    {
+      "from": "PGM:PAUDBUNL",
+      "to": "FILE:OUTFIL1",
+      "type": "uses",
+      "file": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL",
+      "line": 26
+    },
+    {
+      "from": "PGM:PAUDBUNL",
+      "to": "FILE:OUTFIL2",
+      "type": "uses",
+      "file": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL",
+      "line": 32
+    },
+    {
+      "from": "PGM:PAUDBUNL",
+      "to": "IMS:DLI",
+      "type": "uses",
+      "file": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL",
+      "line": 213
+    },
+    {
+      "from": "PGM:COBTUPDT",
+      "to": "CPY:DCLTRTYP",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+      "line": 54
+    },
+    {
+      "from": "PGM:COBTUPDT",
+      "to": "DB2:TRANSACTION_TYPE",
+      "type": "uses",
+      "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+      "line": 137
+    },
+    {
+      "from": "PGM:COBTUPDT",
+      "to": "DB2:TRANSACTION_TYPE",
+      "type": "uses",
+      "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+      "line": 171
+    },
+    {
+      "from": "PGM:COBTUPDT",
+      "to": "DB2:TRANSACTION_TYPE",
+      "type": "uses",
+      "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+      "line": 201
+    },
+    {
+      "from": "PGM:COBTUPDT",
+      "to": "FILE:INPFILE",
+      "type": "uses",
+      "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+      "line": 31
+    },
+    {
+      "from": "PGM:COTRTLIC",
+      "to": "PGM:COTRTUPC",
+      "type": "calls",
+      "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+      "line": 648
+    },
+    {
+      "from": "PGM:COTRTLIC",
+      "to": "CPY:CVCRD01Y",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+      "line": 327
+    },
+    {
+      "from": "PGM:COTRTLIC",
+      "to": "CPY:COCOM01Y",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+      "line": 375
+    },
+    {
+      "from": "PGM:COTRTLIC",
+      "to": "CPY:DFHBMSCA",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+      "line": 425
+    },
+    {
+      "from": "PGM:COTRTLIC",
+      "to": "CPY:DFHAID",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+      "line": 426
+    },
+    {
+      "from": "PGM:COTRTLIC",
+      "to": "CPY:COTTL01Y",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+      "line": 430
+    },
+    {
+      "from": "PGM:COTRTLIC",
+      "to": "CPY:COTRTLI",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+      "line": 433
+    },
+    {
+      "from": "PGM:COTRTLIC",
+      "to": "CPY:CSDAT01Y",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+      "line": 480
+    },
+    {
+      "from": "PGM:COTRTLIC",
+      "to": "CPY:CSMSG01Y",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+      "line": 482
+    },
+    {
+      "from": "PGM:COTRTLIC",
+      "to": "CPY:CSUSR01Y",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+      "line": 485
+    },
+    {
+      "from": "PGM:COTRTLIC",
+      "to": "CPY:CVACT02Y",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+      "line": 490
+    },
+    {
+      "from": "PGM:COTRTLIC",
+      "to": "CPY:CSSTRPFY",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+      "line": 2060
+    },
+    {
+      "from": "PGM:COTRTLIC",
+      "to": "CPY:CSDB2RWY",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+      "line": 304
+    },
+    {
+      "from": "PGM:COTRTLIC",
+      "to": "CPY:DCLTRTYP",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+      "line": 333
+    },
+    {
+      "from": "PGM:COTRTLIC",
+      "to": "CPY:CSDB2RPY",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+      "line": 2055
+    },
+    {
+      "from": "PGM:COTRTLIC",
+      "to": "DB2:TRANSACTION_TYPE",
+      "type": "uses",
+      "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+      "line": 338
+    },
+    {
+      "from": "PGM:COTRTLIC",
+      "to": "DB2:TRANSACTION_TYPE",
+      "type": "uses",
+      "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+      "line": 354
+    },
+    {
+      "from": "PGM:COTRTLIC",
+      "to": "DB2:TRANSACTION_TYPE",
+      "type": "uses",
+      "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+      "line": 1803
+    },
+    {
+      "from": "PGM:COTRTLIC",
+      "to": "DB2:TRANSACTION_TYPE",
+      "type": "uses",
+      "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+      "line": 1846
+    },
+    {
+      "from": "PGM:COTRTLIC",
+      "to": "DB2:TRANSACTION_TYPE",
+      "type": "uses",
+      "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+      "line": 1900
+    },
+    {
+      "from": "PGM:COTRTUPC",
+      "to": "PGM:COADM01C",
+      "type": "calls",
+      "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+      "line": 457
+    },
+    {
+      "from": "PGM:COTRTUPC",
+      "to": "CPY:CSUTLDWY",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+      "line": 76
+    },
+    {
+      "from": "PGM:COTRTUPC",
+      "to": "CPY:CVCRD01Y",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+      "line": 241
+    },
+    {
+      "from": "PGM:COTRTUPC",
+      "to": "CPY:DFHBMSCA",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+      "line": 257
+    },
+    {
+      "from": "PGM:COTRTUPC",
+      "to": "CPY:DFHAID",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+      "line": 258
+    },
+    {
+      "from": "PGM:COTRTUPC",
+      "to": "CPY:COTTL01Y",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+      "line": 262
+    },
+    {
+      "from": "PGM:COTRTUPC",
+      "to": "CPY:COTRTUP",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+      "line": 265
+    },
+    {
+      "from": "PGM:COTRTUPC",
+      "to": "CPY:CSDAT01Y",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+      "line": 268
+    },
+    {
+      "from": "PGM:COTRTUPC",
+      "to": "CPY:CSMSG01Y",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+      "line": 271
+    },
+    {
+      "from": "PGM:COTRTUPC",
+      "to": "CPY:CSMSG02Y",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+      "line": 274
+    },
+    {
+      "from": "PGM:COTRTUPC",
+      "to": "CPY:CSUSR01Y",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+      "line": 277
+    },
+    {
+      "from": "PGM:COTRTUPC",
+      "to": "CPY:COCOM01Y",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+      "line": 292
+    },
+    {
+      "from": "PGM:COTRTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+      "line": 1358
+    },
+    {
+      "from": "PGM:COTRTUPC",
+      "to": "CPY:CSSTRPFY",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+      "line": 1671
+    },
+    {
+      "from": "PGM:COTRTUPC",
+      "to": "CPY:DCLTRTYP",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+      "line": 286
+    },
+    {
+      "from": "PGM:COTRTUPC",
+      "to": "CPY:DCLTRCAT",
+      "type": "copies",
+      "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+      "line": 288
+    },
+    {
+      "from": "PGM:COTRTUPC",
+      "to": "DB2:TRANSACTION_TYPE",
+      "type": "uses",
+      "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+      "line": 1475
+    },
+    {
+      "from": "PGM:COTRTUPC",
+      "to": "DB2:TRANSACTION_TYPE",
+      "type": "uses",
+      "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+      "line": 1544
+    },
+    {
+      "from": "PGM:COTRTUPC",
+      "to": "DB2:TRANSACTION_TYPE",
+      "type": "uses",
+      "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+      "line": 1597
+    },
+    {
+      "from": "PGM:COTRTUPC",
+      "to": "DB2:TRANSACTION_TYPE",
+      "type": "uses",
+      "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+      "line": 1627
+    },
+    {
+      "from": "PGM:COACCT01",
+      "to": "CPY:CMQGMOV",
+      "type": "copies",
+      "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+      "line": 71
+    },
+    {
+      "from": "PGM:COACCT01",
+      "to": "CPY:CMQPMOV",
+      "type": "copies",
+      "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+      "line": 75
+    },
+    {
+      "from": "PGM:COACCT01",
+      "to": "CPY:CMQMDV",
+      "type": "copies",
+      "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+      "line": 79
+    },
+    {
+      "from": "PGM:COACCT01",
+      "to": "CPY:CMQODV",
+      "type": "copies",
+      "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+      "line": 83
+    },
+    {
+      "from": "PGM:COACCT01",
+      "to": "CPY:CMQV",
+      "type": "copies",
+      "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+      "line": 87
+    },
+    {
+      "from": "PGM:COACCT01",
+      "to": "CPY:CMQTML",
+      "type": "copies",
+      "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+      "line": 90
+    },
+    {
+      "from": "PGM:COACCT01",
+      "to": "CPY:CVACT01Y",
+      "type": "copies",
+      "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+      "line": 171
+    },
+    {
+      "from": "PGM:COACCT01",
+      "to": "VSAM:ACCTDAT",
+      "type": "uses",
+      "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+      "line": 396
+    },
+    {
+      "from": "PGM:CODATE01",
+      "to": "CPY:CMQGMOV",
+      "type": "copies",
+      "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+      "line": 71
+    },
+    {
+      "from": "PGM:CODATE01",
+      "to": "CPY:CMQPMOV",
+      "type": "copies",
+      "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+      "line": 75
+    },
+    {
+      "from": "PGM:CODATE01",
+      "to": "CPY:CMQMDV",
+      "type": "copies",
+      "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+      "line": 79
+    },
+    {
+      "from": "PGM:CODATE01",
+      "to": "CPY:CMQODV",
+      "type": "copies",
+      "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+      "line": 83
+    },
+    {
+      "from": "PGM:CODATE01",
+      "to": "CPY:CMQV",
+      "type": "copies",
+      "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+      "line": 87
+    },
+    {
+      "from": "PGM:CODATE01",
+      "to": "CPY:CMQTML",
+      "type": "copies",
+      "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+      "line": 90
+    },
+    {
+      "from": "PGM:COBDATFT",
+      "to": "CPY:COCDATFT",
+      "type": "copies",
+      "file": "app/asm/COBDATFT.asm",
+      "line": 66
+    },
+    {
+      "from": "PGM:CBACT01C",
+      "to": "PGM:COBDATFT",
+      "type": "calls",
+      "file": "app/cbl/CBACT01C.cbl",
+      "line": 231
+    },
+    {
+      "from": "PGM:CBACT01C",
+      "to": "CPY:CVACT01Y",
+      "type": "copies",
+      "file": "app/cbl/CBACT01C.cbl",
+      "line": 89
+    },
+    {
+      "from": "PGM:CBACT01C",
+      "to": "CPY:CODATECN",
+      "type": "copies",
+      "file": "app/cbl/CBACT01C.cbl",
+      "line": 90
+    },
+    {
+      "from": "PGM:CBACT01C",
+      "to": "FILE:ACCTFILE",
+      "type": "uses",
+      "file": "app/cbl/CBACT01C.cbl",
+      "line": 29
+    },
+    {
+      "from": "PGM:CBACT01C",
+      "to": "FILE:OUTFILE",
+      "type": "uses",
+      "file": "app/cbl/CBACT01C.cbl",
+      "line": 35
+    },
+    {
+      "from": "PGM:CBACT01C",
+      "to": "FILE:ARRYFILE",
+      "type": "uses",
+      "file": "app/cbl/CBACT01C.cbl",
+      "line": 40
+    },
+    {
+      "from": "PGM:CBACT01C",
+      "to": "FILE:VBRCFILE",
+      "type": "uses",
+      "file": "app/cbl/CBACT01C.cbl",
+      "line": 45
+    },
+    {
+      "from": "PGM:CBACT02C",
+      "to": "CPY:CVACT02Y",
+      "type": "copies",
+      "file": "app/cbl/CBACT02C.cbl",
+      "line": 45
+    },
+    {
+      "from": "PGM:CBACT02C",
+      "to": "FILE:CARDFILE",
+      "type": "uses",
+      "file": "app/cbl/CBACT02C.cbl",
+      "line": 29
+    },
+    {
+      "from": "PGM:CBACT03C",
+      "to": "CPY:CVACT03Y",
+      "type": "copies",
+      "file": "app/cbl/CBACT03C.cbl",
+      "line": 45
+    },
+    {
+      "from": "PGM:CBACT03C",
+      "to": "FILE:XREFFILE",
+      "type": "uses",
+      "file": "app/cbl/CBACT03C.cbl",
+      "line": 29
+    },
+    {
+      "from": "PGM:CBACT04C",
+      "to": "CPY:CVTRA01Y",
+      "type": "copies",
+      "file": "app/cbl/CBACT04C.cbl",
+      "line": 97
+    },
+    {
+      "from": "PGM:CBACT04C",
+      "to": "CPY:CVACT03Y",
+      "type": "copies",
+      "file": "app/cbl/CBACT04C.cbl",
+      "line": 102
+    },
+    {
+      "from": "PGM:CBACT04C",
+      "to": "CPY:CVTRA02Y",
+      "type": "copies",
+      "file": "app/cbl/CBACT04C.cbl",
+      "line": 107
+    },
+    {
+      "from": "PGM:CBACT04C",
+      "to": "CPY:CVACT01Y",
+      "type": "copies",
+      "file": "app/cbl/CBACT04C.cbl",
+      "line": 112
+    },
+    {
+      "from": "PGM:CBACT04C",
+      "to": "CPY:CVTRA05Y",
+      "type": "copies",
+      "file": "app/cbl/CBACT04C.cbl",
+      "line": 117
+    },
+    {
+      "from": "PGM:CBACT04C",
+      "to": "FILE:TCATBALF",
+      "type": "uses",
+      "file": "app/cbl/CBACT04C.cbl",
+      "line": 28
+    },
+    {
+      "from": "PGM:CBACT04C",
+      "to": "FILE:XREFFILE",
+      "type": "uses",
+      "file": "app/cbl/CBACT04C.cbl",
+      "line": 34
+    },
+    {
+      "from": "PGM:CBACT04C",
+      "to": "FILE:ACCTFILE",
+      "type": "uses",
+      "file": "app/cbl/CBACT04C.cbl",
+      "line": 41
+    },
+    {
+      "from": "PGM:CBACT04C",
+      "to": "FILE:DISCGRP",
+      "type": "uses",
+      "file": "app/cbl/CBACT04C.cbl",
+      "line": 47
+    },
+    {
+      "from": "PGM:CBACT04C",
+      "to": "FILE:TRANSACT",
+      "type": "uses",
+      "file": "app/cbl/CBACT04C.cbl",
+      "line": 53
+    },
+    {
+      "from": "PGM:CBCUS01C",
+      "to": "CPY:CVCUS01Y",
+      "type": "copies",
+      "file": "app/cbl/CBCUS01C.cbl",
+      "line": 45
+    },
+    {
+      "from": "PGM:CBCUS01C",
+      "to": "FILE:CUSTFILE",
+      "type": "uses",
+      "file": "app/cbl/CBCUS01C.cbl",
+      "line": 29
+    },
+    {
+      "from": "PGM:CBEXPORT",
+      "to": "CPY:CVCUS01Y",
+      "type": "copies",
+      "file": "app/cbl/CBEXPORT.cbl",
+      "line": 75
+    },
+    {
+      "from": "PGM:CBEXPORT",
+      "to": "CPY:CVACT01Y",
+      "type": "copies",
+      "file": "app/cbl/CBEXPORT.cbl",
+      "line": 78
+    },
+    {
+      "from": "PGM:CBEXPORT",
+      "to": "CPY:CVACT03Y",
+      "type": "copies",
+      "file": "app/cbl/CBEXPORT.cbl",
+      "line": 81
+    },
+    {
+      "from": "PGM:CBEXPORT",
+      "to": "CPY:CVTRA05Y",
+      "type": "copies",
+      "file": "app/cbl/CBEXPORT.cbl",
+      "line": 84
+    },
+    {
+      "from": "PGM:CBEXPORT",
+      "to": "CPY:CVACT02Y",
+      "type": "copies",
+      "file": "app/cbl/CBEXPORT.cbl",
+      "line": 87
+    },
+    {
+      "from": "PGM:CBEXPORT",
+      "to": "CPY:CVEXPORT",
+      "type": "copies",
+      "file": "app/cbl/CBEXPORT.cbl",
+      "line": 96
+    },
+    {
+      "from": "PGM:CBEXPORT",
+      "to": "FILE:CUSTFILE",
+      "type": "uses",
+      "file": "app/cbl/CBEXPORT.cbl",
+      "line": 35
+    },
+    {
+      "from": "PGM:CBEXPORT",
+      "to": "FILE:ACCTFILE",
+      "type": "uses",
+      "file": "app/cbl/CBEXPORT.cbl",
+      "line": 41
+    },
+    {
+      "from": "PGM:CBEXPORT",
+      "to": "FILE:XREFFILE",
+      "type": "uses",
+      "file": "app/cbl/CBEXPORT.cbl",
+      "line": 47
+    },
+    {
+      "from": "PGM:CBEXPORT",
+      "to": "FILE:TRANSACT",
+      "type": "uses",
+      "file": "app/cbl/CBEXPORT.cbl",
+      "line": 53
+    },
+    {
+      "from": "PGM:CBEXPORT",
+      "to": "FILE:CARDFILE",
+      "type": "uses",
+      "file": "app/cbl/CBEXPORT.cbl",
+      "line": 59
+    },
+    {
+      "from": "PGM:CBEXPORT",
+      "to": "FILE:EXPFILE",
+      "type": "uses",
+      "file": "app/cbl/CBEXPORT.cbl",
+      "line": 65
+    },
+    {
+      "from": "PGM:CBIMPORT",
+      "to": "CPY:CVCUS01Y",
+      "type": "copies",
+      "file": "app/cbl/CBIMPORT.cbl",
+      "line": 84
+    },
+    {
+      "from": "PGM:CBIMPORT",
+      "to": "CPY:CVACT01Y",
+      "type": "copies",
+      "file": "app/cbl/CBIMPORT.cbl",
+      "line": 89
+    },
+    {
+      "from": "PGM:CBIMPORT",
+      "to": "CPY:CVACT03Y",
+      "type": "copies",
+      "file": "app/cbl/CBIMPORT.cbl",
+      "line": 94
+    },
+    {
+      "from": "PGM:CBIMPORT",
+      "to": "CPY:CVTRA05Y",
+      "type": "copies",
+      "file": "app/cbl/CBIMPORT.cbl",
+      "line": 99
+    },
+    {
+      "from": "PGM:CBIMPORT",
+      "to": "CPY:CVACT02Y",
+      "type": "copies",
+      "file": "app/cbl/CBIMPORT.cbl",
+      "line": 104
+    },
+    {
+      "from": "PGM:CBIMPORT",
+      "to": "CPY:CVEXPORT",
+      "type": "copies",
+      "file": "app/cbl/CBIMPORT.cbl",
+      "line": 113
+    },
+    {
+      "from": "PGM:CBIMPORT",
+      "to": "FILE:EXPFILE",
+      "type": "uses",
+      "file": "app/cbl/CBIMPORT.cbl",
+      "line": 37
+    },
+    {
+      "from": "PGM:CBIMPORT",
+      "to": "FILE:CUSTOUT",
+      "type": "uses",
+      "file": "app/cbl/CBIMPORT.cbl",
+      "line": 43
+    },
+    {
+      "from": "PGM:CBIMPORT",
+      "to": "FILE:ACCTOUT",
+      "type": "uses",
+      "file": "app/cbl/CBIMPORT.cbl",
+      "line": 48
+    },
+    {
+      "from": "PGM:CBIMPORT",
+      "to": "FILE:XREFOUT",
+      "type": "uses",
+      "file": "app/cbl/CBIMPORT.cbl",
+      "line": 53
+    },
+    {
+      "from": "PGM:CBIMPORT",
+      "to": "FILE:TRNXOUT",
+      "type": "uses",
+      "file": "app/cbl/CBIMPORT.cbl",
+      "line": 58
+    },
+    {
+      "from": "PGM:CBIMPORT",
+      "to": "FILE:CARDOUT",
+      "type": "uses",
+      "file": "app/cbl/CBIMPORT.cbl",
+      "line": 63
+    },
+    {
+      "from": "PGM:CBIMPORT",
+      "to": "FILE:ERROUT",
+      "type": "uses",
+      "file": "app/cbl/CBIMPORT.cbl",
+      "line": 68
+    },
+    {
+      "from": "PGM:CBSTM03A",
+      "to": "PGM:CBSTM03B",
+      "type": "calls",
+      "file": "app/cbl/CBSTM03A.CBL",
+      "line": 351
+    },
+    {
+      "from": "PGM:CBSTM03A",
+      "to": "PGM:CBSTM03B",
+      "type": "calls",
+      "file": "app/cbl/CBSTM03A.CBL",
+      "line": 377
+    },
+    {
+      "from": "PGM:CBSTM03A",
+      "to": "PGM:CBSTM03B",
+      "type": "calls",
+      "file": "app/cbl/CBSTM03A.CBL",
+      "line": 401
+    },
+    {
+      "from": "PGM:CBSTM03A",
+      "to": "PGM:CBSTM03B",
+      "type": "calls",
+      "file": "app/cbl/CBSTM03A.CBL",
+      "line": 734
+    },
+    {
+      "from": "PGM:CBSTM03A",
+      "to": "PGM:CBSTM03B",
+      "type": "calls",
+      "file": "app/cbl/CBSTM03A.CBL",
+      "line": 746
+    },
+    {
+      "from": "PGM:CBSTM03A",
+      "to": "PGM:CBSTM03B",
+      "type": "calls",
+      "file": "app/cbl/CBSTM03A.CBL",
+      "line": 769
+    },
+    {
+      "from": "PGM:CBSTM03A",
+      "to": "PGM:CBSTM03B",
+      "type": "calls",
+      "file": "app/cbl/CBSTM03A.CBL",
+      "line": 787
+    },
+    {
+      "from": "PGM:CBSTM03A",
+      "to": "PGM:CBSTM03B",
+      "type": "calls",
+      "file": "app/cbl/CBSTM03A.CBL",
+      "line": 805
+    },
+    {
+      "from": "PGM:CBSTM03A",
+      "to": "PGM:CBSTM03B",
+      "type": "calls",
+      "file": "app/cbl/CBSTM03A.CBL",
+      "line": 835
+    },
+    {
+      "from": "PGM:CBSTM03A",
+      "to": "PGM:CBSTM03B",
+      "type": "calls",
+      "file": "app/cbl/CBSTM03A.CBL",
+      "line": 860
+    },
+    {
+      "from": "PGM:CBSTM03A",
+      "to": "PGM:CBSTM03B",
+      "type": "calls",
+      "file": "app/cbl/CBSTM03A.CBL",
+      "line": 877
+    },
+    {
+      "from": "PGM:CBSTM03A",
+      "to": "PGM:CBSTM03B",
+      "type": "calls",
+      "file": "app/cbl/CBSTM03A.CBL",
+      "line": 893
+    },
+    {
+      "from": "PGM:CBSTM03A",
+      "to": "PGM:CBSTM03B",
+      "type": "calls",
+      "file": "app/cbl/CBSTM03A.CBL",
+      "line": 909
+    },
+    {
+      "from": "PGM:CBSTM03A",
+      "to": "CPY:COSTM01",
+      "type": "copies",
+      "file": "app/cbl/CBSTM03A.CBL",
+      "line": 51
+    },
+    {
+      "from": "PGM:CBSTM03A",
+      "to": "CPY:CVACT03Y",
+      "type": "copies",
+      "file": "app/cbl/CBSTM03A.CBL",
+      "line": 53
+    },
+    {
+      "from": "PGM:CBSTM03A",
+      "to": "CPY:CUSTREC",
+      "type": "copies",
+      "file": "app/cbl/CBSTM03A.CBL",
+      "line": 55
+    },
+    {
+      "from": "PGM:CBSTM03A",
+      "to": "CPY:CVACT01Y",
+      "type": "copies",
+      "file": "app/cbl/CBSTM03A.CBL",
+      "line": 57
+    },
+    {
+      "from": "PGM:CBSTM03A",
+      "to": "FILE:STMTFILE",
+      "type": "uses",
+      "file": "app/cbl/CBSTM03A.CBL",
+      "line": 39
+    },
+    {
+      "from": "PGM:CBSTM03A",
+      "to": "FILE:HTMLFILE",
+      "type": "uses",
+      "file": "app/cbl/CBSTM03A.CBL",
+      "line": 40
+    },
+    {
+      "from": "PGM:CBSTM03B",
+      "to": "FILE:TRNXFILE",
+      "type": "uses",
+      "file": "app/cbl/CBSTM03B.CBL",
+      "line": 31
+    },
+    {
+      "from": "PGM:CBSTM03B",
+      "to": "FILE:XREFFILE",
+      "type": "uses",
+      "file": "app/cbl/CBSTM03B.CBL",
+      "line": 37
+    },
+    {
+      "from": "PGM:CBSTM03B",
+      "to": "FILE:CUSTFILE",
+      "type": "uses",
+      "file": "app/cbl/CBSTM03B.CBL",
+      "line": 43
+    },
+    {
+      "from": "PGM:CBSTM03B",
+      "to": "FILE:ACCTFILE",
+      "type": "uses",
+      "file": "app/cbl/CBSTM03B.CBL",
+      "line": 49
+    },
+    {
+      "from": "PGM:CBTRN01C",
+      "to": "CPY:CVTRA06Y",
+      "type": "copies",
+      "file": "app/cbl/CBTRN01C.cbl",
+      "line": 99
+    },
+    {
+      "from": "PGM:CBTRN01C",
+      "to": "CPY:CVCUS01Y",
+      "type": "copies",
+      "file": "app/cbl/CBTRN01C.cbl",
+      "line": 104
+    },
+    {
+      "from": "PGM:CBTRN01C",
+      "to": "CPY:CVACT03Y",
+      "type": "copies",
+      "file": "app/cbl/CBTRN01C.cbl",
+      "line": 109
+    },
+    {
+      "from": "PGM:CBTRN01C",
+      "to": "CPY:CVACT02Y",
+      "type": "copies",
+      "file": "app/cbl/CBTRN01C.cbl",
+      "line": 114
+    },
+    {
+      "from": "PGM:CBTRN01C",
+      "to": "CPY:CVACT01Y",
+      "type": "copies",
+      "file": "app/cbl/CBTRN01C.cbl",
+      "line": 119
+    },
+    {
+      "from": "PGM:CBTRN01C",
+      "to": "CPY:CVTRA05Y",
+      "type": "copies",
+      "file": "app/cbl/CBTRN01C.cbl",
+      "line": 124
+    },
+    {
+      "from": "PGM:CBTRN01C",
+      "to": "FILE:DALYTRAN",
+      "type": "uses",
+      "file": "app/cbl/CBTRN01C.cbl",
+      "line": 29
+    },
+    {
+      "from": "PGM:CBTRN01C",
+      "to": "FILE:CUSTFILE",
+      "type": "uses",
+      "file": "app/cbl/CBTRN01C.cbl",
+      "line": 34
+    },
+    {
+      "from": "PGM:CBTRN01C",
+      "to": "FILE:XREFFILE",
+      "type": "uses",
+      "file": "app/cbl/CBTRN01C.cbl",
+      "line": 40
+    },
+    {
+      "from": "PGM:CBTRN01C",
+      "to": "FILE:CARDFILE",
+      "type": "uses",
+      "file": "app/cbl/CBTRN01C.cbl",
+      "line": 46
+    },
+    {
+      "from": "PGM:CBTRN01C",
+      "to": "FILE:ACCTFILE",
+      "type": "uses",
+      "file": "app/cbl/CBTRN01C.cbl",
+      "line": 52
+    },
+    {
+      "from": "PGM:CBTRN01C",
+      "to": "FILE:TRANFILE",
+      "type": "uses",
+      "file": "app/cbl/CBTRN01C.cbl",
+      "line": 58
+    },
+    {
+      "from": "PGM:CBTRN02C",
+      "to": "CPY:CVTRA06Y",
+      "type": "copies",
+      "file": "app/cbl/CBTRN02C.cbl",
+      "line": 102
+    },
+    {
+      "from": "PGM:CBTRN02C",
+      "to": "CPY:CVTRA05Y",
+      "type": "copies",
+      "file": "app/cbl/CBTRN02C.cbl",
+      "line": 107
+    },
+    {
+      "from": "PGM:CBTRN02C",
+      "to": "CPY:CVACT03Y",
+      "type": "copies",
+      "file": "app/cbl/CBTRN02C.cbl",
+      "line": 112
+    },
+    {
+      "from": "PGM:CBTRN02C",
+      "to": "CPY:CVACT01Y",
+      "type": "copies",
+      "file": "app/cbl/CBTRN02C.cbl",
+      "line": 121
+    },
+    {
+      "from": "PGM:CBTRN02C",
+      "to": "CPY:CVTRA01Y",
+      "type": "copies",
+      "file": "app/cbl/CBTRN02C.cbl",
+      "line": 126
+    },
+    {
+      "from": "PGM:CBTRN02C",
+      "to": "FILE:DALYTRAN",
+      "type": "uses",
+      "file": "app/cbl/CBTRN02C.cbl",
+      "line": 29
+    },
+    {
+      "from": "PGM:CBTRN02C",
+      "to": "FILE:TRANFILE",
+      "type": "uses",
+      "file": "app/cbl/CBTRN02C.cbl",
+      "line": 34
+    },
+    {
+      "from": "PGM:CBTRN02C",
+      "to": "FILE:XREFFILE",
+      "type": "uses",
+      "file": "app/cbl/CBTRN02C.cbl",
+      "line": 40
+    },
+    {
+      "from": "PGM:CBTRN02C",
+      "to": "FILE:DALYREJS",
+      "type": "uses",
+      "file": "app/cbl/CBTRN02C.cbl",
+      "line": 46
+    },
+    {
+      "from": "PGM:CBTRN02C",
+      "to": "FILE:ACCTFILE",
+      "type": "uses",
+      "file": "app/cbl/CBTRN02C.cbl",
+      "line": 51
+    },
+    {
+      "from": "PGM:CBTRN02C",
+      "to": "FILE:TCATBALF",
+      "type": "uses",
+      "file": "app/cbl/CBTRN02C.cbl",
+      "line": 57
+    },
+    {
+      "from": "PGM:CBTRN03C",
+      "to": "CPY:CVTRA05Y",
+      "type": "copies",
+      "file": "app/cbl/CBTRN03C.cbl",
+      "line": 93
+    },
+    {
+      "from": "PGM:CBTRN03C",
+      "to": "CPY:CVACT03Y",
+      "type": "copies",
+      "file": "app/cbl/CBTRN03C.cbl",
+      "line": 98
+    },
+    {
+      "from": "PGM:CBTRN03C",
+      "to": "CPY:CVTRA03Y",
+      "type": "copies",
+      "file": "app/cbl/CBTRN03C.cbl",
+      "line": 103
+    },
+    {
+      "from": "PGM:CBTRN03C",
+      "to": "CPY:CVTRA04Y",
+      "type": "copies",
+      "file": "app/cbl/CBTRN03C.cbl",
+      "line": 108
+    },
+    {
+      "from": "PGM:CBTRN03C",
+      "to": "CPY:CVTRA07Y",
+      "type": "copies",
+      "file": "app/cbl/CBTRN03C.cbl",
+      "line": 113
+    },
+    {
+      "from": "PGM:CBTRN03C",
+      "to": "FILE:TRANFILE",
+      "type": "uses",
+      "file": "app/cbl/CBTRN03C.cbl",
+      "line": 29
+    },
+    {
+      "from": "PGM:CBTRN03C",
+      "to": "FILE:CARDXREF",
+      "type": "uses",
+      "file": "app/cbl/CBTRN03C.cbl",
+      "line": 33
+    },
+    {
+      "from": "PGM:CBTRN03C",
+      "to": "FILE:TRANTYPE",
+      "type": "uses",
+      "file": "app/cbl/CBTRN03C.cbl",
+      "line": 39
+    },
+    {
+      "from": "PGM:CBTRN03C",
+      "to": "FILE:TRANCATG",
+      "type": "uses",
+      "file": "app/cbl/CBTRN03C.cbl",
+      "line": 45
+    },
+    {
+      "from": "PGM:CBTRN03C",
+      "to": "FILE:TRANREPT",
+      "type": "uses",
+      "file": "app/cbl/CBTRN03C.cbl",
+      "line": 51
+    },
+    {
+      "from": "PGM:CBTRN03C",
+      "to": "FILE:DATEPARM",
+      "type": "uses",
+      "file": "app/cbl/CBTRN03C.cbl",
+      "line": 55
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "PGM:COMEN01C",
+      "type": "calls",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 956
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSUTLDWY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 166
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CVCRD01Y",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 597
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSLKPCDY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 602
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:DFHBMSCA",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 615
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:DFHAID",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 616
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:COTTL01Y",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 620
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:COACTUP",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 623
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSDAT01Y",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 626
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSMSG01Y",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 629
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSMSG02Y",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 632
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSUSR01Y",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 635
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CVACT01Y",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 640
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CVACT03Y",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 643
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CVCUS01Y",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 646
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:COCOM01Y",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 650
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3208
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3214
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3220
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3226
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3232
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3238
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3244
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3250
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3256
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3262
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3268
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3274
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3280
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3286
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3292
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3298
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3304
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3310
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3316
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3322
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3328
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3334
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3340
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3346
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3352
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3358
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3364
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3370
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3376
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3382
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3388
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3394
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3400
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3405
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3411
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3417
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3422
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3427
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSETATY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3432
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSSTRPFY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 4199
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "CPY:CSUTLDPY",
+      "type": "copies",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 4232
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "VSAM:CXACAIX",
+      "type": "uses",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3654
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "VSAM:ACCTDAT",
+      "type": "uses",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3703
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "VSAM:CUSTDAT",
+      "type": "uses",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3753
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "VSAM:ACCTDAT",
+      "type": "uses",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3894
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "VSAM:CUSTDAT",
+      "type": "uses",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 3921
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "VSAM:ACCTDAT",
+      "type": "uses",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 4065
+    },
+    {
+      "from": "PGM:COACTUPC",
+      "to": "VSAM:CUSTDAT",
+      "type": "uses",
+      "file": "app/cbl/COACTUPC.cbl",
+      "line": 4085
+    },
+    {
+      "from": "PGM:COACTVWC",
+      "to": "PGM:COMEN01C",
+      "type": "calls",
+      "file": "app/cbl/COACTVWC.cbl",
+      "line": 349
+    },
+    {
+      "from": "PGM:COACTVWC",
+      "to": "CPY:CVCRD01Y",
+      "type": "copies",
+      "file": "app/cbl/COACTVWC.cbl",
+      "line": 207
+    },
+    {
+      "from": "PGM:COACTVWC",
+      "to": "CPY:COCOM01Y",
+      "type": "copies",
+      "file": "app/cbl/COACTVWC.cbl",
+      "line": 211
+    },
+    {
+      "from": "PGM:COACTVWC",
+      "to": "CPY:DFHBMSCA",
+      "type": "copies",
+      "file": "app/cbl/COACTVWC.cbl",
+      "line": 221
+    },
+    {
+      "from": "PGM:COACTVWC",
+      "to": "CPY:DFHAID",
+      "type": "copies",
+      "file": "app/cbl/COACTVWC.cbl",
+      "line": 222
+    },
+    {
+      "from": "PGM:COACTVWC",
+      "to": "CPY:COTTL01Y",
+      "type": "copies",
+      "file": "app/cbl/COACTVWC.cbl",
+      "line": 226
+    },
+    {
+      "from": "PGM:COACTVWC",
+      "to": "CPY:COACTVW",
+      "type": "copies",
+      "file": "app/cbl/COACTVWC.cbl",
+      "line": 229
+    },
+    {
+      "from": "PGM:COACTVWC",
+      "to": "CPY:CSDAT01Y",
+      "type": "copies",
+      "file": "app/cbl/COACTVWC.cbl",
+      "line": 232
+    },
+    {
+      "from": "PGM:COACTVWC",
+      "to": "CPY:CSMSG01Y",
+      "type": "copies",
+      "file": "app/cbl/COACTVWC.cbl",
+      "line": 235
+    },
+    {
+      "from": "PGM:COACTVWC",
+      "to": "CPY:CSMSG02Y",
+      "type": "copies",
+      "file": "app/cbl/COACTVWC.cbl",
+      "line": 238
+    },
+    {
+      "from": "PGM:COACTVWC",
+      "to": "CPY:CSUSR01Y",
+      "type": "copies",
+      "file": "app/cbl/COACTVWC.cbl",
+      "line": 241
+    },
+    {
+      "from": "PGM:COACTVWC",
+      "to": "CPY:CVACT01Y",
+      "type": "copies",
+      "file": "app/cbl/COACTVWC.cbl",
+      "line": 244
+    },
+    {
+      "from": "PGM:COACTVWC",
+      "to": "CPY:CVACT02Y",
+      "type": "copies",
+      "file": "app/cbl/COACTVWC.cbl",
+      "line": 248
+    },
+    {
+      "from": "PGM:COACTVWC",
+      "to": "CPY:CVACT03Y",
+      "type": "copies",
+      "file": "app/cbl/COACTVWC.cbl",
+      "line": 251
+    },
+    {
+      "from": "PGM:COACTVWC",
+      "to": "CPY:CVCUS01Y",
+      "type": "copies",
+      "file": "app/cbl/COACTVWC.cbl",
+      "line": 254
+    },
+    {
+      "from": "PGM:COACTVWC",
+      "to": "CPY:CSSTRPFY",
+      "type": "copies",
+      "file": "app/cbl/COACTVWC.cbl",
+      "line": 913
+    },
+    {
+      "from": "PGM:COACTVWC",
+      "to": "VSAM:CXACAIX",
+      "type": "uses",
+      "file": "app/cbl/COACTVWC.cbl",
+      "line": 727
+    },
+    {
+      "from": "PGM:COACTVWC",
+      "to": "VSAM:ACCTDAT",
+      "type": "uses",
+      "file": "app/cbl/COACTVWC.cbl",
+      "line": 776
+    },
+    {
+      "from": "PGM:COACTVWC",
+      "to": "VSAM:CUSTDAT",
+      "type": "uses",
+      "file": "app/cbl/COACTVWC.cbl",
+      "line": 826
+    },
+    {
+      "from": "PGM:COADM01C",
+      "to": "PGM:COSGN00C",
+      "type": "calls",
+      "file": "app/cbl/COADM01C.cbl",
+      "line": 168
+    },
+    {
+      "from": "PGM:COADM01C",
+      "to": "CPY:COCOM01Y",
+      "type": "copies",
+      "file": "app/cbl/COADM01C.cbl",
+      "line": 50
+    },
+    {
+      "from": "PGM:COADM01C",
+      "to": "CPY:COADM02Y",
+      "type": "copies",
+      "file": "app/cbl/COADM01C.cbl",
+      "line": 51
+    },
+    {
+      "from": "PGM:COADM01C",
+      "to": "CPY:COADM01",
+      "type": "copies",
+      "file": "app/cbl/COADM01C.cbl",
+      "line": 53
+    },
+    {
+      "from": "PGM:COADM01C",
+      "to": "CPY:COTTL01Y",
+      "type": "copies",
+      "file": "app/cbl/COADM01C.cbl",
+      "line": 55
+    },
+    {
+      "from": "PGM:COADM01C",
+      "to": "CPY:CSDAT01Y",
+      "type": "copies",
+      "file": "app/cbl/COADM01C.cbl",
+      "line": 56
+    },
+    {
+      "from": "PGM:COADM01C",
+      "to": "CPY:CSMSG01Y",
+      "type": "copies",
+      "file": "app/cbl/COADM01C.cbl",
+      "line": 57
+    },
+    {
+      "from": "PGM:COADM01C",
+      "to": "CPY:CSUSR01Y",
+      "type": "copies",
+      "file": "app/cbl/COADM01C.cbl",
+      "line": 58
+    },
+    {
+      "from": "PGM:COADM01C",
+      "to": "CPY:DFHAID",
+      "type": "copies",
+      "file": "app/cbl/COADM01C.cbl",
+      "line": 60
+    },
+    {
+      "from": "PGM:COADM01C",
+      "to": "CPY:DFHBMSCA",
+      "type": "copies",
+      "file": "app/cbl/COADM01C.cbl",
+      "line": 61
+    },
+    {
+      "from": "PGM:COBIL00C",
+      "to": "CPY:COCOM01Y",
+      "type": "copies",
+      "file": "app/cbl/COBIL00C.cbl",
+      "line": 63
+    },
+    {
+      "from": "PGM:COBIL00C",
+      "to": "CPY:COBIL00",
+      "type": "copies",
+      "file": "app/cbl/COBIL00C.cbl",
+      "line": 74
+    },
+    {
+      "from": "PGM:COBIL00C",
+      "to": "CPY:COTTL01Y",
+      "type": "copies",
+      "file": "app/cbl/COBIL00C.cbl",
+      "line": 76
+    },
+    {
+      "from": "PGM:COBIL00C",
+      "to": "CPY:CSDAT01Y",
+      "type": "copies",
+      "file": "app/cbl/COBIL00C.cbl",
+      "line": 77
+    },
+    {
+      "from": "PGM:COBIL00C",
+      "to": "CPY:CSMSG01Y",
+      "type": "copies",
+      "file": "app/cbl/COBIL00C.cbl",
+      "line": 78
+    },
+    {
+      "from": "PGM:COBIL00C",
+      "to": "CPY:CVACT01Y",
+      "type": "copies",
+      "file": "app/cbl/COBIL00C.cbl",
+      "line": 80
+    },
+    {
+      "from": "PGM:COBIL00C",
+      "to": "CPY:CVACT03Y",
+      "type": "copies",
+      "file": "app/cbl/COBIL00C.cbl",
+      "line": 81
+    },
+    {
+      "from": "PGM:COBIL00C",
+      "to": "CPY:CVTRA05Y",
+      "type": "copies",
+      "file": "app/cbl/COBIL00C.cbl",
+      "line": 82
+    },
+    {
+      "from": "PGM:COBIL00C",
+      "to": "CPY:DFHAID",
+      "type": "copies",
+      "file": "app/cbl/COBIL00C.cbl",
+      "line": 84
+    },
+    {
+      "from": "PGM:COBIL00C",
+      "to": "CPY:DFHBMSCA",
+      "type": "copies",
+      "file": "app/cbl/COBIL00C.cbl",
+      "line": 85
+    },
+    {
+      "from": "PGM:COBIL00C",
+      "to": "VSAM:ACCTDAT",
+      "type": "uses",
+      "file": "app/cbl/COBIL00C.cbl",
+      "line": 345
+    },
+    {
+      "from": "PGM:COBIL00C",
+      "to": "VSAM:ACCTDAT",
+      "type": "uses",
+      "file": "app/cbl/COBIL00C.cbl",
+      "line": 379
+    },
+    {
+      "from": "PGM:COBIL00C",
+      "to": "VSAM:CXACAIX",
+      "type": "uses",
+      "file": "app/cbl/COBIL00C.cbl",
+      "line": 410
+    },
+    {
+      "from": "PGM:COBIL00C",
+      "to": "VSAM:TRANSACT",
+      "type": "uses",
+      "file": "app/cbl/COBIL00C.cbl",
+      "line": 443
+    },
+    {
+      "from": "PGM:COBIL00C",
+      "to": "VSAM:TRANSACT",
+      "type": "uses",
+      "file": "app/cbl/COBIL00C.cbl",
+      "line": 474
+    },
+    {
+      "from": "PGM:COBIL00C",
+      "to": "VSAM:TRANSACT",
+      "type": "uses",
+      "file": "app/cbl/COBIL00C.cbl",
+      "line": 503
+    },
+    {
+      "from": "PGM:COBIL00C",
+      "to": "VSAM:TRANSACT",
+      "type": "uses",
+      "file": "app/cbl/COBIL00C.cbl",
+      "line": 512
+    },
+    {
+      "from": "PGM:COBSWAIT",
+      "to": "PGM:MVSWAIT",
+      "type": "calls",
+      "file": "app/cbl/COBSWAIT.cbl",
+      "line": 38
+    },
+    {
+      "from": "PGM:COCRDLIC",
+      "to": "PGM:COMEN01C",
+      "type": "calls",
+      "file": "app/cbl/COCRDLIC.cbl",
+      "line": 402
+    },
+    {
+      "from": "PGM:COCRDLIC",
+      "to": "CPY:CVCRD01Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDLIC.cbl",
+      "line": 221
+    },
+    {
+      "from": "PGM:COCRDLIC",
+      "to": "CPY:COCOM01Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDLIC.cbl",
+      "line": 227
+    },
+    {
+      "from": "PGM:COCRDLIC",
+      "to": "CPY:DFHBMSCA",
+      "type": "copies",
+      "file": "app/cbl/COCRDLIC.cbl",
+      "line": 267
+    },
+    {
+      "from": "PGM:COCRDLIC",
+      "to": "CPY:DFHAID",
+      "type": "copies",
+      "file": "app/cbl/COCRDLIC.cbl",
+      "line": 268
+    },
+    {
+      "from": "PGM:COCRDLIC",
+      "to": "CPY:COTTL01Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDLIC.cbl",
+      "line": 272
+    },
+    {
+      "from": "PGM:COCRDLIC",
+      "to": "CPY:COCRDLI",
+      "type": "copies",
+      "file": "app/cbl/COCRDLIC.cbl",
+      "line": 276
+    },
+    {
+      "from": "PGM:COCRDLIC",
+      "to": "CPY:CSDAT01Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDLIC.cbl",
+      "line": 279
+    },
+    {
+      "from": "PGM:COCRDLIC",
+      "to": "CPY:CSMSG01Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDLIC.cbl",
+      "line": 281
+    },
+    {
+      "from": "PGM:COCRDLIC",
+      "to": "CPY:CSUSR01Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDLIC.cbl",
+      "line": 285
+    },
+    {
+      "from": "PGM:COCRDLIC",
+      "to": "CPY:CVACT02Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDLIC.cbl",
+      "line": 290
+    },
+    {
+      "from": "PGM:COCRDLIC",
+      "to": "CPY:CSSTRPFY",
+      "type": "copies",
+      "file": "app/cbl/COCRDLIC.cbl",
+      "line": 1416
+    },
+    {
+      "from": "PGM:COCRDLIC",
+      "to": "VSAM:CARDDAT",
+      "type": "uses",
+      "file": "app/cbl/COCRDLIC.cbl",
+      "line": 1129
+    },
+    {
+      "from": "PGM:COCRDLIC",
+      "to": "VSAM:CARDDAT",
+      "type": "uses",
+      "file": "app/cbl/COCRDLIC.cbl",
+      "line": 1146
+    },
+    {
+      "from": "PGM:COCRDLIC",
+      "to": "VSAM:CARDDAT",
+      "type": "uses",
+      "file": "app/cbl/COCRDLIC.cbl",
+      "line": 1197
+    },
+    {
+      "from": "PGM:COCRDLIC",
+      "to": "VSAM:CARDDAT",
+      "type": "uses",
+      "file": "app/cbl/COCRDLIC.cbl",
+      "line": 1258
+    },
+    {
+      "from": "PGM:COCRDLIC",
+      "to": "VSAM:CARDDAT",
+      "type": "uses",
+      "file": "app/cbl/COCRDLIC.cbl",
+      "line": 1273
+    },
+    {
+      "from": "PGM:COCRDLIC",
+      "to": "VSAM:CARDDAT",
+      "type": "uses",
+      "file": "app/cbl/COCRDLIC.cbl",
+      "line": 1294
+    },
+    {
+      "from": "PGM:COCRDLIC",
+      "to": "VSAM:CARDDAT",
+      "type": "uses",
+      "file": "app/cbl/COCRDLIC.cbl",
+      "line": 1322
+    },
+    {
+      "from": "PGM:COCRDLIC",
+      "to": "VSAM:CARDDAT",
+      "type": "uses",
+      "file": "app/cbl/COCRDLIC.cbl",
+      "line": 1375
+    },
+    {
+      "from": "PGM:COCRDSLC",
+      "to": "PGM:COMEN01C",
+      "type": "calls",
+      "file": "app/cbl/COCRDSLC.cbl",
+      "line": 331
+    },
+    {
+      "from": "PGM:COCRDSLC",
+      "to": "CPY:CVCRD01Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDSLC.cbl",
+      "line": 194
+    },
+    {
+      "from": "PGM:COCRDSLC",
+      "to": "CPY:COCOM01Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDSLC.cbl",
+      "line": 198
+    },
+    {
+      "from": "PGM:COCRDSLC",
+      "to": "CPY:DFHBMSCA",
+      "type": "copies",
+      "file": "app/cbl/COCRDSLC.cbl",
+      "line": 208
+    },
+    {
+      "from": "PGM:COCRDSLC",
+      "to": "CPY:DFHAID",
+      "type": "copies",
+      "file": "app/cbl/COCRDSLC.cbl",
+      "line": 209
+    },
+    {
+      "from": "PGM:COCRDSLC",
+      "to": "CPY:COTTL01Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDSLC.cbl",
+      "line": 213
+    },
+    {
+      "from": "PGM:COCRDSLC",
+      "to": "CPY:COCRDSL",
+      "type": "copies",
+      "file": "app/cbl/COCRDSLC.cbl",
+      "line": 215
+    },
+    {
+      "from": "PGM:COCRDSLC",
+      "to": "CPY:CSDAT01Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDSLC.cbl",
+      "line": 218
+    },
+    {
+      "from": "PGM:COCRDSLC",
+      "to": "CPY:CSMSG01Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDSLC.cbl",
+      "line": 221
+    },
+    {
+      "from": "PGM:COCRDSLC",
+      "to": "CPY:CSMSG02Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDSLC.cbl",
+      "line": 224
+    },
+    {
+      "from": "PGM:COCRDSLC",
+      "to": "CPY:CSUSR01Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDSLC.cbl",
+      "line": 227
+    },
+    {
+      "from": "PGM:COCRDSLC",
+      "to": "CPY:CVACT02Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDSLC.cbl",
+      "line": 234
+    },
+    {
+      "from": "PGM:COCRDSLC",
+      "to": "CPY:CVCUS01Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDSLC.cbl",
+      "line": 240
+    },
+    {
+      "from": "PGM:COCRDSLC",
+      "to": "CPY:CSSTRPFY",
+      "type": "copies",
+      "file": "app/cbl/COCRDSLC.cbl",
+      "line": 855
+    },
+    {
+      "from": "PGM:COCRDSLC",
+      "to": "VSAM:CARDDAT",
+      "type": "uses",
+      "file": "app/cbl/COCRDSLC.cbl",
+      "line": 742
+    },
+    {
+      "from": "PGM:COCRDSLC",
+      "to": "VSAM:CARDAIX",
+      "type": "uses",
+      "file": "app/cbl/COCRDSLC.cbl",
+      "line": 783
+    },
+    {
+      "from": "PGM:COCRDUPC",
+      "to": "PGM:COMEN01C",
+      "type": "calls",
+      "file": "app/cbl/COCRDUPC.cbl",
+      "line": 473
+    },
+    {
+      "from": "PGM:COCRDUPC",
+      "to": "CPY:CVCRD01Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDUPC.cbl",
+      "line": 268
+    },
+    {
+      "from": "PGM:COCRDUPC",
+      "to": "CPY:COCOM01Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDUPC.cbl",
+      "line": 272
+    },
+    {
+      "from": "PGM:COCRDUPC",
+      "to": "CPY:DFHBMSCA",
+      "type": "copies",
+      "file": "app/cbl/COCRDUPC.cbl",
+      "line": 327
+    },
+    {
+      "from": "PGM:COCRDUPC",
+      "to": "CPY:DFHAID",
+      "type": "copies",
+      "file": "app/cbl/COCRDUPC.cbl",
+      "line": 328
+    },
+    {
+      "from": "PGM:COCRDUPC",
+      "to": "CPY:COTTL01Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDUPC.cbl",
+      "line": 332
+    },
+    {
+      "from": "PGM:COCRDUPC",
+      "to": "CPY:COCRDUP",
+      "type": "copies",
+      "file": "app/cbl/COCRDUPC.cbl",
+      "line": 334
+    },
+    {
+      "from": "PGM:COCRDUPC",
+      "to": "CPY:CSDAT01Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDUPC.cbl",
+      "line": 337
+    },
+    {
+      "from": "PGM:COCRDUPC",
+      "to": "CPY:CSMSG01Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDUPC.cbl",
+      "line": 340
+    },
+    {
+      "from": "PGM:COCRDUPC",
+      "to": "CPY:CSMSG02Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDUPC.cbl",
+      "line": 343
+    },
+    {
+      "from": "PGM:COCRDUPC",
+      "to": "CPY:CSUSR01Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDUPC.cbl",
+      "line": 346
+    },
+    {
+      "from": "PGM:COCRDUPC",
+      "to": "CPY:CVACT02Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDUPC.cbl",
+      "line": 353
+    },
+    {
+      "from": "PGM:COCRDUPC",
+      "to": "CPY:CVCUS01Y",
+      "type": "copies",
+      "file": "app/cbl/COCRDUPC.cbl",
+      "line": 359
+    },
+    {
+      "from": "PGM:COCRDUPC",
+      "to": "CPY:CSSTRPFY",
+      "type": "copies",
+      "file": "app/cbl/COCRDUPC.cbl",
+      "line": 1528
+    },
+    {
+      "from": "PGM:COCRDUPC",
+      "to": "VSAM:CARDDAT",
+      "type": "uses",
+      "file": "app/cbl/COCRDUPC.cbl",
+      "line": 1382
+    },
+    {
+      "from": "PGM:COCRDUPC",
+      "to": "VSAM:CARDDAT",
+      "type": "uses",
+      "file": "app/cbl/COCRDUPC.cbl",
+      "line": 1427
+    },
+    {
+      "from": "PGM:COCRDUPC",
+      "to": "VSAM:CARDDAT",
+      "type": "uses",
+      "file": "app/cbl/COCRDUPC.cbl",
+      "line": 1477
+    },
+    {
+      "from": "PGM:COMEN01C",
+      "to": "PGM:COSGN00C",
+      "type": "calls",
+      "file": "app/cbl/COMEN01C.cbl",
+      "line": 201
+    },
+    {
+      "from": "PGM:COMEN01C",
+      "to": "CPY:COCOM01Y",
+      "type": "copies",
+      "file": "app/cbl/COMEN01C.cbl",
+      "line": 50
+    },
+    {
+      "from": "PGM:COMEN01C",
+      "to": "CPY:COMEN02Y",
+      "type": "copies",
+      "file": "app/cbl/COMEN01C.cbl",
+      "line": 51
+    },
+    {
+      "from": "PGM:COMEN01C",
+      "to": "CPY:COMEN01",
+      "type": "copies",
+      "file": "app/cbl/COMEN01C.cbl",
+      "line": 53
+    },
+    {
+      "from": "PGM:COMEN01C",
+      "to": "CPY:COTTL01Y",
+      "type": "copies",
+      "file": "app/cbl/COMEN01C.cbl",
+      "line": 55
+    },
+    {
+      "from": "PGM:COMEN01C",
+      "to": "CPY:CSDAT01Y",
+      "type": "copies",
+      "file": "app/cbl/COMEN01C.cbl",
+      "line": 56
+    },
+    {
+      "from": "PGM:COMEN01C",
+      "to": "CPY:CSMSG01Y",
+      "type": "copies",
+      "file": "app/cbl/COMEN01C.cbl",
+      "line": 57
+    },
+    {
+      "from": "PGM:COMEN01C",
+      "to": "CPY:CSUSR01Y",
+      "type": "copies",
+      "file": "app/cbl/COMEN01C.cbl",
+      "line": 58
+    },
+    {
+      "from": "PGM:COMEN01C",
+      "to": "CPY:DFHAID",
+      "type": "copies",
+      "file": "app/cbl/COMEN01C.cbl",
+      "line": 60
+    },
+    {
+      "from": "PGM:COMEN01C",
+      "to": "CPY:DFHBMSCA",
+      "type": "copies",
+      "file": "app/cbl/COMEN01C.cbl",
+      "line": 61
+    },
+    {
+      "from": "PGM:CORPT00C",
+      "to": "PGM:CSUTLDTC",
+      "type": "calls",
+      "file": "app/cbl/CORPT00C.cbl",
+      "line": 392
+    },
+    {
+      "from": "PGM:CORPT00C",
+      "to": "PGM:CSUTLDTC",
+      "type": "calls",
+      "file": "app/cbl/CORPT00C.cbl",
+      "line": 412
+    },
+    {
+      "from": "PGM:CORPT00C",
+      "to": "CPY:COCOM01Y",
+      "type": "copies",
+      "file": "app/cbl/CORPT00C.cbl",
+      "line": 138
+    },
+    {
+      "from": "PGM:CORPT00C",
+      "to": "CPY:CORPT00",
+      "type": "copies",
+      "file": "app/cbl/CORPT00C.cbl",
+      "line": 140
+    },
+    {
+      "from": "PGM:CORPT00C",
+      "to": "CPY:COTTL01Y",
+      "type": "copies",
+      "file": "app/cbl/CORPT00C.cbl",
+      "line": 142
+    },
+    {
+      "from": "PGM:CORPT00C",
+      "to": "CPY:CSDAT01Y",
+      "type": "copies",
+      "file": "app/cbl/CORPT00C.cbl",
+      "line": 143
+    },
+    {
+      "from": "PGM:CORPT00C",
+      "to": "CPY:CSMSG01Y",
+      "type": "copies",
+      "file": "app/cbl/CORPT00C.cbl",
+      "line": 144
+    },
+    {
+      "from": "PGM:CORPT00C",
+      "to": "CPY:CVTRA05Y",
+      "type": "copies",
+      "file": "app/cbl/CORPT00C.cbl",
+      "line": 146
+    },
+    {
+      "from": "PGM:CORPT00C",
+      "to": "CPY:DFHAID",
+      "type": "copies",
+      "file": "app/cbl/CORPT00C.cbl",
+      "line": 148
+    },
+    {
+      "from": "PGM:CORPT00C",
+      "to": "CPY:DFHBMSCA",
+      "type": "copies",
+      "file": "app/cbl/CORPT00C.cbl",
+      "line": 149
+    },
+    {
+      "from": "PGM:COSGN00C",
+      "to": "PGM:COADM01C",
+      "type": "calls",
+      "file": "app/cbl/COSGN00C.cbl",
+      "line": 231
+    },
+    {
+      "from": "PGM:COSGN00C",
+      "to": "PGM:COMEN01C",
+      "type": "calls",
+      "file": "app/cbl/COSGN00C.cbl",
+      "line": 236
+    },
+    {
+      "from": "PGM:COSGN00C",
+      "to": "CPY:COCOM01Y",
+      "type": "copies",
+      "file": "app/cbl/COSGN00C.cbl",
+      "line": 48
+    },
+    {
+      "from": "PGM:COSGN00C",
+      "to": "CPY:COSGN00",
+      "type": "copies",
+      "file": "app/cbl/COSGN00C.cbl",
+      "line": 50
+    },
+    {
+      "from": "PGM:COSGN00C",
+      "to": "CPY:COTTL01Y",
+      "type": "copies",
+      "file": "app/cbl/COSGN00C.cbl",
+      "line": 52
+    },
+    {
+      "from": "PGM:COSGN00C",
+      "to": "CPY:CSDAT01Y",
+      "type": "copies",
+      "file": "app/cbl/COSGN00C.cbl",
+      "line": 53
+    },
+    {
+      "from": "PGM:COSGN00C",
+      "to": "CPY:CSMSG01Y",
+      "type": "copies",
+      "file": "app/cbl/COSGN00C.cbl",
+      "line": 54
+    },
+    {
+      "from": "PGM:COSGN00C",
+      "to": "CPY:CSUSR01Y",
+      "type": "copies",
+      "file": "app/cbl/COSGN00C.cbl",
+      "line": 55
+    },
+    {
+      "from": "PGM:COSGN00C",
+      "to": "CPY:DFHAID",
+      "type": "copies",
+      "file": "app/cbl/COSGN00C.cbl",
+      "line": 57
+    },
+    {
+      "from": "PGM:COSGN00C",
+      "to": "CPY:DFHBMSCA",
+      "type": "copies",
+      "file": "app/cbl/COSGN00C.cbl",
+      "line": 58
+    },
+    {
+      "from": "PGM:COSGN00C",
+      "to": "VSAM:USRSEC",
+      "type": "uses",
+      "file": "app/cbl/COSGN00C.cbl",
+      "line": 211
+    },
+    {
+      "from": "PGM:COTRN00C",
+      "to": "CPY:COCOM01Y",
+      "type": "copies",
+      "file": "app/cbl/COTRN00C.cbl",
+      "line": 61
+    },
+    {
+      "from": "PGM:COTRN00C",
+      "to": "CPY:COTRN00",
+      "type": "copies",
+      "file": "app/cbl/COTRN00C.cbl",
+      "line": 72
+    },
+    {
+      "from": "PGM:COTRN00C",
+      "to": "CPY:COTTL01Y",
+      "type": "copies",
+      "file": "app/cbl/COTRN00C.cbl",
+      "line": 74
+    },
+    {
+      "from": "PGM:COTRN00C",
+      "to": "CPY:CSDAT01Y",
+      "type": "copies",
+      "file": "app/cbl/COTRN00C.cbl",
+      "line": 75
+    },
+    {
+      "from": "PGM:COTRN00C",
+      "to": "CPY:CSMSG01Y",
+      "type": "copies",
+      "file": "app/cbl/COTRN00C.cbl",
+      "line": 76
+    },
+    {
+      "from": "PGM:COTRN00C",
+      "to": "CPY:CVTRA05Y",
+      "type": "copies",
+      "file": "app/cbl/COTRN00C.cbl",
+      "line": 78
+    },
+    {
+      "from": "PGM:COTRN00C",
+      "to": "CPY:DFHAID",
+      "type": "copies",
+      "file": "app/cbl/COTRN00C.cbl",
+      "line": 80
+    },
+    {
+      "from": "PGM:COTRN00C",
+      "to": "CPY:DFHBMSCA",
+      "type": "copies",
+      "file": "app/cbl/COTRN00C.cbl",
+      "line": 81
+    },
+    {
+      "from": "PGM:COTRN00C",
+      "to": "VSAM:TRANSACT",
+      "type": "uses",
+      "file": "app/cbl/COTRN00C.cbl",
+      "line": 593
+    },
+    {
+      "from": "PGM:COTRN00C",
+      "to": "VSAM:TRANSACT",
+      "type": "uses",
+      "file": "app/cbl/COTRN00C.cbl",
+      "line": 626
+    },
+    {
+      "from": "PGM:COTRN00C",
+      "to": "VSAM:TRANSACT",
+      "type": "uses",
+      "file": "app/cbl/COTRN00C.cbl",
+      "line": 660
+    },
+    {
+      "from": "PGM:COTRN00C",
+      "to": "VSAM:TRANSACT",
+      "type": "uses",
+      "file": "app/cbl/COTRN00C.cbl",
+      "line": 694
+    },
+    {
+      "from": "PGM:COTRN01C",
+      "to": "CPY:COCOM01Y",
+      "type": "copies",
+      "file": "app/cbl/COTRN01C.cbl",
+      "line": 52
+    },
+    {
+      "from": "PGM:COTRN01C",
+      "to": "CPY:COTRN01",
+      "type": "copies",
+      "file": "app/cbl/COTRN01C.cbl",
+      "line": 63
+    },
+    {
+      "from": "PGM:COTRN01C",
+      "to": "CPY:COTTL01Y",
+      "type": "copies",
+      "file": "app/cbl/COTRN01C.cbl",
+      "line": 65
+    },
+    {
+      "from": "PGM:COTRN01C",
+      "to": "CPY:CSDAT01Y",
+      "type": "copies",
+      "file": "app/cbl/COTRN01C.cbl",
+      "line": 66
+    },
+    {
+      "from": "PGM:COTRN01C",
+      "to": "CPY:CSMSG01Y",
+      "type": "copies",
+      "file": "app/cbl/COTRN01C.cbl",
+      "line": 67
+    },
+    {
+      "from": "PGM:COTRN01C",
+      "to": "CPY:CVTRA05Y",
+      "type": "copies",
+      "file": "app/cbl/COTRN01C.cbl",
+      "line": 69
+    },
+    {
+      "from": "PGM:COTRN01C",
+      "to": "CPY:DFHAID",
+      "type": "copies",
+      "file": "app/cbl/COTRN01C.cbl",
+      "line": 71
+    },
+    {
+      "from": "PGM:COTRN01C",
+      "to": "CPY:DFHBMSCA",
+      "type": "copies",
+      "file": "app/cbl/COTRN01C.cbl",
+      "line": 72
+    },
+    {
+      "from": "PGM:COTRN01C",
+      "to": "VSAM:TRANSACT",
+      "type": "uses",
+      "file": "app/cbl/COTRN01C.cbl",
+      "line": 269
+    },
+    {
+      "from": "PGM:COTRN02C",
+      "to": "PGM:CSUTLDTC",
+      "type": "calls",
+      "file": "app/cbl/COTRN02C.cbl",
+      "line": 393
+    },
+    {
+      "from": "PGM:COTRN02C",
+      "to": "PGM:CSUTLDTC",
+      "type": "calls",
+      "file": "app/cbl/COTRN02C.cbl",
+      "line": 413
+    },
+    {
+      "from": "PGM:COTRN02C",
+      "to": "CPY:COCOM01Y",
+      "type": "copies",
+      "file": "app/cbl/COTRN02C.cbl",
+      "line": 71
+    },
+    {
+      "from": "PGM:COTRN02C",
+      "to": "CPY:COTRN02",
+      "type": "copies",
+      "file": "app/cbl/COTRN02C.cbl",
+      "line": 82
+    },
+    {
+      "from": "PGM:COTRN02C",
+      "to": "CPY:COTTL01Y",
+      "type": "copies",
+      "file": "app/cbl/COTRN02C.cbl",
+      "line": 84
+    },
+    {
+      "from": "PGM:COTRN02C",
+      "to": "CPY:CSDAT01Y",
+      "type": "copies",
+      "file": "app/cbl/COTRN02C.cbl",
+      "line": 85
+    },
+    {
+      "from": "PGM:COTRN02C",
+      "to": "CPY:CSMSG01Y",
+      "type": "copies",
+      "file": "app/cbl/COTRN02C.cbl",
+      "line": 86
+    },
+    {
+      "from": "PGM:COTRN02C",
+      "to": "CPY:CVTRA05Y",
+      "type": "copies",
+      "file": "app/cbl/COTRN02C.cbl",
+      "line": 88
+    },
+    {
+      "from": "PGM:COTRN02C",
+      "to": "CPY:CVACT01Y",
+      "type": "copies",
+      "file": "app/cbl/COTRN02C.cbl",
+      "line": 89
+    },
+    {
+      "from": "PGM:COTRN02C",
+      "to": "CPY:CVACT03Y",
+      "type": "copies",
+      "file": "app/cbl/COTRN02C.cbl",
+      "line": 90
+    },
+    {
+      "from": "PGM:COTRN02C",
+      "to": "CPY:DFHAID",
+      "type": "copies",
+      "file": "app/cbl/COTRN02C.cbl",
+      "line": 92
+    },
+    {
+      "from": "PGM:COTRN02C",
+      "to": "CPY:DFHBMSCA",
+      "type": "copies",
+      "file": "app/cbl/COTRN02C.cbl",
+      "line": 93
+    },
+    {
+      "from": "PGM:COTRN02C",
+      "to": "VSAM:CXACAIX",
+      "type": "uses",
+      "file": "app/cbl/COTRN02C.cbl",
+      "line": 578
+    },
+    {
+      "from": "PGM:COTRN02C",
+      "to": "VSAM:CCXREF",
+      "type": "uses",
+      "file": "app/cbl/COTRN02C.cbl",
+      "line": 611
+    },
+    {
+      "from": "PGM:COTRN02C",
+      "to": "VSAM:TRANSACT",
+      "type": "uses",
+      "file": "app/cbl/COTRN02C.cbl",
+      "line": 644
+    },
+    {
+      "from": "PGM:COTRN02C",
+      "to": "VSAM:TRANSACT",
+      "type": "uses",
+      "file": "app/cbl/COTRN02C.cbl",
+      "line": 675
+    },
+    {
+      "from": "PGM:COTRN02C",
+      "to": "VSAM:TRANSACT",
+      "type": "uses",
+      "file": "app/cbl/COTRN02C.cbl",
+      "line": 704
+    },
+    {
+      "from": "PGM:COTRN02C",
+      "to": "VSAM:TRANSACT",
+      "type": "uses",
+      "file": "app/cbl/COTRN02C.cbl",
+      "line": 713
+    },
+    {
+      "from": "PGM:COUSR00C",
+      "to": "CPY:COCOM01Y",
+      "type": "copies",
+      "file": "app/cbl/COUSR00C.cbl",
+      "line": 66
+    },
+    {
+      "from": "PGM:COUSR00C",
+      "to": "CPY:COUSR00",
+      "type": "copies",
+      "file": "app/cbl/COUSR00C.cbl",
+      "line": 76
+    },
+    {
+      "from": "PGM:COUSR00C",
+      "to": "CPY:COTTL01Y",
+      "type": "copies",
+      "file": "app/cbl/COUSR00C.cbl",
+      "line": 78
+    },
+    {
+      "from": "PGM:COUSR00C",
+      "to": "CPY:CSDAT01Y",
+      "type": "copies",
+      "file": "app/cbl/COUSR00C.cbl",
+      "line": 79
+    },
+    {
+      "from": "PGM:COUSR00C",
+      "to": "CPY:CSMSG01Y",
+      "type": "copies",
+      "file": "app/cbl/COUSR00C.cbl",
+      "line": 80
+    },
+    {
+      "from": "PGM:COUSR00C",
+      "to": "CPY:CSUSR01Y",
+      "type": "copies",
+      "file": "app/cbl/COUSR00C.cbl",
+      "line": 81
+    },
+    {
+      "from": "PGM:COUSR00C",
+      "to": "CPY:DFHAID",
+      "type": "copies",
+      "file": "app/cbl/COUSR00C.cbl",
+      "line": 83
+    },
+    {
+      "from": "PGM:COUSR00C",
+      "to": "CPY:DFHBMSCA",
+      "type": "copies",
+      "file": "app/cbl/COUSR00C.cbl",
+      "line": 84
+    },
+    {
+      "from": "PGM:COUSR00C",
+      "to": "VSAM:USRSEC",
+      "type": "uses",
+      "file": "app/cbl/COUSR00C.cbl",
+      "line": 588
+    },
+    {
+      "from": "PGM:COUSR00C",
+      "to": "VSAM:USRSEC",
+      "type": "uses",
+      "file": "app/cbl/COUSR00C.cbl",
+      "line": 621
+    },
+    {
+      "from": "PGM:COUSR00C",
+      "to": "VSAM:USRSEC",
+      "type": "uses",
+      "file": "app/cbl/COUSR00C.cbl",
+      "line": 655
+    },
+    {
+      "from": "PGM:COUSR00C",
+      "to": "VSAM:USRSEC",
+      "type": "uses",
+      "file": "app/cbl/COUSR00C.cbl",
+      "line": 689
+    },
+    {
+      "from": "PGM:COUSR01C",
+      "to": "CPY:COCOM01Y",
+      "type": "copies",
+      "file": "app/cbl/COUSR01C.cbl",
+      "line": 46
+    },
+    {
+      "from": "PGM:COUSR01C",
+      "to": "CPY:COUSR01",
+      "type": "copies",
+      "file": "app/cbl/COUSR01C.cbl",
+      "line": 48
+    },
+    {
+      "from": "PGM:COUSR01C",
+      "to": "CPY:COTTL01Y",
+      "type": "copies",
+      "file": "app/cbl/COUSR01C.cbl",
+      "line": 50
+    },
+    {
+      "from": "PGM:COUSR01C",
+      "to": "CPY:CSDAT01Y",
+      "type": "copies",
+      "file": "app/cbl/COUSR01C.cbl",
+      "line": 51
+    },
+    {
+      "from": "PGM:COUSR01C",
+      "to": "CPY:CSMSG01Y",
+      "type": "copies",
+      "file": "app/cbl/COUSR01C.cbl",
+      "line": 52
+    },
+    {
+      "from": "PGM:COUSR01C",
+      "to": "CPY:CSUSR01Y",
+      "type": "copies",
+      "file": "app/cbl/COUSR01C.cbl",
+      "line": 53
+    },
+    {
+      "from": "PGM:COUSR01C",
+      "to": "CPY:DFHAID",
+      "type": "copies",
+      "file": "app/cbl/COUSR01C.cbl",
+      "line": 55
+    },
+    {
+      "from": "PGM:COUSR01C",
+      "to": "CPY:DFHBMSCA",
+      "type": "copies",
+      "file": "app/cbl/COUSR01C.cbl",
+      "line": 56
+    },
+    {
+      "from": "PGM:COUSR01C",
+      "to": "VSAM:USRSEC",
+      "type": "uses",
+      "file": "app/cbl/COUSR01C.cbl",
+      "line": 240
+    },
+    {
+      "from": "PGM:COUSR02C",
+      "to": "CPY:COCOM01Y",
+      "type": "copies",
+      "file": "app/cbl/COUSR02C.cbl",
+      "line": 49
+    },
+    {
+      "from": "PGM:COUSR02C",
+      "to": "CPY:COUSR02",
+      "type": "copies",
+      "file": "app/cbl/COUSR02C.cbl",
+      "line": 60
+    },
+    {
+      "from": "PGM:COUSR02C",
+      "to": "CPY:COTTL01Y",
+      "type": "copies",
+      "file": "app/cbl/COUSR02C.cbl",
+      "line": 62
+    },
+    {
+      "from": "PGM:COUSR02C",
+      "to": "CPY:CSDAT01Y",
+      "type": "copies",
+      "file": "app/cbl/COUSR02C.cbl",
+      "line": 63
+    },
+    {
+      "from": "PGM:COUSR02C",
+      "to": "CPY:CSMSG01Y",
+      "type": "copies",
+      "file": "app/cbl/COUSR02C.cbl",
+      "line": 64
+    },
+    {
+      "from": "PGM:COUSR02C",
+      "to": "CPY:CSUSR01Y",
+      "type": "copies",
+      "file": "app/cbl/COUSR02C.cbl",
+      "line": 65
+    },
+    {
+      "from": "PGM:COUSR02C",
+      "to": "CPY:DFHAID",
+      "type": "copies",
+      "file": "app/cbl/COUSR02C.cbl",
+      "line": 67
+    },
+    {
+      "from": "PGM:COUSR02C",
+      "to": "CPY:DFHBMSCA",
+      "type": "copies",
+      "file": "app/cbl/COUSR02C.cbl",
+      "line": 68
+    },
+    {
+      "from": "PGM:COUSR02C",
+      "to": "VSAM:USRSEC",
+      "type": "uses",
+      "file": "app/cbl/COUSR02C.cbl",
+      "line": 322
+    },
+    {
+      "from": "PGM:COUSR02C",
+      "to": "VSAM:USRSEC",
+      "type": "uses",
+      "file": "app/cbl/COUSR02C.cbl",
+      "line": 360
+    },
+    {
+      "from": "PGM:COUSR03C",
+      "to": "CPY:COCOM01Y",
+      "type": "copies",
+      "file": "app/cbl/COUSR03C.cbl",
+      "line": 49
+    },
+    {
+      "from": "PGM:COUSR03C",
+      "to": "CPY:COUSR03",
+      "type": "copies",
+      "file": "app/cbl/COUSR03C.cbl",
+      "line": 60
+    },
+    {
+      "from": "PGM:COUSR03C",
+      "to": "CPY:COTTL01Y",
+      "type": "copies",
+      "file": "app/cbl/COUSR03C.cbl",
+      "line": 62
+    },
+    {
+      "from": "PGM:COUSR03C",
+      "to": "CPY:CSDAT01Y",
+      "type": "copies",
+      "file": "app/cbl/COUSR03C.cbl",
+      "line": 63
+    },
+    {
+      "from": "PGM:COUSR03C",
+      "to": "CPY:CSMSG01Y",
+      "type": "copies",
+      "file": "app/cbl/COUSR03C.cbl",
+      "line": 64
+    },
+    {
+      "from": "PGM:COUSR03C",
+      "to": "CPY:CSUSR01Y",
+      "type": "copies",
+      "file": "app/cbl/COUSR03C.cbl",
+      "line": 65
+    },
+    {
+      "from": "PGM:COUSR03C",
+      "to": "CPY:DFHAID",
+      "type": "copies",
+      "file": "app/cbl/COUSR03C.cbl",
+      "line": 67
+    },
+    {
+      "from": "PGM:COUSR03C",
+      "to": "CPY:DFHBMSCA",
+      "type": "copies",
+      "file": "app/cbl/COUSR03C.cbl",
+      "line": 68
+    },
+    {
+      "from": "PGM:COUSR03C",
+      "to": "VSAM:USRSEC",
+      "type": "uses",
+      "file": "app/cbl/COUSR03C.cbl",
+      "line": 269
+    },
+    {
+      "from": "PGM:COUSR03C",
+      "to": "VSAM:USRSEC",
+      "type": "uses",
+      "file": "app/cbl/COUSR03C.cbl",
+      "line": 307
+    },
+    {
+      "from": "JOB:CBPAUP0J",
+      "to": "PGM:CBPAUP0C",
+      "type": "executes",
+      "file": "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl",
+      "line": 24
+    },
+    {
+      "from": "JOB:LOADPADB",
+      "to": "PGM:PAUDBLOD",
+      "type": "executes",
+      "file": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL",
+      "line": 26
+    },
+    {
+      "from": "JOB:UNLDGSAM",
+      "to": "PGM:DBUNLDGS",
+      "type": "executes",
+      "file": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL",
+      "line": 26
+    },
+    {
+      "from": "JOB:UNLDPADB",
+      "to": "PGM:PAUDBUNL",
+      "type": "executes",
+      "file": "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL",
+      "line": 38
+    },
+    {
+      "from": "JOB:MNTTRDB2",
+      "to": "PGM:COBTUPDT",
+      "type": "executes",
+      "file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl",
+      "line": 30
+    },
+    {
+      "from": "JOB:CBEXPORT",
+      "to": "PGM:CBEXPORT",
+      "type": "executes",
+      "file": "app/jcl/CBEXPORT.jcl",
+      "line": 43
+    },
+    {
+      "from": "JOB:CBIMPORT",
+      "to": "PGM:CBIMPORT",
+      "type": "executes",
+      "file": "app/jcl/CBIMPORT.jcl",
+      "line": 22
+    },
+    {
+      "from": "JOB:CREASTMT",
+      "to": "PGM:CBSTM03A",
+      "type": "executes",
+      "file": "app/jcl/CREASTMT.JCL",
+      "line": 79
+    },
+    {
+      "from": "JOB:INTCALC",
+      "to": "PGM:CBACT04C",
+      "type": "executes",
+      "file": "app/jcl/INTCALC.jcl",
+      "line": 22
+    },
+    {
+      "from": "JOB:POSTTRAN",
+      "to": "PGM:CBTRN02C",
+      "type": "executes",
+      "file": "app/jcl/POSTTRAN.jcl",
+      "line": 23
+    },
+    {
+      "from": "JOB:READACCT",
+      "to": "PGM:CBACT01C",
+      "type": "executes",
+      "file": "app/jcl/READACCT.jcl",
+      "line": 32
+    },
+    {
+      "from": "JOB:READCARD",
+      "to": "PGM:CBACT02C",
+      "type": "executes",
+      "file": "app/jcl/READCARD.jcl",
+      "line": 22
+    },
+    {
+      "from": "JOB:READCUST",
+      "to": "PGM:CBCUS01C",
+      "type": "executes",
+      "file": "app/jcl/READCUST.jcl",
+      "line": 21
+    },
+    {
+      "from": "JOB:READXREF",
+      "to": "PGM:CBACT03C",
+      "type": "executes",
+      "file": "app/jcl/READXREF.jcl",
+      "line": 22
+    },
+    {
+      "from": "JOB:TRANREPT",
+      "to": "PGM:CBTRN03C",
+      "type": "executes",
+      "file": "app/jcl/TRANREPT.jcl",
+      "line": 59
+    },
+    {
+      "from": "JOB:WAITSTEP",
+      "to": "PGM:COBSWAIT",
+      "type": "executes",
+      "file": "app/jcl/WAITSTEP.jcl",
+      "line": 22
+    },
+    {
+      "from": "JOB:REPROC",
+      "to": "PGM:CBTRN03C",
+      "type": "executes",
+      "file": "app/proc/TRANREPT.prc",
+      "line": 57
+    },
+    {
+      "from": "JOB:CLOSEFIL",
+      "to": "JOB:CBPAUP0J",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 43
+    },
+    {
+      "from": "JOB:CLOSEFIL",
+      "to": "JOB:TRANTYPE",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 162
+    },
+    {
+      "from": "JOB:CLOSEFIL",
+      "to": "JOB:READACCT",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 340
+    },
+    {
+      "from": "JOB:CLOSEFIL",
+      "to": "JOB:CREASTMT",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 468
+    },
+    {
+      "from": "JOB:CLOSEFIL",
+      "to": "JOB:PRTCATBL",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 537
+    },
+    {
+      "from": "JOB:CBPAUP0J",
+      "to": "JOB:POSTTRAN",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 70
+    },
+    {
+      "from": "JOB:POSTTRAN",
+      "to": "JOB:WAITSTEP",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 97
+    },
+    {
+      "from": "JOB:WAITSTEP",
+      "to": "JOB:OPENFIL",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 124
+    },
+    {
+      "from": "JOB:WAITSTEP",
+      "to": "JOB:CLOSEFIL",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 303,
+      "next_cycle": true
+    },
+    {
+      "from": "JOB:WAITSTEP",
+      "to": "JOB:CLOSEFIL",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 335,
+      "next_cycle": true
+    },
+    {
+      "from": "JOB:WAITSTEP",
+      "to": "JOB:OPENFIL",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 453
+    },
+    {
+      "from": "JOB:WAITSTEP",
+      "to": "JOB:OPENFIL",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 527
+    },
+    {
+      "from": "JOB:WAITSTEP",
+      "to": "JOB:OPENFIL",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 569
+    },
+    {
+      "from": "JOB:OPENFIL",
+      "to": "JOB:CLOSEFIL",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 532,
+      "next_cycle": true
+    },
+    {
+      "from": "JOB:TRANTYPE",
+      "to": "JOB:WAITSTEP",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 189
+    },
+    {
+      "from": "JOB:TRANCATG",
+      "to": "JOB:WAITSTEP",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 298
+    },
+    {
+      "from": "JOB:TCATBALF",
+      "to": "JOB:WAITSTEP",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 330
+    },
+    {
+      "from": "JOB:READACCT",
+      "to": "JOB:READCARD",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 367
+    },
+    {
+      "from": "JOB:READCARD",
+      "to": "JOB:READCUST",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 394
+    },
+    {
+      "from": "JOB:READCUST",
+      "to": "JOB:READXREF",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 421
+    },
+    {
+      "from": "JOB:READXREF",
+      "to": "JOB:WAITSTEP",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 448
+    },
+    {
+      "from": "JOB:CREASTMT",
+      "to": "JOB:TXT2PDF1",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 495
+    },
+    {
+      "from": "JOB:TXT2PDF1",
+      "to": "JOB:WAITSTEP",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 522
+    },
+    {
+      "from": "JOB:PRTCATBL",
+      "to": "JOB:WAITSTEP",
+      "type": "precedes",
+      "via": "trigger",
+      "file": "app/scheduler/CardDemo.ca7",
+      "line": 564
+    },
+    {
+      "from": "JOB:CLOSEFIL",
+      "to": "JOB:TRANBKP",
+      "type": "precedes",
+      "via": "condition DAILY-TransactionBackup-CLOSEFIL",
+      "file": "app/scheduler/CardDemo.controlm",
+      "line": 8
+    },
+    {
+      "from": "JOB:TRANBKP",
+      "to": "JOB:WAITSTEP",
+      "type": "precedes",
+      "via": "condition DAILY-TransactionBackup-TRANBKP",
+      "file": "app/scheduler/CardDemo.controlm",
+      "line": 14
+    },
+    {
+      "from": "JOB:WAITSTEP",
+      "to": "JOB:OPENFIL",
+      "type": "precedes",
+      "via": "condition DAILY-TransactionBackup-WAITSTEP",
+      "file": "app/scheduler/CardDemo.controlm",
+      "line": 20
+    },
+    {
+      "from": "JOB:MNTTRDB2",
+      "to": "JOB:CLOSEFIL",
+      "type": "precedes",
+      "via": "condition WEEKLY-TransactionTypesDBRefresh-MNTTRDB2",
+      "file": "app/scheduler/CardDemo.controlm",
+      "line": 33
+    },
+    {
+      "from": "JOB:CLOSEFIL",
+      "to": "JOB:DISCGRP",
+      "type": "precedes",
+      "via": "condition WEEKLY-DisclosureGroupsRefresh-CLOSEFIL",
+      "file": "app/scheduler/CardDemo.controlm",
+      "line": 38
+    },
+    {
+      "from": "JOB:DISCGRP",
+      "to": "JOB:WAITSTEP",
+      "type": "precedes",
+      "via": "condition WEEKLY-DisclosureGroupsRefresh-DISCGRP",
+      "file": "app/scheduler/CardDemo.controlm",
+      "line": 44
+    },
+    {
+      "from": "JOB:WAITSTEP",
+      "to": "JOB:OPENFIL",
+      "type": "precedes",
+      "via": "condition WEEKLY-DisclosureGroupsRefresh-WAITSTEP",
+      "file": "app/scheduler/CardDemo.controlm",
+      "line": 50
+    },
+    {
+      "from": "JOB:MNTTRDB2",
+      "to": "JOB:TRANEXTR",
+      "type": "precedes",
+      "via": "condition WEEKLY-TransactionTypesDBRefresh-MNTTRDB2",
+      "file": "app/scheduler/CardDemo.controlm",
+      "line": 58
+    },
+    {
+      "from": "JOB:CLOSEFIL",
+      "to": "JOB:INTCALC",
+      "type": "precedes",
+      "via": "condition MONTHLY-InterestCalculation-CLOSEFIL",
+      "file": "app/scheduler/CardDemo.controlm",
+      "line": 69
+    },
+    {
+      "from": "JOB:INTCALC",
+      "to": "JOB:COMBTRAN",
+      "type": "precedes",
+      "via": "condition MONTHLY-InterestCalculation-INTCALC",
+      "file": "app/scheduler/CardDemo.controlm",
+      "line": 75
+    },
+    {
+      "from": "JOB:COMBTRAN",
+      "to": "JOB:WAITSTEP",
+      "type": "precedes",
+      "via": "condition MONTHLY-InterestCalculation-COMBTRAN",
+      "file": "app/scheduler/CardDemo.controlm",
+      "line": 81
+    },
+    {
+      "from": "JOB:WAITSTEP",
+      "to": "JOB:OPENFIL",
+      "type": "precedes",
+      "via": "condition MONTHLY-InterestCalculation-WAITSTEP",
+      "file": "app/scheduler/CardDemo.controlm",
+      "line": 87
+    }
+  ]
+}

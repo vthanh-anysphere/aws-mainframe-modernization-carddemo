@@ -1,0 +1,30 @@
+{
+  "$comment": "Phase 2 resolutions of the dynamic XCTL targets listed in inventory.json -> xref.unresolved_dynamic_targets. Both are FILLER VALUE menu tables indexed by the option the user types.",
+  "schema": "dynamic-targets/v1",
+  "resolutions": [
+    {
+      "program": "COMEN01C",
+      "data_name": "CDEMO-MENU-OPT-PGMNAME",
+      "kind": "navigation",
+      "targets": ["COACTVWC", "COACTUPC", "COCRDLIC", "COCRDSLC", "COCRDUPC", "COTRN00C", "COTRN01C", "COTRN02C", "CORPT00C", "COBIL00C", "COPAUS0C"],
+      "evidence": [
+        {"file": "app/cbl/COMEN01C.cbl", "line": 185},
+        {"file": "app/cpy/COMEN02Y.cpy", "line": 28},
+        {"file": "app/cpy/COMEN02Y.cpy", "line": 89},
+        {"file": "app/cpy/COMEN02Y.cpy", "line": 97}
+      ]
+    },
+    {
+      "program": "COADM01C",
+      "data_name": "CDEMO-ADMIN-OPT-PGMNAME",
+      "kind": "navigation",
+      "targets": ["COUSR00C", "COUSR01C", "COUSR02C", "COUSR03C", "COTRTLIC", "COTRTUPC"],
+      "evidence": [
+        {"file": "app/cbl/COADM01C.cbl", "line": 146},
+        {"file": "app/cpy/COADM02Y.cpy", "line": 29},
+        {"file": "app/cpy/COADM02Y.cpy", "line": 53},
+        {"file": "app/cpy/COADM02Y.cpy", "line": 59}
+      ]
+    }
+  ]
+}
