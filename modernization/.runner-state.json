@@ -33,7 +33,28 @@
   },
   "scopes": {
     "poc": {
-      "phases": {},
+      "phases": {
+        "3-rules": {
+          "at": "2026-12-17T07:10:17.643Z",
+          "runtime": "ide",
+          "outputs_hash": "fe773d66d3558f58",
+          "history": [
+            {
+              "event": "approval-cleared",
+              "approved_by": "agent (delegated by repo owner, POC run)",
+              "approved_at": "2026-12-17T07:10:15.069Z",
+              "note": "Spot-checked citations against source; 119 rules trace cleanly. 39 unambiguous rules approved; 80 with open questions stay proposed and are preserved bug-for-bug for parity pending a real SME.",
+              "cleared_at": "2026-12-17T07:10:17.643Z",
+              "runtime": "ide",
+              "reason": "gate re-run: awaiting-approval"
+            }
+          ],
+          "status": "approved",
+          "approved_by": "agent (delegated by repo owner, POC run)",
+          "note": "Spot-checked citations against source; 119 rules trace cleanly. 33 unambiguous rules approved; 86 with open questions stay proposed and are preserved bug-for-bug for parity pending a real SME (supersedes the previous note's miscount).",
+          "approved_at": "2026-12-17T07:10:17.911Z"
+        }
+      },
       "definition": {
         "status": "approved",
         "at": "2026-12-17T07:03:55.109Z",

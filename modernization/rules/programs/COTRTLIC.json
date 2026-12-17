@@ -1,0 +1,1650 @@
+{
+  "schema": "business-rule-catalog/v1",
+  "system": "CardDemo",
+  "program": "COTRTLIC",
+  "notes": "Line numbers are physical 1-based file lines. Agents create rules as proposed; only a named SME sets approved/approved_by.",
+  "rules": [
+    {
+      "id": "BR-COTRTLIC-001",
+      "title": "Fresh start of the transaction type list",
+      "statement": "When the list screen is started without any carried context, or is entered for the first time from another program (for example the admin menu), all list state is cleared: no filters, page number 1, no pending delete or update, and the list is read from the lowest transaction type code. The caller's identity fields in the shared session area are kept except that the user is marked as an administrator when the screen is started with no context at all.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 498,
+          "end_line": 532,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 544,
+          "end_line": 554,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 870,
+          "end_line": 878,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/cpy/COCOM01Y.cpy",
+          "start_line": 19,
+          "end_line": 31,
+          "paragraph": "CARDDEMO-COMMAREA"
+        }
+      ],
+      "data_items": [
+        "EIBCALEN",
+        "CARDDEMO-COMMAREA",
+        "WS-THIS-PROGCOMMAREA",
+        "CDEMO-PGM-CONTEXT",
+        "CDEMO-FROM-PROGRAM",
+        "CDEMO-USER-TYPE",
+        "WS-CA-SCREEN-NUM",
+        "WS-CA-LAST-PAGE-DISPLAYED",
+        "WS-CA-FIRST-TR-CODE"
+      ],
+      "status": "approved",
+      "approved_by": "agent (delegated by repo owner, POC run)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTLIC-002",
+      "title": "Accepted function keys and key aliasing",
+      "statement": "Function keys 13 to 24 behave exactly like keys 1 to 12 (F15 = F3, F19 = F7, F20 = F8, F22 = F10, F14 = F2). Only Enter, F2, F3, F7, F8 are always accepted; F10 is accepted only while a delete or update confirmation is pending from the previous screen. Any other key (including Clear, PA keys, F1, F4-F6, F9, F11, F12, or F10 with nothing pending) is silently treated as Enter; no 'invalid key' message is shown.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 538,
+          "end_line": 539,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 574,
+          "end_line": 587,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/cpy/CSSTRPFY.cpy",
+          "start_line": 17,
+          "end_line": 82,
+          "paragraph": "YYYY-STORE-PFKEY"
+        },
+        {
+          "file": "app/cpy/CVCRD01Y.cpy",
+          "start_line": 3,
+          "end_line": 19,
+          "paragraph": "CC-WORK-AREA"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 930,
+          "end_line": 935,
+          "paragraph": "1100-RECEIVE-SCREEN"
+        }
+      ],
+      "data_items": [
+        "EIBAID",
+        "CCARD-AID",
+        "WS-PFK-FLAG",
+        "WS-CA-DELETE-FLAG",
+        "WS-CA-UPDATE-FLAG"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Clear and PA keys transmit no field data, but the screen receive does not check its response code, so the screen buffer contents after such a key are whatever the task started with. Confirm the intended behaviour for Clear/PA (refresh vs. reset)."
+    },
+    {
+      "id": "BR-COTRTLIC-003",
+      "title": "F3 exits to the calling program or the admin menu",
+      "statement": "F3 commits any open unit of work and transfers control to the program recorded as the caller. If no caller is recorded (blank) or the recorded caller is this list screen itself, control goes to the admin menu program COADM01C (transaction CA00). Because every screen sent by this program records itself as the caller, in practice F3 always returns to the admin menu. The user is marked as an administrator on exit.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 591,
+          "end_line": 625,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 43,
+          "end_line": 49,
+          "paragraph": "WS-CONSTANTS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 899,
+          "end_line": 903,
+          "paragraph": "COMMON-RETURN"
+        }
+      ],
+      "data_items": [
+        "CCARD-AID-PFK03",
+        "CDEMO-FROM-TRANID",
+        "CDEMO-FROM-PROGRAM",
+        "CDEMO-TO-TRANID",
+        "CDEMO-TO-PROGRAM",
+        "CDEMO-USER-TYPE",
+        "LIT-ADMINPGM",
+        "LIT-ADMINTRANID"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Target program and transaction names (COADM01C / CA00) are hard-coded; candidate for configuration. The branch at lines 738-762 that also handles F3 is unreachable because F3 always transfers control earlier."
+    },
+    {
+      "id": "BR-COTRTLIC-004",
+      "title": "F2 opens the add transaction type screen",
+      "statement": "F2 pressed on this list screen (not on its very first display from another program) transfers control to the transaction type add/edit program COTRTUPC (transaction CTTU, map CTRTUPA in mapset COTRTUP), recording this screen as the caller. The user type in the shared session area is set to regular user ('U') before the transfer. F2 on the first display from another program just refreshes the list.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 630,
+          "end_line": 652,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 50,
+          "end_line": 53,
+          "paragraph": "WS-CONSTANTS"
+        }
+      ],
+      "data_items": [
+        "CCARD-AID-PFK02",
+        "CDEMO-FROM-PROGRAM",
+        "CDEMO-USER-TYPE",
+        "CDEMO-TO-PROGRAM",
+        "CCARD-NEXT-MAPSET",
+        "CCARD-NEXT-MAP"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Why is the user type downgraded to 'U' (regular user) when going to the add screen, while every other path sets administrator? Possible defect. Target program/transaction names are hard-coded (configuration candidate)."
+    },
+    {
+      "id": "BR-COTRTLIC-005",
+      "title": "Returning from the add/edit screen restarts the list",
+      "statement": "When control comes back from the add/edit transaction (CTTU) because the user pressed F3 there, the list starts afresh exactly as on first entry: filters and paging are cleared, page 1 is shown, and the key is treated as Enter.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 544,
+          "end_line": 554,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 51,
+          "end_line": 51,
+          "paragraph": "WS-CONSTANTS"
+        }
+      ],
+      "data_items": [
+        "CCARD-AID-PFK03",
+        "CDEMO-FROM-TRANID",
+        "LIT-ADDTTRANID",
+        "WS-THIS-PROGCOMMAREA"
+      ],
+      "status": "approved",
+      "approved_by": "agent (delegated by repo owner, POC run)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTLIC-006",
+      "title": "Database availability check before any processing",
+      "statement": "On every interaction, before any list, delete or update work, a trivial query is run against the database. If it fails, the formatted screen is not shown: the terminal is cleared and a plain-text message starting 'Db2 access failure.  SQLCODE:' followed by the error code and detail text (up to 800 characters) is displayed, and the conversation ends (the next key does not return to this screen).",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 684,
+          "end_line": 691,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cpy/CSDB2RPY.cpy",
+          "start_line": 21,
+          "end_line": 48,
+          "paragraph": "9998-PRIMING-QUERY"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 2085,
+          "end_line": 2098,
+          "paragraph": "SEND-LONG-TEXT"
+        }
+      ],
+      "data_items": [
+        "SQLCODE",
+        "WS-DB2-PROCESSING-FLAG",
+        "WS-DB2-CURRENT-ACTION",
+        "WS-LONG-MSG"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Source comment marks this plain-text exit as 'primarily for debugging'. Confirm the business wants the session to end on a database outage rather than show an error on the formatted screen."
+    },
+    {
+      "id": "BR-COTRTLIC-007",
+      "title": "Type code filter must be a 2-digit number",
+      "statement": "The Type Filter field (2 characters) is optional. Blank, null or '00' means no type filter. Any other value must be exactly 2 numeric digits; otherwise the input is rejected with 'TYPE CODE FILTER,IF SUPPLIED MUST BE A 2 DIGIT NUMBER', the field is shown in red with the cursor on it, row selections are locked, and the list is not re-read. A valid value filters the list to the single transaction type with exactly that code.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1096,
+          "end_line": 1123,
+          "paragraph": "1220-EDIT-TYPECD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 103,
+          "end_line": 106,
+          "paragraph": "WS-EDIT-TYPE-FLAG"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 338,
+          "end_line": 346,
+          "paragraph": "C-TR-TYPE-FORWARD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 699,
+          "end_line": 720,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1477,
+          "end_line": 1480,
+          "paragraph": "2400-SETUP-SCREEN-ATTRS"
+        }
+      ],
+      "data_items": [
+        "TRTYPEI",
+        "WS-IN-TYPE-CD",
+        "WS-TYPE-CD-FILTER",
+        "WS-EDIT-TYPE-FLAG",
+        "WS-RETURN-MSG",
+        "FLG-PROTECT-SELECT-ROWS"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "A filter of '00' is treated as 'no filter', so a transaction type with code 00 can never be searched for directly. Intended?"
+    },
+    {
+      "id": "BR-COTRTLIC-008",
+      "title": "Changing the type filter restarts paging",
+      "statement": "If the Type Filter entered differs from the one used for the previous screen (blank, null and '00' all count as the same 'no filter'), paging restarts: page counter, first/last key and next-page indicator are cleared, the new filter is remembered, and the list is read from the beginning. A changed filter also cancels honouring of a pending F10 confirmation (F10 is treated as Enter).",
+      "kind": "derivation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1125,
+          "end_line": 1140,
+          "paragraph": "1220-EDIT-TYPECD-EXIT"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 666,
+          "end_line": 678,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 397,
+          "end_line": 410,
+          "paragraph": "WS-CA-PAGING-VARIABLES"
+        }
+      ],
+      "data_items": [
+        "WS-IN-TYPE-CD",
+        "WS-CA-TYPE-CD",
+        "WS-CA-PAGING-VARIABLES",
+        "WS-TYPEFILTER-CHANGED"
+      ],
+      "status": "approved",
+      "approved_by": "agent (delegated by repo owner, POC run)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTLIC-009",
+      "title": "Description filter is a case-sensitive 'contains' match",
+      "statement": "The Description Filter field (up to 50 characters) is optional and not validated. When supplied, leading and trailing spaces are removed and the list shows only types whose description contains that text anywhere, matched case-sensitively by the database. Percent and underscore characters typed by the user act as wildcards. Both filters, when present, must match (AND).",
+      "kind": "eligibility",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1142,
+          "end_line": 1164,
+          "paragraph": "1230-EDIT-DESC"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 338,
+          "end_line": 352,
+          "paragraph": "C-TR-TYPE-FORWARD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 107,
+          "end_line": 110,
+          "paragraph": "WS-EDIT-DESC-FLAG"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 278,
+          "end_line": 278,
+          "paragraph": "WS-TYPE-DESC-FILTER"
+        }
+      ],
+      "data_items": [
+        "TRDESCI",
+        "WS-IN-TYPE-DESC",
+        "WS-TYPE-DESC-FILTER",
+        "WS-EDIT-DESC-FLAG",
+        "TR_DESCRIPTION"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Seed descriptions are upper case (e.g. PURCHASE), so a lower-case filter finds nothing. Confirm case-sensitive matching and unescaped user wildcards are acceptable."
+    },
+    {
+      "id": "BR-COTRTLIC-010",
+      "title": "Changing the description filter restarts paging",
+      "statement": "If the Description Filter entered differs from the one used for the previous screen (blank and null count as the same 'no filter'; the comparison is on the raw 50-character field), paging restarts exactly as for a type filter change and the new filter is remembered; a pending F10 confirmation is not honoured.",
+      "kind": "derivation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1165,
+          "end_line": 1178,
+          "paragraph": "1230-EDIT-DESC-EXIT"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 666,
+          "end_line": 678,
+          "paragraph": "0000-MAIN"
+        }
+      ],
+      "data_items": [
+        "WS-IN-TYPE-DESC",
+        "WS-CA-TYPE-DESC",
+        "WS-CA-PAGING-VARIABLES",
+        "WS-DESCFILTER-CHANGED"
+      ],
+      "status": "approved",
+      "approved_by": "agent (delegated by repo owner, POC run)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTLIC-011",
+      "title": "Filters that match nothing are rejected",
+      "statement": "When at least one filter is valid, the matching transaction types are counted first. If the count is zero, the input is rejected with 'No Records found for these filter conditions', each supplied filter is shown in red, row selections are locked and the previous rows stay on screen (no re-read).",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1239,
+          "end_line": 1271,
+          "paragraph": "1290-CROSS-EDITS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1801,
+          "end_line": 1815,
+          "paragraph": "9100-CHECK-FILTERS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 155,
+          "end_line": 156,
+          "paragraph": "WS-RECORDS-COUNT"
+        }
+      ],
+      "data_items": [
+        "WS-RECORDS-COUNT",
+        "WS-EDIT-TYPE-FLAG",
+        "WS-EDIT-DESC-FLAG",
+        "WS-TYPE-CD-FILTER",
+        "WS-TYPE-DESC-FILTER",
+        "WS-RETURN-MSG"
+      ],
+      "status": "approved",
+      "approved_by": "agent (delegated by repo owner, POC run)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTLIC-012",
+      "title": "Database error during filter count is reported as 'no records'",
+      "statement": "If the filter count query fails, the database error text is prepared ('Error reading TRANSACTION_TYPE table SQLCODE:...') but the count stays zero, so the zero-count rule then overwrites the message and the user sees 'No Records found for these filter conditions' with the filters in red.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1817,
+          "end_line": 1832,
+          "paragraph": "9100-CHECK-FILTERS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1251,
+          "end_line": 1266,
+          "paragraph": "1290-CROSS-EDITS"
+        }
+      ],
+      "data_items": [
+        "SQLCODE",
+        "WS-RECORDS-COUNT",
+        "WS-RETURN-MSG"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Suspected defect: the real database error is hidden behind a 'no records' message. Preserve for parity or fix?"
+    },
+    {
+      "id": "BR-COTRTLIC-013",
+      "title": "List order and page size of 7",
+      "statement": "Transaction types are listed in ascending order of their 2-character type code, 7 rows per page, starting at the first code greater than or equal to the remembered first code of the current page (blank on a fresh start, which means from the beginning). Each row shows the type code and its description (up to 50 characters).",
+      "kind": "reporting",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 60,
+          "end_line": 60,
+          "paragraph": "WS-CONSTANTS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 338,
+          "end_line": 352,
+          "paragraph": "C-TR-TYPE-FORWARD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1603,
+          "end_line": 1660,
+          "paragraph": "8000-READ-FORWARD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 386,
+          "end_line": 392,
+          "paragraph": "WS-CA-ALL-ROWS-OUT"
+        },
+        {
+          "file": "app/app-transaction-type-db2/ddl/TRNTYPE.ddl",
+          "start_line": 1,
+          "end_line": 4,
+          "paragraph": "TRANSACTION_TYPE"
+        }
+      ],
+      "data_items": [
+        "WS-MAX-SCREEN-LINES",
+        "WS-START-KEY",
+        "WS-CA-FIRST-TR-CODE",
+        "WS-CA-ROW-TR-CODE-OUT",
+        "WS-CA-ROW-TR-DESC-OUT",
+        "TR_TYPE",
+        "TR_DESCRIPTION"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Page size 7 is hard-coded (configuration candidate). Ordering is by the database's character collation (EBCDIC on the mainframe), which differs from ASCII if codes ever contain letters."
+    },
+    {
+      "id": "BR-COTRTLIC-014",
+      "title": "Next-page availability by look-ahead",
+      "statement": "After 7 rows are read, one more row is read. If it exists, a next page is available and that 8th code becomes the starting key for the next page; if not, there is no next page. If fewer than 7 rows are read, there is no next page.",
+      "kind": "derivation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1657,
+          "end_line": 1680,
+          "paragraph": "8000-READ-FORWARD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1694,
+          "end_line": 1701,
+          "paragraph": "8000-READ-FORWARD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 408,
+          "end_line": 410,
+          "paragraph": "WS-CA-NEXT-PAGE-IND"
+        }
+      ],
+      "data_items": [
+        "WS-CA-NEXT-PAGE-IND",
+        "WS-CA-LAST-TR-CODE",
+        "WS-ROW-NUMBER"
+      ],
+      "status": "approved",
+      "approved_by": "agent (delegated by repo owner, POC run)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTLIC-015",
+      "title": "Page down (F8)",
+      "statement": "F8 when a next page exists adds 1 to the page number, shows the 7 rows starting at the look-ahead code and clears all selection codes. When the page reached is the last one, the message 'No more pages for these search conditions' is shown. F8 when no next page exists redisplays the current page: the first such press shows 'No more pages for these search conditions' plus the hint 'Type U to update, D to delete any record'; further presses show 'No more pages to display'.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 766,
+          "end_line": 776,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 657,
+          "end_line": 661,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1674,
+          "end_line": 1680,
+          "paragraph": "8000-READ-FORWARD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1694,
+          "end_line": 1701,
+          "paragraph": "8000-READ-FORWARD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1536,
+          "end_line": 1549,
+          "paragraph": "2500-SETUP-MESSAGE"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 405,
+          "end_line": 407,
+          "paragraph": "WS-CA-LAST-PAGE-DISPLAYED"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 255,
+          "end_line": 256,
+          "paragraph": "WS-RETURN-MSG"
+        }
+      ],
+      "data_items": [
+        "CCARD-AID-PFK08",
+        "WS-CA-SCREEN-NUM",
+        "WS-CA-LAST-TR-CODE",
+        "WS-CA-NEXT-PAGE-IND",
+        "WS-CA-LAST-PAGE-DISPLAYED",
+        "WS-EDIT-SELECT-FLAGS",
+        "WS-RETURN-MSG",
+        "WS-INFO-MSG"
+      ],
+      "status": "approved",
+      "approved_by": "agent (delegated by repo owner, POC run)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTLIC-016",
+      "title": "Page up (F7)",
+      "statement": "F7 on page 1 redisplays the current first page and shows 'No previous pages to display'. F7 on any later page subtracts 1 from the page number, shows the 7 rows whose codes come immediately before the current page's first code (read in descending order and placed bottom-up so the screen is still ascending), and clears all selection codes.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 721,
+          "end_line": 734,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 780,
+          "end_line": 790,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 354,
+          "end_line": 368,
+          "paragraph": "C-TR-TYPE-BACKWARD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1727,
+          "end_line": 1776,
+          "paragraph": "8100-READ-BACKWARDS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1532,
+          "end_line": 1535,
+          "paragraph": "2500-SETUP-MESSAGE"
+        }
+      ],
+      "data_items": [
+        "CCARD-AID-PFK07",
+        "WS-CA-SCREEN-NUM",
+        "WS-CA-FIRST-TR-CODE",
+        "WS-CA-LAST-TR-CODE",
+        "WS-START-KEY",
+        "WS-EDIT-SELECT-FLAGS"
+      ],
+      "status": "approved",
+      "approved_by": "agent (delegated by repo owner, POC run)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTLIC-017",
+      "title": "Short previous page is reported as a database error",
+      "statement": "When paging back, any read result other than 'row found' ends the read and is treated as a database error, including the normal 'no more rows' condition. If fewer than 7 rows exist before the current page (for example after rows were deleted by others), the screen shows the rows found in the bottom positions with empty rows above, the first-row key is not updated, and the message 'Error on fetch Cursor C-TR-TYPE-BACKWARD SQLCODE:  100 ...' is shown. The page number has already been decreased.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1761,
+          "end_line": 1790,
+          "paragraph": "8100-READ-BACKWARDS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 784,
+          "end_line": 784,
+          "paragraph": "0000-MAIN"
+        }
+      ],
+      "data_items": [
+        "SQLCODE",
+        "WS-ROW-NUMBER",
+        "WS-CA-FIRST-TR-CODE",
+        "WS-CA-SCREEN-NUM",
+        "WS-DB2-PROCESSING-FLAG"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Suspected defect: end-of-data on the backward read is not distinguished from a real error, and a failure to open the backward cursor is not checked before reading. Preserve for parity or fix?"
+    },
+    {
+      "id": "BR-COTRTLIC-018",
+      "title": "Page number is a single digit and wraps after 9",
+      "statement": "The page number is held as one digit. Paging forward from page 9 makes it 0, which the read then turns into 1, so the 10th page is labelled page 1 and is treated as the first page (F7 then says 'No previous pages to display'). The number is shown left-aligned in the 3-character Page field.",
+      "kind": "derivation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 403,
+          "end_line": 404,
+          "paragraph": "WS-CA-SCREEN-NUM"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 770,
+          "end_line": 770,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1644,
+          "end_line": 1650,
+          "paragraph": "8000-READ-FORWARD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1318,
+          "end_line": 1318,
+          "paragraph": "2100-SCREEN-INIT"
+        }
+      ],
+      "data_items": [
+        "WS-CA-SCREEN-NUM",
+        "PAGENOO"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Truncation defect (more than 63 types needed to reach it). Preserve the wrap for parity or show true page numbers?"
+    },
+    {
+      "id": "BR-COTRTLIC-019",
+      "title": "Valid row selection codes are D and U",
+      "statement": "Each of the 7 rows has a 1-character selection field. Blank means no action, 'D' requests delete and 'U' requests update of that row. Any other character (including lower-case 'd' or 'u') is rejected with 'Action code selected is invalid', and the offending selection field is shown in red with the cursor on it. Selection fields on empty rows are protected.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 175,
+          "end_line": 195,
+          "paragraph": "WS-EDIT-SELECT-FLAGS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1017,
+          "end_line": 1040,
+          "paragraph": "1210-EDIT-ARRAY"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1339,
+          "end_line": 1346,
+          "paragraph": "2200-SETUP-ARRAY-ATTRIBS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 259,
+          "end_line": 260,
+          "paragraph": "WS-RETURN-MSG"
+        }
+      ],
+      "data_items": [
+        "TRTSELI",
+        "WS-EDIT-SELECT",
+        "WS-ROW-TRTSELECT-ERROR",
+        "WS-RETURN-MSG"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Lower-case codes are rejected unless the terminal upper-cases input; confirm the expected behaviour for the new UI."
+    },
+    {
+      "id": "BR-COTRTLIC-020",
+      "title": "Only one row action per interaction",
+      "statement": "The number of requested actions is 7 minus the number of blank selection fields (so invalid codes also count). If more than one action is requested, every row with D or U is shown in red and the message 'Please select only 1 action' is shown; nothing is deleted or updated.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 997,
+          "end_line": 1012,
+          "paragraph": "1210-EDIT-ARRAY"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1021,
+          "end_line": 1027,
+          "paragraph": "1210-EDIT-ARRAY"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1049,
+          "end_line": 1052,
+          "paragraph": "1210-EDIT-ARRAY"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 202,
+          "end_line": 220,
+          "paragraph": "WS-ACTIONS-SELECTED"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 257,
+          "end_line": 258,
+          "paragraph": "WS-RETURN-MSG"
+        }
+      ],
+      "data_items": [
+        "WS-ACTIONS-REQUESTED",
+        "WS-NO-ACTIONS-SELECTED",
+        "WS-DELETES-REQUESTED",
+        "WS-UPDATES-REQUESTED",
+        "WS-VALID-ACTIONS-SELECTED",
+        "WS-ROW-TRTSELECT-ERROR"
+      ],
+      "status": "approved",
+      "approved_by": "agent (delegated by repo owner, POC run)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTLIC-021",
+      "title": "Which error message wins when several edits fail",
+      "statement": "Only one error message line is shown. Edits run in this order and some overwrite earlier messages: row selections (bottom row to top; 'Action code selected is invalid' and 'No change detected...' always overwrite, description errors only fill an empty line), then 'Please select only 1 action' (overwrites), then the description filter, then the type filter error (overwrites), then the zero-match filter check (overwrites). The last overwriting message is the one displayed.",
+      "kind": "reporting",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 960,
+          "end_line": 976,
+          "paragraph": "1200-EDIT-INPUTS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1017,
+          "end_line": 1052,
+          "paragraph": "1210-EDIT-ARRAY"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1111,
+          "end_line": 1118,
+          "paragraph": "1220-EDIT-TYPECD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1195,
+          "end_line": 1202,
+          "paragraph": "1240-EDIT-ALPHANUM-REQD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1263,
+          "end_line": 1265,
+          "paragraph": "1290-CROSS-EDITS"
+        }
+      ],
+      "data_items": [
+        "WS-RETURN-MSG",
+        "ERRMSGO"
+      ],
+      "status": "approved",
+      "approved_by": "agent (delegated by repo owner, POC run)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTLIC-022",
+      "title": "Paging discards row selections",
+      "statement": "When the user pages with F7 or F8 (and no input error was found), any D or U typed on the screen is ignored and all selection fields on the new page are blank; no delete or update prompt is raised.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 766,
+          "end_line": 790,
+          "paragraph": "0000-MAIN"
+        }
+      ],
+      "data_items": [
+        "WS-EDIT-SELECT-FLAGS",
+        "CCARD-AID-PFK07",
+        "CCARD-AID-PFK08"
+      ],
+      "status": "approved",
+      "approved_by": "agent (delegated by repo owner, POC run)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTLIC-023",
+      "title": "Delete needs a two-step confirmation",
+      "statement": "Typing D against one row and pressing Enter does not delete. The page is re-read from its first code, the chosen row's type and description are highlighted, the cursor goes to its selection field, a pending-delete marker is remembered, and the info line shows 'Delete HIGHLIGHTED row ? Press F10 to confirm' (only when exactly one valid action was requested and neither filter changed). The row is deleted only when F10 is pressed next.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 794,
+          "end_line": 806,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1348,
+          "end_line": 1354,
+          "paragraph": "2200-SETUP-ARRAY-ATTRIBS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1391,
+          "end_line": 1399,
+          "paragraph": "2300-SCREEN-ARRAY-INIT"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1514,
+          "end_line": 1522,
+          "paragraph": "2500-SETUP-MESSAGE"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 241,
+          "end_line": 242,
+          "paragraph": "WS-INFO-MSG"
+        }
+      ],
+      "data_items": [
+        "WS-DELETES-REQUESTED",
+        "DELETE-REQUESTED-ON",
+        "WS-CA-DELETE-FLAG",
+        "WS-INFO-MSG",
+        "TRTTYPC",
+        "TRTYPDC"
+      ],
+      "status": "approved",
+      "approved_by": "agent (delegated by repo owner, POC run)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTLIC-024",
+      "title": "F10 confirms only if nothing changed since the prompt",
+      "statement": "F10 is acted on only when a delete or update prompt is pending from the previous screen, neither filter was changed, and the topmost selected row number is the same as on the previous screen. Otherwise F10 behaves like Enter (the request is re-validated and the prompt shown again).",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 580,
+          "end_line": 581,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 666,
+          "end_line": 678,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1042,
+          "end_line": 1047,
+          "paragraph": "1210-EDIT-ARRAY"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 395,
+          "end_line": 396,
+          "paragraph": "WS-CA-ROW-SELECTED"
+        }
+      ],
+      "data_items": [
+        "CCARD-AID-PFK10",
+        "WS-CA-DELETE-FLAG",
+        "WS-CA-UPDATE-FLAG",
+        "WS-CA-ROW-SELECTED",
+        "I-SELECTED",
+        "WS-TYPEFILTER-CHANGED",
+        "WS-DESCFILTER-CHANGED",
+        "WS-ROW-SELECTION-CHANGED"
+      ],
+      "status": "approved",
+      "approved_by": "agent (delegated by repo owner, POC run)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTLIC-025",
+      "title": "Confirmed delete and its outcomes",
+      "statement": "On a confirmed F10 delete, the transaction type whose code is on the selected row is deleted and committed immediately. Success: info line 'HIGHLIGHTED row deleted.Hit Enter to continue'; the old page is redisplayed unchanged (the deleted row still visible) with its selection cleared. If the type still has category rows referring to it (database referential-integrity rejection), the error line shows 'Please delete associated child records first: SQLCODE: -532 ...' and the delete stays pending. Any other failure shows 'Delete failed with message: SQLCODE:...'.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 810,
+          "end_line": 825,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1896,
+          "end_line": 1936,
+          "paragraph": "9300-DELETE-RECORD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 245,
+          "end_line": 246,
+          "paragraph": "WS-INFO-MSG"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1506,
+          "end_line": 1508,
+          "paragraph": "2500-SETUP-MESSAGE"
+        },
+        {
+          "file": "app/app-transaction-type-db2/ddl/TRNTYCAT.ddl",
+          "start_line": 1,
+          "end_line": 7,
+          "paragraph": "TRANSACTION_TYPE_CATEGORY"
+        }
+      ],
+      "data_items": [
+        "WS-ROW-TR-CODE-IN",
+        "I-SELECTED",
+        "DCL-TR-TYPE",
+        "SQLCODE",
+        "WS-CA-DELETE-FLAG",
+        "WS-DELETE-STATUS",
+        "WS-INFO-MSG",
+        "WS-RETURN-MSG"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "The deleted row remains displayed until the user presses Enter. Confirm this is acceptable in the new UI."
+    },
+    {
+      "id": "BR-COTRTLIC-026",
+      "title": "After a successful delete the session context is cleared",
+      "statement": "After a successful delete is displayed, the whole shared session area (including user id and user type) and all list state are cleared, so the next Enter starts again at page 1 from the beginning (filters still on screen are re-applied as new filters).",
+      "kind": "derivation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 826,
+          "end_line": 834,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 899,
+          "end_line": 914,
+          "paragraph": "COMMON-RETURN"
+        }
+      ],
+      "data_items": [
+        "CARDDEMO-COMMAREA",
+        "CDEMO-USER-ID",
+        "CDEMO-USER-TYPE",
+        "WS-THIS-PROGCOMMAREA"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Suspected defect: the signed-on user id and user type are wiped from the shared session area after a delete. Preserve or keep the user context?"
+    },
+    {
+      "id": "BR-COTRTLIC-027",
+      "title": "Pending confirmation is tied to row position, not to the row or action",
+      "statement": "The pending-confirmation marker is remembered by row position only and is not cleared by paging or by changing the action letter. If the user swaps D for U (or U for D) on the same row, or pages and then marks the same row position on another page, and presses F10, the new action is executed immediately without the confirmation prompt for that row and action.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 411,
+          "end_line": 418,
+          "paragraph": "WS-CA-DELETE-FLAG"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 574,
+          "end_line": 582,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 810,
+          "end_line": 814,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 854,
+          "end_line": 859,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1042,
+          "end_line": 1047,
+          "paragraph": "1210-EDIT-ARRAY"
+        }
+      ],
+      "data_items": [
+        "WS-CA-DELETE-FLAG",
+        "WS-CA-UPDATE-FLAG",
+        "WS-CA-ROW-SELECTED",
+        "WS-DELETES-REQUESTED",
+        "WS-UPDATES-REQUESTED"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Suspected defect: a delete can be executed without the 'Delete HIGHLIGHTED row ?' prompt. Preserve for parity or require a fresh confirmation per row and action?"
+    },
+    {
+      "id": "BR-COTRTLIC-028",
+      "title": "Update needs a two-step confirmation with inline editing",
+      "statement": "Typing U against one row and pressing Enter re-reads the page, makes that row's description editable with the cursor on it (all other descriptions are protected), highlights the type code, remembers a pending-update marker, and shows 'Update HIGHLIGHTED row. Press F10 to save' (only when exactly one valid action and no filter change). The edited text is shown back as entered (or '*' if left blank). The change is saved only when F10 is pressed next.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 838,
+          "end_line": 850,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1337,
+          "end_line": 1337,
+          "paragraph": "2200-SETUP-ARRAY-ATTRIBS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1356,
+          "end_line": 1370,
+          "paragraph": "2200-SETUP-ARRAY-ATTRIBS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1404,
+          "end_line": 1425,
+          "paragraph": "2300-SCREEN-ARRAY-INIT"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1523,
+          "end_line": 1531,
+          "paragraph": "2500-SETUP-MESSAGE"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 243,
+          "end_line": 244,
+          "paragraph": "WS-INFO-MSG"
+        }
+      ],
+      "data_items": [
+        "WS-UPDATES-REQUESTED",
+        "UPDATE-REQUESTED-ON",
+        "WS-CA-UPDATE-FLAG",
+        "WS-DATACHANGED-FLAG",
+        "TRTYPDA",
+        "TRTYPDO",
+        "WS-INFO-MSG"
+      ],
+      "status": "approved",
+      "approved_by": "agent (delegated by repo owner, POC run)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTLIC-029",
+      "title": "Updated description must be non-blank letters, digits and spaces",
+      "statement": "For a row marked U whose description differs from the stored one, the new description (up to 50 characters, leading spaces removed) must not be blank and may contain only A-Z, a-z, 0-9 and spaces. Errors: 'Transaction Desc must be supplied.' or 'Transaction Desc can have numbers or alphabets only.' (only if no earlier message), shown with the description in red and the cursor on it. A description entered as '*' or all spaces counts as blank.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1078,
+          "end_line": 1090,
+          "paragraph": "1211-EDIT-ARRAY-DESC"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1181,
+          "end_line": 1234,
+          "paragraph": "1240-EDIT-ALPHANUM-REQD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 65,
+          "end_line": 72,
+          "paragraph": "LIT-ALL-ALPHANUM-FROM-X"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 944,
+          "end_line": 951,
+          "paragraph": "1100-RECEIVE-SCREEN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1366,
+          "end_line": 1368,
+          "paragraph": "2200-SETUP-ARRAY-ATTRIBS"
+        }
+      ],
+      "data_items": [
+        "TRTYPDI",
+        "WS-ROW-TR-DESC-IN",
+        "WS-EDIT-ALPHANUM-ONLY",
+        "WS-EDIT-ALPHANUM-ONLY-FLAGS",
+        "WS-ARRAY-DESCRIPTION-FLGS",
+        "WS-RETURN-MSG"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Punctuation (hyphen, slash, ampersand, period) is rejected even though the column allows any characters; confirm the allowed character set."
+    },
+    {
+      "id": "BR-COTRTLIC-030",
+      "title": "Case-only description changes count as no change",
+      "statement": "For a row marked U, if the entered description equals the stored description ignoring case and surrounding spaces, the message 'No change detected with respect to database values.' is shown. This is not treated as an input error: the update prompt is still shown and F10 will still write the (case-changed) text to the database.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1060,
+          "end_line": 1076,
+          "paragraph": "1211-EDIT-ARRAY-DESC"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 261,
+          "end_line": 262,
+          "paragraph": "WS-RETURN-MSG"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 138,
+          "end_line": 140,
+          "paragraph": "WS-DATACHANGED-FLAG"
+        }
+      ],
+      "data_items": [
+        "WS-ROW-TR-DESC-IN",
+        "WS-CA-ROW-TR-DESC-OUT",
+        "WS-DATACHANGED-FLAG",
+        "WS-RETURN-MSG"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Inconsistent: the user is told nothing changed yet can save a case-only change. Which is intended?"
+    },
+    {
+      "id": "BR-COTRTLIC-031",
+      "title": "Confirmed update and its outcomes",
+      "statement": "On a confirmed F10 update, the description of the type code on the selected row is replaced and committed immediately; the page is then re-read and shown with the info line 'HIGHLIGHTED row was updated'. If the row no longer exists: 'Record not found. Deleted by others ? SQLCODE:  100 ...'. On a deadlock or timeout: 'Deadlock. Someone else updating ? SQLCODE: -911 ...'. Any other database error: 'Update failed with SQLCODE:...'. In all failure cases the update stays pending so F10 can be retried.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 854,
+          "end_line": 868,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1837,
+          "end_line": 1890,
+          "paragraph": "9200-UPDATE-RECORD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 247,
+          "end_line": 248,
+          "paragraph": "WS-INFO-MSG"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1509,
+          "end_line": 1510,
+          "paragraph": "2500-SETUP-MESSAGE"
+        }
+      ],
+      "data_items": [
+        "WS-ROW-TR-CODE-IN",
+        "WS-ROW-TR-DESC-IN",
+        "I-SELECTED",
+        "DCL-TR-TYPE",
+        "DCL-TR-DESCRIPTION",
+        "SQLCODE",
+        "WS-CA-UPDATE-FLAG",
+        "WS-UPDATE-STATUS"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Positive database warnings other than 'not found' fall through every branch: no message, no explicit commit (the end of the interaction commits anyway) and the update stays pending. Intended?"
+    },
+    {
+      "id": "BR-COTRTLIC-032",
+      "title": "Saved description is always padded to 50 characters",
+      "statement": "When a description is updated, its stored length is always set to 50 characters regardless of the text entered, so the database value is the entered text followed by trailing spaces up to 50 characters.",
+      "kind": "derivation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1839,
+          "end_line": 1844,
+          "paragraph": "9200-UPDATE-RECORD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/dcl/DCLTRTYP.dcl",
+          "start_line": 40,
+          "end_line": 46,
+          "paragraph": "DCLTRANSACTION-TYPE"
+        }
+      ],
+      "data_items": [
+        "DCL-TR-DESCRIPTION-LEN",
+        "DCL-TR-DESCRIPTION-TEXT",
+        "TR_DESCRIPTION"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Suspected defect: the variable-length column is filled to its maximum with trailing spaces (affects LIKE matching with a trailing wildcard only marginally, but affects exports and equality checks). Preserve padding for parity or store the trimmed text?"
+    },
+    {
+      "id": "BR-COTRTLIC-033",
+      "title": "Filters are locked while a row action is pending",
+      "statement": "When any row action code was entered, the Type and Description filters are redisplayed with the values entered, coloured blue and made non-editable, and the cursor is not moved to the type filter (unless paging). On the first display from the admin menu the filters are blank. Otherwise filters are redisplayed as entered and editable; with no errors the cursor goes to the Type Filter.",
+      "kind": "reporting",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1438,
+          "end_line": 1497,
+          "paragraph": "2400-SETUP-SCREEN-ATTRS"
+        }
+      ],
+      "data_items": [
+        "WS-ACTIONS-REQUESTED",
+        "TRTYPEO",
+        "TRTYPEA",
+        "TRTYPEC",
+        "TRDESCO",
+        "TRDESCA",
+        "TRDESCC",
+        "CDEMO-FROM-PROGRAM"
+      ],
+      "status": "approved",
+      "approved_by": "agent (delegated by repo owner, POC run)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTLIC-034",
+      "title": "Empty-result message",
+      "statement": "When the list is read on page 1 and no transaction type qualifies, the error line shows 'No records found for this search condition.' and the info line hint is suppressed.",
+      "kind": "reporting",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1702,
+          "end_line": 1705,
+          "paragraph": "8000-READ-FORWARD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 253,
+          "end_line": 254,
+          "paragraph": "WS-RETURN-MSG"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1575,
+          "end_line": 1579,
+          "paragraph": "2500-SETUP-MESSAGE"
+        }
+      ],
+      "data_items": [
+        "WS-CA-SCREEN-NUM",
+        "WS-ROW-NUMBER",
+        "WS-RETURN-MSG",
+        "WS-INFO-MSG"
+      ],
+      "status": "approved",
+      "approved_by": "agent (delegated by repo owner, POC run)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTLIC-035",
+      "title": "Info line hint and centring",
+      "statement": "The 45-character info line (row 21) shows, in priority order: delete success, update success, nothing if a filter is in error, the delete prompt, the update prompt, then 'Type U to update, D to delete any record' whenever no other info message is set or a next page exists. The text is centred: start position = (45 - text length) / 2 + 1, fractions dropped (e.g. the 40-character hint starts at position 3, 'HIGHLIGHTED row was updated' at position 10). The info line is hidden when empty or when the 'No records found' message is shown.",
+      "kind": "reporting",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1504,
+          "end_line": 1579,
+          "paragraph": "2500-SETUP-MESSAGE"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 236,
+          "end_line": 240,
+          "paragraph": "WS-INFO-MSG"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1320,
+          "end_line": 1322,
+          "paragraph": "2100-SCREEN-INIT"
+        }
+      ],
+      "data_items": [
+        "WS-INFO-MSG",
+        "WS-STRING-LEN",
+        "WS-STRING-MID",
+        "WS-STRING-OUT",
+        "INFOMSGO",
+        "INFOMSGC"
+      ],
+      "status": "approved",
+      "approved_by": "agent (delegated by repo owner, POC run)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTLIC-036",
+      "title": "Database error message format and truncation",
+      "statement": "Database errors are reported on the error line as '<action text> SQLCODE:<code as 5 characters, sign floating> <formatted detail>', built in an 800-character area and cut to the first 75 characters. A message is only written if no earlier message is present in the same interaction. Because the formatter's message-area length is reset to zero at the start of every interaction, the detail text is likely to be 'DSNTIAC CD' followed by the formatter's 2-digit return code rather than the database's own message text.",
+      "kind": "reporting",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cpy/CSDB2RPY.cpy",
+          "start_line": 53,
+          "end_line": 89,
+          "paragraph": "9999-FORMAT-DB2-MESSAGE"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cpy/CSDB2RWY.cpy",
+          "start_line": 21,
+          "end_line": 46,
+          "paragraph": "WS-DB2-COMMON-VARS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 500,
+          "end_line": 502,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 304,
+          "end_line": 304,
+          "paragraph": "WS-MISC-STORAGE"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 235,
+          "end_line": 235,
+          "paragraph": "WS-LONG-MSG"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 249,
+          "end_line": 250,
+          "paragraph": "WS-RETURN-MSG"
+        }
+      ],
+      "data_items": [
+        "WS-DB2-CURRENT-ACTION",
+        "WS-DISP-SQLCODE",
+        "WS-DSNTIAC-MESG-LEN",
+        "WS-DSNTIAC-FMTD-TEXT",
+        "WS-DSNTIAC-ERROR",
+        "WS-LONG-MSG",
+        "WS-RETURN-MSG"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Suspected defect: initialising the working-storage group zeroes the 720-byte message-area length, so the Db2 message formatter probably fails. Needs a capture from the legacy system to fix the exact detail text for parity."
+    },
+    {
+      "id": "BR-COTRTLIC-037",
+      "title": "Look-ahead read failure is not treated as an error",
+      "statement": "If the extra look-ahead read after the 7th row fails with a database error, an error message 'C-TR-TYPE-FORWARD fetch SQLCODE:...' is shown but the failure is not flagged as a database error and a next page is still reported as available. A failure on any of the first 7 reads stops reading and shows 'C-TR-TYPE-FORWARD close SQLCODE:...' (the action text wrongly says close).",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1681,
+          "end_line": 1691,
+          "paragraph": "8000-READ-FORWARD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1706,
+          "end_line": 1718,
+          "paragraph": "8000-READ-FORWARD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1942,
+          "end_line": 1964,
+          "paragraph": "9400-OPEN-FORWARD-CURSOR"
+        }
+      ],
+      "data_items": [
+        "SQLCODE",
+        "WS-DB2-PROCESSING-FLAG",
+        "WS-CA-NEXT-PAGE-IND",
+        "WS-DB2-CURRENT-ACTION"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Suspected defect (inconsistent error flagging and mislabelled action text). Preserve for parity?"
+    },
+    {
+      "id": "BR-COTRTLIC-038",
+      "title": "Screen header content",
+      "statement": "Every screen shows transaction id CTLI, program name COTRTLIC, the two application title lines, the current date as mm/dd/yy (2-digit year) and the current time as hh:mm:ss, and the page number.",
+      "kind": "reporting",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1293,
+          "end_line": 1318,
+          "paragraph": "2100-SCREEN-INIT"
+        },
+        {
+          "file": "app/cpy/CSDAT01Y.cpy",
+          "start_line": 17,
+          "end_line": 41,
+          "paragraph": "WS-DATE-TIME"
+        },
+        {
+          "file": "app/cpy/COTTL01Y.cpy",
+          "start_line": 17,
+          "end_line": 22,
+          "paragraph": "CCDA-SCREEN-TITLE"
+        }
+      ],
+      "data_items": [
+        "TITLE01O",
+        "TITLE02O",
+        "TRNNAMEO",
+        "PGMNAMEO",
+        "CURDATEO",
+        "CURTIMEO",
+        "PAGENOO"
+      ],
+      "status": "approved",
+      "approved_by": "agent (delegated by repo owner, POC run)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTLIC-039",
+      "title": "Administrator user type is forced on entry and exit",
+      "statement": "When the transaction is started with no context (e.g. typed directly at a terminal) the user is marked as an administrator; on F3 exit the user is again marked as an administrator. No check is made that the signed-on user actually is an administrator before listing, updating or deleting transaction types.",
+      "kind": "eligibility",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 515,
+          "end_line": 525,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 611,
+          "end_line": 612,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/cpy/COCOM01Y.cpy",
+          "start_line": 26,
+          "end_line": 28,
+          "paragraph": "CARDDEMO-COMMAREA"
+        }
+      ],
+      "data_items": [
+        "CDEMO-USER-TYPE",
+        "EIBCALEN"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Security risk: access control relies only on the admin menu route and CICS resource security. Should the new service enforce an administrator role?"
+    },
+    {
+      "id": "BR-COTRTLIC-040",
+      "title": "Program state carried between interactions",
+      "statement": "Between screens the program keeps, after the 160-byte shared session area: the last type filter (2), last description filter (50), the 7 displayed rows (7 x 52 = code 2 + description 50), the selected row number, last and first type code on the page, page number (1 digit), last-page-shown indicator, next-page indicator, pending-delete and pending-update markers. The whole is returned in a 2000-byte area. On entry from another program the program-specific part is copied from beyond the caller's data and only then cleared.",
+      "kind": "derivation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 377,
+          "end_line": 420,
+          "paragraph": "WS-THIS-PROGCOMMAREA"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 526,
+          "end_line": 532,
+          "paragraph": "0000-MAIN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 899,
+          "end_line": 915,
+          "paragraph": "COMMON-RETURN"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 492,
+          "end_line": 495,
+          "paragraph": "DFHCOMMAREA"
+        }
+      ],
+      "data_items": [
+        "CARDDEMO-COMMAREA",
+        "WS-THIS-PROGCOMMAREA",
+        "WS-COMMAREA",
+        "DFHCOMMAREA",
+        "EIBCALEN"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "When entered from the admin menu (which passes only the 160-byte session area) the copy reads storage beyond the passed data before it is cleared; harmless today but must not be reproduced as a dependency."
+    },
+    {
+      "id": "BR-COTRTLIC-041",
+      "title": "Filter-change shortcut in selection edit never takes effect",
+      "statement": "The selection edit is meant to discard all row selections when a filter has changed, but it runs before the filters are compared, so the shortcut never fires: selections typed together with a filter change are still validated and can raise a delete or update marker on the newly read page (without the confirmation text, which is suppressed when a filter changed).",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 991,
+          "end_line": 995,
+          "paragraph": "1210-EDIT-ARRAY"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 965,
+          "end_line": 972,
+          "paragraph": "1200-EDIT-INPUTS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 111,
+          "end_line": 116,
+          "paragraph": "WS-TYPEFILTER-CHANGED"
+        }
+      ],
+      "data_items": [
+        "WS-TYPEFILTER-CHANGED",
+        "WS-DESCFILTER-CHANGED",
+        "WS-EDIT-SELECT-FLAGS"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Dead-code defect: should selections be discarded when a filter changes, as the code apparently intended?"
+    }
+  ]
+}

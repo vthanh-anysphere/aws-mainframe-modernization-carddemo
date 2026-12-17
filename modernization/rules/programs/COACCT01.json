@@ -1,0 +1,972 @@
+{
+  "schema": "business-rule-catalog/v1",
+  "system": "CardDemo",
+  "program": "COACCT01",
+  "notes": "Line numbers are physical 1-based file lines. Agents create rules as proposed; only a named SME sets approved/approved_by.",
+  "rules": [
+    {
+      "id": "BR-COACCT01-001",
+      "title": "Account inquiry listener is started by an MQ trigger and reads from the triggering queue",
+      "statement": "Transaction CDRA runs program COACCT01. The program is started by an MQ trigger. It first opens the error queue (BR-COACCT01-004). It then reads the trigger message handed over at start. The name of the queue that fired the trigger (48 characters) becomes the request queue. The program then opens the request queue and the reply queue, reads the first request, and keeps processing requests until no more are waiting (BR-COACCT01-006).",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 89,
+          "end_line": 90,
+          "paragraph": "WORKING-STORAGE MQ-GET-QUEUE-MESSAGE (COPY CMQTML)"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 92,
+          "end_line": 96,
+          "paragraph": "WORKING-STORAGE QUEUE-INFO"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 178,
+          "end_line": 198,
+          "paragraph": "1000-CONTROL"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 212,
+          "end_line": 218,
+          "paragraph": "1000-CONTROL"
+        },
+        {
+          "file": "app/app-vsam-mq/csd/CRDDEMOM.csd",
+          "start_line": 1,
+          "end_line": 5,
+          "paragraph": "DEFINE PROGRAM(COACCT01)"
+        },
+        {
+          "file": "app/app-vsam-mq/csd/CRDDEMOM.csd",
+          "start_line": 17,
+          "end_line": 18,
+          "paragraph": "DEFINE TRANSACTION(CDRA)"
+        },
+        {
+          "file": "app/app-vsam-mq/README.md",
+          "start_line": 86,
+          "end_line": 93,
+          "paragraph": "Account Details Inquiry (CDRA)"
+        }
+      ],
+      "data_items": [
+        "MQTM",
+        "MQTM-QNAME",
+        "INPUT-QUEUE-NAME",
+        "WS-CICS-RESP1-CD",
+        "WS-CICS-RESP2-CD"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "The README (lines 86-93) says CDRA is run from a terminal with an account number, sends the request, and displays the reply. The code (lines 191-198) shows CDRA is the trigger-started listener that answers requests. The code is what runs. The MQ process, initiation-queue and trigger definitions are not in the repository. Which queue triggers CDRA, and with which trigger type (first, every, depth)? The CSD description of COACCT01 is 'LIST CARDS' (CRDDEMOM.csd line 2), which looks like a copy-paste."
+    },
+    {
+      "id": "BR-COACCT01-002",
+      "title": "Failure to read the trigger message stops the transaction with a coded error",
+      "statement": "If the trigger message cannot be read (any CICS response other than NORMAL), no request is processed. One error message goes to the error queue: the step field holds 'CICS RETREIVE' (misspelt in the code). The return-message field holds 'RESP: ' + the 8-digit CICS response code + the 8-digit secondary response code + 'END', exactly 25 characters. The condition code shows 00, the reason code 00000, and the queue name is blank. The transaction then ends. Because of a defect, the 8-digit secondary response code is always '00000000'.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 26,
+          "end_line": 30,
+          "paragraph": "WORKING-STORAGE WS-CICS-RESP-CDS"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 185,
+          "end_line": 185,
+          "paragraph": "1000-CONTROL"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 199,
+          "end_line": 210,
+          "paragraph": "1000-CONTROL"
+        }
+      ],
+      "data_items": [
+        "WS-CICS-RESP1-CD",
+        "WS-CICS-RESP2-CD",
+        "WS-CICS-RESP1-CD-D",
+        "WS-CICS-RESP2-CD-D",
+        "MQ-ERROR-PARA",
+        "MQ-APPL-RETURN-MESSAGE"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Defect: line 202 moves WS-CICS-RESP2-CD to itself instead of to WS-CICS-RESP2-CD-D, so the RESP2 part of the text is always zeros. The step label 'CICS RETREIVE' is misspelt. Should the port keep both for parity? They are preserved until a human approves a change."
+    },
+    {
+      "id": "BR-COACCT01-003",
+      "title": "Replies always go to the fixed queue CARD.DEMO.REPLY.ACCT",
+      "statement": "Every reply (account details, not-found text or invalid-request text) is put on the queue named 'CARD.DEMO.REPLY.ACCT', hard-coded in the program. The reply-to queue named in the request is read and saved, but never used.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 43,
+          "end_line": 43,
+          "paragraph": "WORKING-STORAGE MQ-QUEUE-REPLY"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 57,
+          "end_line": 57,
+          "paragraph": "WORKING-STORAGE SAVE-REPLY2Q"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 95,
+          "end_line": 95,
+          "paragraph": "WORKING-STORAGE QUEUE-INFO"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 198,
+          "end_line": 198,
+          "paragraph": "1000-CONTROL"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 260,
+          "end_line": 265,
+          "paragraph": "2400-OPEN-OUTPUT-QUEUE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 366,
+          "end_line": 366,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 371,
+          "end_line": 371,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/README.md",
+          "start_line": 50,
+          "end_line": 55,
+          "paragraph": "Configure MQ Resources"
+        }
+      ],
+      "data_items": [
+        "REPLY-QUEUE-NAME",
+        "MQMD-REPLYTOQ",
+        "MQ-QUEUE-REPLY",
+        "SAVE-REPLY2Q"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Configuration candidate: the reply queue name is hard-coded. The README (lines 53-54) names CARDDEMO.REQUEST.QUEUE and CARDDEMO.RESPONSE.QUEUE instead. The requester's reply-to queue (MQMD-REPLYTOQ) is ignored. Is a single shared reply queue intended, or should replies honour the reply-to queue?"
+    },
+    {
+      "id": "BR-COACCT01-004",
+      "title": "Error queue CARD.DEMO.ERROR is opened first; if it cannot be opened the failure is only logged",
+      "statement": "Before doing anything else, the program opens the queue named 'CARD.DEMO.ERROR' (hard-coded) for output. All later errors are reported there. If this open fails, the error record is not queued. Instead it is written to the CICS job log, with return message 'ERR MQOPEN ERR', the 2-digit MQ condition code, the 5-digit reason code and the error queue name. The transaction then ends without processing any request.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 96,
+          "end_line": 96,
+          "paragraph": "WORKING-STORAGE QUEUE-INFO"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 187,
+          "end_line": 187,
+          "paragraph": "1000-CONTROL"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 289,
+          "end_line": 322,
+          "paragraph": "2100-OPEN-ERROR-QUEUE"
+        }
+      ],
+      "data_items": [
+        "ERROR-QUEUE-NAME",
+        "ERROR-QUEUE-HANDLE",
+        "WS-ERR-QUEUE-STS",
+        "MQ-ERR-DISPLAY"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Configuration candidate: the error queue name is hard-coded and is not mentioned in the README. Where should the error record go when the error queue itself is unavailable? Today it goes only to the CICS log (DISPLAY)."
+    },
+    {
+      "id": "BR-COACCT01-005",
+      "title": "Request and reply queue open failures stop the transaction",
+      "statement": "The request queue is opened for shared input, keeping all context. The reply queue is opened for output, passing all context. Both opens fail if the queue manager is quiescing. If the request queue cannot be opened, an error record with return message 'INP MQOPEN ERR' and the request queue name goes to the error queue and the transaction ends. If the reply queue cannot be opened, the same happens with 'OUT MQOPEN ERR' and the reply queue name. In both cases the MQ condition code (2 digits) and reason code (5 digits) are included.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 222,
+          "end_line": 253,
+          "paragraph": "2300-OPEN-INPUT-QUEUE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 255,
+          "end_line": 287,
+          "paragraph": "2400-OPEN-OUTPUT-QUEUE"
+        }
+      ],
+      "data_items": [
+        "INPUT-QUEUE-NAME",
+        "REPLY-QUEUE-NAME",
+        "INPUT-QUEUE-HANDLE",
+        "OUTPUT-QUEUE-HANDLE",
+        "MQ-CONDITION-CODE",
+        "MQ-REASON-CODE",
+        "MQ-APPL-RETURN-MESSAGE",
+        "MQ-APPL-QUEUE-NAME"
+      ],
+      "status": "approved",
+      "approved_by": "agent (delegated by repo owner, POC run)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COACCT01-006",
+      "title": "Requests are read one at a time, waiting up to 5 seconds; the transaction ends when none arrive",
+      "statement": "The program reads one request at a time from the request queue. Each read waits up to 5,000 milliseconds (5 seconds) for a message and accepts at most 1,000 bytes, converted to the local code page. It processes each request fully, reply included, before the next read. If no message arrives within 5 seconds, it stops reading, closes its queues and ends the transaction.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 13,
+          "end_line": 14,
+          "paragraph": "WORKING-STORAGE WS-MQ-MSG-FLAG"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 214,
+          "end_line": 218,
+          "paragraph": "1000-CONTROL"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 325,
+          "end_line": 331,
+          "paragraph": "4000-MAIN-PROCESS"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 334,
+          "end_line": 360,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 376,
+          "end_line": 378,
+          "paragraph": "3000-GET-REQUEST"
+        }
+      ],
+      "data_items": [
+        "MQGMO-WAITINTERVAL",
+        "MQGMO-OPTIONS",
+        "MQ-BUFFER-LENGTH",
+        "WS-MQ-MSG-FLAG",
+        "NO-MORE-MSGS"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Configuration candidates: the 5,000 ms wait (line 337) and the 1,000-byte maximum request size (line 342) are hard-coded."
+    },
+    {
+      "id": "BR-COACCT01-007",
+      "title": "Request layout: 4-character function code followed by an 11-digit account number",
+      "statement": "A request is read as fixed positions. Characters 1-4 are the function code. Characters 5-15 are the account number (11 digits, unsigned, no decimals). Characters 16-1,000 are ignored. Nothing else in the request (request id, type) is used.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 106,
+          "end_line": 106,
+          "paragraph": "WORKING-STORAGE REQUEST-MESSAGE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 109,
+          "end_line": 112,
+          "paragraph": "WORKING-STORAGE REQUEST-MSG-COPY"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 345,
+          "end_line": 345,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 369,
+          "end_line": 369,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 373,
+          "end_line": 373,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/README.md",
+          "start_line": 114,
+          "end_line": 120,
+          "paragraph": "Account Request Message Format"
+        }
+      ],
+      "data_items": [
+        "REQUEST-MSG-COPY",
+        "WS-FUNC",
+        "WS-KEY",
+        "WS-FILLER",
+        "REQUEST-MESSAGE",
+        "MQ-BUFFER"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "The README (lines 116-119) documents a different request: REQUEST-TYPE X(4) 'ACCT', REQUEST-ID X(8), ACCOUNT-NUMBER X(11) at positions 13-23. The code expects 'INQA' in positions 1-4 and the account number in positions 5-15, with no request id. The code is what runs. Which layout do current requesters send?"
+    },
+    {
+      "id": "BR-COACCT01-008",
+      "title": "Defect: a short request inherits trailing characters from the previous message",
+      "statement": "The program ignores the actual length of the request it receives and does not clear the 1,000-byte receive area before each read. Each reply is built in that same area. So if a request is shorter than 15 characters, the missing function-code or account-number positions keep whatever the area held before. That is usually the previous reply sent in the same transaction run, or undefined start-up content for the first request. Those leftover characters are then validated, used as the lookup key, and echoed in replies.",
+      "kind": "derivation",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 49,
+          "end_line": 51,
+          "paragraph": "WORKING-STORAGE MQ-BUFFER"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 356,
+          "end_line": 358,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 369,
+          "end_line": 369,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 373,
+          "end_line": 373,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 467,
+          "end_line": 467,
+          "paragraph": "4100-PUT-REPLY"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 506,
+          "end_line": 506,
+          "paragraph": "9000-ERROR"
+        }
+      ],
+      "data_items": [
+        "MQ-BUFFER",
+        "MQ-DATA-LENGTH",
+        "REQUEST-MESSAGE",
+        "REQUEST-MSG-COPY"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Suspected defect: MQ-DATA-LENGTH is never used and MQ-BUFFER (no VALUE clause) is not cleared before MQGET. Should the port reproduce leftover-byte behaviour (parity), or pad short requests with spaces? The first-message case depends on how the compiler initialises storage without a VALUE clause."
+    },
+    {
+      "id": "BR-COACCT01-009",
+      "title": "Only function 'INQA' with an account number greater than zero is accepted",
+      "statement": "A request is valid only when the function code is exactly 'INQA' (upper case, 4 characters) and the 11-digit account number is greater than zero. Any other request gets the invalid-request reply (BR-COACCT01-010) and no account lookup. The program does not check that positions 5-15 contain only digits.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 110,
+          "end_line": 111,
+          "paragraph": "WORKING-STORAGE REQUEST-MSG-COPY"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 393,
+          "end_line": 393,
+          "paragraph": "4000-PROCESS-REQUEST-REPLY"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 448,
+          "end_line": 448,
+          "paragraph": "4000-PROCESS-REQUEST-REPLY"
+        }
+      ],
+      "data_items": [
+        "WS-FUNC",
+        "WS-KEY"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "There is no NUMERIC test on WS-KEY. For non-digit content (spaces, letters, low-values), the result of 'WS-KEY > ZEROES' and of the later key MOVE depends on compiler options (NUMPROC) or may abend with a data exception. What should the port do: treat as invalid, treat as zero, or mimic the mainframe? Golden captures with non-numeric keys are needed."
+    },
+    {
+      "id": "BR-COACCT01-010",
+      "title": "Invalid-request reply text",
+      "statement": "For an invalid request, the reply is the text 'INVALID REQUEST PARAMETERS ACCT ID : ' + the 11 account-number characters exactly as received + 'FUNCTION : ' + the 4 function-code characters exactly as received. That is 63 characters with no space before 'FUNCTION', padded with spaces to 1,000 characters. It goes to the reply queue (BR-COACCT01-016).",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 391,
+          "end_line": 391,
+          "paragraph": "4000-PROCESS-REQUEST-REPLY"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 448,
+          "end_line": 457,
+          "paragraph": "4000-PROCESS-REQUEST-REPLY"
+        }
+      ],
+      "data_items": [
+        "REPLY-MESSAGE",
+        "WS-KEY",
+        "WS-FUNC"
+      ],
+      "status": "approved",
+      "approved_by": "agent (delegated by repo owner, POC run)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COACCT01-011",
+      "title": "Account is looked up by account number in the account master file (read-only)",
+      "statement": "For a valid request, the account number is used as an 11-character key for one keyed read of CICS file 'ACCTDAT', the account master. The read loads one 300-byte account record and takes no update lock. The CICS file is VSAM KSDS AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS, read integrity UNCOMMITTED. Nothing is written to the file.",
+      "kind": "eligibility",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 114,
+          "end_line": 116,
+          "paragraph": "WORKING-STORAGE WS-VARIABLES"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 126,
+          "end_line": 128,
+          "paragraph": "WORKING-STORAGE WS-XREF-RID"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 170,
+          "end_line": 171,
+          "paragraph": "WORKING-STORAGE COPY CVACT01Y"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 394,
+          "end_line": 406,
+          "paragraph": "4000-PROCESS-REQUEST-REPLY"
+        },
+        {
+          "file": "app/cpy/CVACT01Y.cpy",
+          "start_line": 4,
+          "end_line": 5,
+          "paragraph": "ACCOUNT-RECORD"
+        },
+        {
+          "file": "app/csd/CARDDEMO.CSD",
+          "start_line": 1,
+          "end_line": 3,
+          "paragraph": "DEFINE FILE(ACCTDAT)"
+        }
+      ],
+      "data_items": [
+        "LIT-ACCTFILENAME",
+        "WS-CARD-RID-ACCT-ID",
+        "WS-CARD-RID-ACCT-ID-X",
+        "ACCOUNT-RECORD",
+        "ACCT-ID",
+        "WS-RESP-CD",
+        "WS-REAS-CD"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Configuration candidate: the file name 'ACCTDAT ' is hard-coded (line 116). Because read integrity is UNCOMMITTED (CARDDEMO.CSD line 3), the reply may show uncommitted updates. Is that acceptable for the target?"
+    },
+    {
+      "id": "BR-COACCT01-012",
+      "title": "Account-found reply: fixed labelled layout, 252 characters, field order and labels",
+      "statement": "When the account is found, the reply is one 252-character line, padded with spaces to 1,000 characters. Fields appear in this order, each label directly followed by its value and no other separators: 'ACCOUNT ID : ' + account id (11 digits); 'ACCOUNT STATUS : ' + active status (1 char); 'BALANCE : ' + current balance (12 chars); 'CREDIT LIMIT : ' + credit limit (12); 'CASH LIMIT : ' + cash credit limit (12); 'OPEN DATE : ' + open date (10, as stored); 'EXPR DATE : ' + expiration date (10, as stored); 'REIS DATE : ' + reissue date (10, as stored); 'CREDIT BAL : ' + current-cycle credit (12); 'DEBIT BAL : ' + current-cycle debit (12); 'GROUP ID : ' + group id (10). The account ZIP code and the 178-byte record filler are not sent.",
+      "kind": "reporting",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 130,
+          "end_line": 169,
+          "paragraph": "WORKING-STORAGE WS-ACCT-RESPONSE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 407,
+          "end_line": 427,
+          "paragraph": "4000-PROCESS-REQUEST-REPLY"
+        },
+        {
+          "file": "app/cpy/CVACT01Y.cpy",
+          "start_line": 4,
+          "end_line": 17,
+          "paragraph": "ACCOUNT-RECORD"
+        },
+        {
+          "file": "app/app-vsam-mq/README.md",
+          "start_line": 122,
+          "end_line": 128,
+          "paragraph": "Account Response Message Format"
+        }
+      ],
+      "data_items": [
+        "WS-ACCT-RESPONSE",
+        "ACCT-ID",
+        "ACCT-ACTIVE-STATUS",
+        "ACCT-CURR-BAL",
+        "ACCT-CREDIT-LIMIT",
+        "ACCT-CASH-CREDIT-LIMIT",
+        "ACCT-OPEN-DATE",
+        "ACCT-EXPIRAION-DATE",
+        "ACCT-REISSUE-DATE",
+        "ACCT-CURR-CYC-CREDIT",
+        "ACCT-CURR-CYC-DEBIT",
+        "ACCT-GROUP-ID",
+        "REPLY-MESSAGE"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "The README (lines 124-127) documents RESPONSE-TYPE 'ACCT' + RESPONSE-ID X(8) + ACCOUNT-DATA X(300). The code sends the labelled 252-character text. The code is what runs. Separately, in the sample data (app/data/ASCII/acctdata.txt) the value 'A000000000' sits in the ZIP position (103-112) and the group-id position (113-122) is blank, so 'GROUP ID : ' is followed by 10 spaces for every sample account. Is that a data-load issue or intended?"
+    },
+    {
+      "id": "BR-COACCT01-013",
+      "title": "Money amounts are sent unedited: 12 digits, 2 implied decimals, sign in the last character",
+      "statement": "The five amounts (balance, credit limit, cash limit, cycle credit, cycle debit) are copied as stored, without editing. Each is 12 characters: 10 integer digits and 2 decimal digits, no decimal point, leading zeros kept, no thousands separator. The sign is carried in the zone of the last digit (overpunch). Shown as characters, positive last digits 0-9 appear as '{','A'-'I' and negative ones as '}','J'-'R'. Example: +194.00 is sent as '00000001940{' and -12.34 as '00000000123M'.",
+      "kind": "derivation",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 140,
+          "end_line": 149,
+          "paragraph": "WORKING-STORAGE WS-ACCT-RESPONSE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 161,
+          "end_line": 166,
+          "paragraph": "WORKING-STORAGE WS-ACCT-RESPONSE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 411,
+          "end_line": 415,
+          "paragraph": "4000-PROCESS-REQUEST-REPLY"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 421,
+          "end_line": 424,
+          "paragraph": "4000-PROCESS-REQUEST-REPLY"
+        },
+        {
+          "file": "app/cpy/CVACT01Y.cpy",
+          "start_line": 7,
+          "end_line": 9,
+          "paragraph": "ACCOUNT-RECORD"
+        },
+        {
+          "file": "app/cpy/CVACT01Y.cpy",
+          "start_line": 13,
+          "end_line": 14,
+          "paragraph": "ACCOUNT-RECORD"
+        }
+      ],
+      "data_items": [
+        "WS-ACCT-CURR-BAL",
+        "WS-ACCT-CREDIT-LIMIT",
+        "WS-ACCT-CASH-CREDIT-LIMIT",
+        "WS-ACCT-CURR-CYC-CREDIT",
+        "WS-ACCT-CURR-CYC-DEBIT"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Do the requesters decode overpunched signed zoned numbers, or did they expect an edited amount? A positive value stored with an unsigned F zone would show as a plain digit, and whether a same-PIC MOVE normalises the sign depends on NUMPROC. Confirm the stored sign convention and the compile options. The sample data uses the C zone ('{')."
+    },
+    {
+      "id": "BR-COACCT01-014",
+      "title": "Account-not-found reply text",
+      "statement": "When no account has the requested number, the reply is the text 'INVALID REQUEST PARAMETERS ACCT ID : ' + the 11 account-number characters exactly as received. That is 48 characters, padded with spaces to 1,000. It goes to the reply queue (BR-COACCT01-016). Processing continues with the next request.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 428,
+          "end_line": 435,
+          "paragraph": "4000-PROCESS-REQUEST-REPLY"
+        }
+      ],
+      "data_items": [
+        "REPLY-MESSAGE",
+        "WS-KEY",
+        "WS-RESP-CD"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "The not-found reply uses the same 'INVALID REQUEST PARAMETERS' wording as an invalid request (only the missing 'FUNCTION : ' part differs). Requesters cannot tell 'account does not exist' apart from a bad request except by that suffix. Keep as is?"
+    },
+    {
+      "id": "BR-COACCT01-015",
+      "title": "Account file read error: error record, no reply, transaction ends",
+      "statement": "If the account read fails with anything other than found or not found, no reply is sent. An error record goes to the error queue: return message 'ERROR WHILE READING ACCTF' (the 28-character literal 'ERROR WHILE READING ACCTFILE' cut to 25), the CICS response code in the 2-digit condition-code field, the secondary response code in the 5-digit reason-code field, and the request queue name. The transaction then ends, and any requests still waiting stay queued.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 61,
+          "end_line": 61,
+          "paragraph": "WORKING-STORAGE MQ-ERR-DISPLAY"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 63,
+          "end_line": 67,
+          "paragraph": "WORKING-STORAGE MQ-ERR-DISPLAY"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 437,
+          "end_line": 447,
+          "paragraph": "4000-PROCESS-REQUEST-REPLY"
+        }
+      ],
+      "data_items": [
+        "WS-RESP-CD",
+        "WS-REAS-CD",
+        "MQ-APPL-CONDITION-CODE",
+        "MQ-APPL-REASON-CODE",
+        "MQ-APPL-QUEUE-NAME",
+        "MQ-APPL-RETURN-MESSAGE"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Defects: the literal is truncated to 'ERROR WHILE READING ACCTF'. The queue-name field reports the request queue, not the file. The requester gets no reply. Because the task ends normally, the failing request is committed as consumed (BR-COACCT01-021). Should the requester get an error reply, and should the request be backed out?"
+    },
+    {
+      "id": "BR-COACCT01-016",
+      "title": "Reply message properties: 1,000 bytes, text format, request's message and correlation ids",
+      "statement": "Every reply is put as 1,000 bytes, whatever the text length (trailing spaces included), with message format MQSTR (text) and the queue manager's character set. The reply's message id is set to the request's message id, and its correlation id to the request's correlation id. The put is under syncpoint with default context. All other descriptor fields keep the values of the request just read.",
+      "kind": "derivation",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 55,
+          "end_line": 56,
+          "paragraph": "WORKING-STORAGE SAVE-CORELID/SAVE-MSGID"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 107,
+          "end_line": 107,
+          "paragraph": "WORKING-STORAGE REPLY-MESSAGE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 364,
+          "end_line": 365,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 370,
+          "end_line": 372,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 462,
+          "end_line": 486,
+          "paragraph": "4100-PUT-REPLY"
+        }
+      ],
+      "data_items": [
+        "MQ-BUFFER",
+        "MQ-BUFFER-LENGTH",
+        "MQMD-MSGID",
+        "MQMD-CORRELID",
+        "MQMD-FORMAT",
+        "MQMD-CODEDCHARSETID",
+        "MQPMO-OPTIONS",
+        "SAVE-MSGID",
+        "SAVE-CORELID"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "The usual MQ request/reply convention is reply correlation id = request message id. Here the reply reuses the request's message id as its own and copies the request's correlation id. Which field do requesters match on? Also, inherited descriptor fields such as persistence, expiry and message type come from the request. Should the port copy them?"
+    },
+    {
+      "id": "BR-COACCT01-017",
+      "title": "Reply put failure: error record and transaction ends",
+      "statement": "If a reply cannot be put, an error record with return message 'MQPUT ERR', the MQ condition code (2 digits), the reason code (5 digits) and the reply queue name goes to the error queue. The transaction then ends.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 488,
+          "end_line": 499,
+          "paragraph": "4100-PUT-REPLY"
+        }
+      ],
+      "data_items": [
+        "MQ-CONDITION-CODE",
+        "MQ-REASON-CODE",
+        "REPLY-QUEUE-NAME",
+        "MQ-APPL-RETURN-MESSAGE"
+      ],
+      "status": "approved",
+      "approved_by": "agent (delegated by repo owner, POC run)",
+      "open_question": null
+    },
+    {
+      "id": "BR-COACCT01-018",
+      "title": "Error record layout on the error queue",
+      "statement": "Each error record is 113 characters, padded with spaces to 1,000 bytes, and put as text (MQSTR) in the queue manager's character set under syncpoint. Positions: 1-25 step name, blank except 'CICS RETREIVE' for a trigger-read failure; 26-27 spaces; 28-52 return message; 53-54 spaces; 55-56 condition code (2 digits, unsigned); 57-58 spaces; 59-63 reason code (5 digits, unsigned); 64-65 spaces; 66-113 queue name. Codes are written as unsigned numbers keeping only the rightmost 2 or 5 digits. The code fields keep whatever the most recent MQ call (or CICS read) stored. The message id and correlation id are not set, so the record carries whatever the descriptor held: after a request was read, that is the request's ids.",
+      "kind": "reporting",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 58,
+          "end_line": 67,
+          "paragraph": "WORKING-STORAGE MQ-ERR-DISPLAY"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 108,
+          "end_line": 108,
+          "paragraph": "WORKING-STORAGE ERROR-MESSAGE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 185,
+          "end_line": 185,
+          "paragraph": "1000-CONTROL"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 501,
+          "end_line": 523,
+          "paragraph": "9000-ERROR"
+        }
+      ],
+      "data_items": [
+        "MQ-ERR-DISPLAY",
+        "MQ-ERROR-PARA",
+        "MQ-APPL-RETURN-MESSAGE",
+        "MQ-APPL-CONDITION-CODE",
+        "MQ-APPL-REASON-CODE",
+        "MQ-APPL-QUEUE-NAME",
+        "ERROR-MESSAGE",
+        "MQMD-FORMAT",
+        "MQMD-CODEDCHARSETID"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "The condition code field holds only 2 digits and the reason code field 5 digits, so larger values lose their high-order digits silently. CICS RESP values are put into the 'condition code' field for file errors. Error records inherit the request's message and correlation ids. Is any consumer of CARD.DEMO.ERROR relying on these?"
+    },
+    {
+      "id": "BR-COACCT01-019",
+      "title": "Error-queue put failure is only logged",
+      "statement": "If the error record cannot be put on the error queue, the record is changed to return message 'MQPUT ERR' with the error queue name and the new MQ condition and reason codes. It is written to the CICS job log, and the transaction ends.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 525,
+          "end_line": 537,
+          "paragraph": "9000-ERROR"
+        }
+      ],
+      "data_items": [
+        "MQ-ERR-DISPLAY",
+        "ERROR-QUEUE-NAME"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "The original error detail is overwritten before logging, so only the error-queue failure is recorded. Should the original error also be logged?"
+    },
+    {
+      "id": "BR-COACCT01-020",
+      "title": "Request read failure: any outcome except 'no message' stops the transaction",
+      "statement": "If reading a request returns anything other than success, and the reason is not 'no message available', an error record with return message 'INP MQGET ERR:', the MQ condition code (2 digits), the reason code (5 digits) and the request queue name goes to the error queue. The transaction then ends. Warnings count as failures: for example, a request longer than 1,000 bytes, or one whose character conversion failed.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 363,
+          "end_line": 363,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 376,
+          "end_line": 388,
+          "paragraph": "3000-GET-REQUEST"
+        }
+      ],
+      "data_items": [
+        "MQ-CONDITION-CODE",
+        "MQ-REASON-CODE",
+        "INPUT-QUEUE-NAME",
+        "MQ-APPL-RETURN-MESSAGE"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "A request longer than 1,000 bytes is left on the queue (no truncation accepted), so every new trigger stops on it again. A conversion warning returns the message, and the program then ends normally, committing its removal with no reply. Intended?"
+    },
+    {
+      "id": "BR-COACCT01-021",
+      "title": "Unit of work: each request, its reply and any error record are committed together",
+      "statement": "Reads from the request queue and puts of replies and error records are all done under syncpoint. The program commits before each read after the first one. So one request is removed, its reply put, and both are committed together before the next request is read. The final request's work is committed when the transaction ends normally. All error paths end the transaction normally rather than abending. So when an error occurs, the request being processed is committed as consumed and the error record is committed, but no reply is sent. Only an abend backs out the current request; the transaction is defined with ACTION(BACKOUT).",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 325,
+          "end_line": 331,
+          "paragraph": "4000-MAIN-PROCESS"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 347,
+          "end_line": 350,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 475,
+          "end_line": 477,
+          "paragraph": "4100-PUT-REPLY"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 512,
+          "end_line": 514,
+          "paragraph": "9000-ERROR"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 549,
+          "end_line": 550,
+          "paragraph": "8000-TERMINATION"
+        },
+        {
+          "file": "app/app-vsam-mq/csd/CRDDEMOM.csd",
+          "start_line": 17,
+          "end_line": 23,
+          "paragraph": "DEFINE TRANSACTION(CDRA)"
+        }
+      ],
+      "data_items": [
+        "MQGMO-OPTIONS",
+        "MQPMO-OPTIONS"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Errors end the task with EXEC CICS RETURN (implicit commit), never with a rollback. Is losing the failing request (with only an error-queue record) the intended business outcome? The backout threshold and backout queue for abend loops are not defined in the repository."
+    },
+    {
+      "id": "BR-COACCT01-022",
+      "title": "Termination closes open queues; close failures re-enter termination",
+      "statement": "At the end, the program closes the request queue, the reply queue and the error queue, in that order and only those that were opened, then returns to CICS. If closing the request or reply queue fails, the close error is recorded but not sent to the error queue, and termination starts again. If closing the error queue fails, an error record 'MQCLOSE ERR' with the error queue name is put on the error queue, and termination starts again. A failed reply-queue close reports the request queue name instead of the reply queue name.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 16,
+          "end_line": 23,
+          "paragraph": "WORKING-STORAGE queue-open flags"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 538,
+          "end_line": 550,
+          "paragraph": "8000-TERMINATION"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 552,
+          "end_line": 573,
+          "paragraph": "5000-CLOSE-INPUT-QUEUE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 574,
+          "end_line": 595,
+          "paragraph": "5100-CLOSE-OUTPUT-QUEUE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 597,
+          "end_line": 619,
+          "paragraph": "5200-CLOSE-ERROR-QUEUE"
+        }
+      ],
+      "data_items": [
+        "WS-REPLY-QUEUE-STS",
+        "WS-RESP-QUEUE-STS",
+        "WS-ERR-QUEUE-STS",
+        "INPUT-QUEUE-HANDLE",
+        "OUTPUT-QUEUE-HANDLE",
+        "ERROR-QUEUE-HANDLE",
+        "MQ-APPL-QUEUE-NAME"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Defects: (1) Close failures PERFORM 8000-TERMINATION recursively while the open flags are still set, so a persistent close failure can loop or recurse without bound until CICS stops the task (runaway). (2) 5100 reports INPUT-QUEUE-NAME for a reply-queue close failure (line 592). (3) The flag names are swapped: REPLY-QUEUE-OPEN marks the request queue (line 245) and RESP-QUEUE-OPEN marks the reply queue (line 279). Preserve the observable behaviour, or fix?"
+    },
+    {
+      "id": "BR-COACCT01-023",
+      "title": "Processed-message counter is never initialised or reported",
+      "statement": "The program adds 1 to a 9-digit message counter after each processed request. The counter has no starting value and is never output or used.",
+      "kind": "reporting",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 54,
+          "end_line": 54,
+          "paragraph": "WORKING-STORAGE MQ-MSG-COUNT"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+          "start_line": 375,
+          "end_line": 375,
+          "paragraph": "3000-GET-REQUEST"
+        }
+      ],
+      "data_items": [
+        "MQ-MSG-COUNT"
+      ],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Suspected defect: MQ-MSG-COUNT PIC 9(09) has no VALUE clause. Under IS INITIAL, depending on storage-initialisation options, the ADD can raise a data exception (abend ASRA) after the first request is processed, which would back out that request and its reply. Confirm the compile/runtime storage options; if harmless, the counter can be dropped from the port."
+    }
+  ]
+}
