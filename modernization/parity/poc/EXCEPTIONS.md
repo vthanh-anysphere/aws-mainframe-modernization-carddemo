@@ -2,7 +2,7 @@
 
 Functional parity is 43.75% (7 of 16 cases) against a 95% threshold. Measured parity is 100% (7 of 7). All 9 non-passing cases are **not measured**: no legacy run could produce a trustworthy golden in this environment. None is a known divergence of the migrated code. The gate stays failed until these cases are measured; no normalisation was added.
 
-Owner for every entry: Avery Quinn (to assign a mainframe test window), pending confirmation by the repo owner.
+Owner for every entry: Vinny Thanh (repo owner), to assign a Db2 run and legacy CICS/MQ recordings.
 
 | Case | Root cause | What closes it |
 |---|---|---|
