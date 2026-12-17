@@ -9,6 +9,14 @@
       "status": "passed",
       "at": "2026-12-17T07:02:12.276Z",
       "runtime": "ide"
+    },
+    "2-graph": {
+      "status": "approved",
+      "at": "2026-12-17T07:03:11.696Z",
+      "runtime": "ide",
+      "approved_by": "agent (delegated by repo owner, POC run)",
+      "note": "Waves follow calls and the CA-7/Control-M union with no conflicts; both dynamic menu targets resolved with citations; all 23 below-deep programs have a treatment; slice named with its parity risk.",
+      "approved_at": "2026-12-17T07:03:15.960Z"
     }
   }
 }
