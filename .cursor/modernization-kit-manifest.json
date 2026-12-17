@@ -1,0 +1,182 @@
+{
+  "schema": "modernization-kit-manifest/v1",
+  "comment": "Written by bin/install-into.sh. Lists every path the modernization kit owns in this repository; a reinstall replaces these and removes the ones the kit no longer ships. Commit this file. kit_location (relative to this repository) is where .cursor/modernization-kit/setup.sh looks for the kit.",
+  "kit_location": "../agent/repos/cobol-modernization-package",
+  "mode": "link",
+  "entries": [
+    {
+      "path": ".cursor/agents/cobol-analyst.md",
+      "type": "file",
+      "sha256": "3139167004794d291f21091004742d96c4e0a561d2cf4391d8086b97b6014ed5"
+    },
+    {
+      "path": ".cursor/agents/equivalence-debugger.md",
+      "type": "file",
+      "sha256": "83a3f11fee77b6545c64c6391a01c058aa1efd2769f33853a237d71b6ab2a9b9"
+    },
+    {
+      "path": ".cursor/agents/rule-auditor.md",
+      "type": "file",
+      "sha256": "26b14de3c15d980a62b61f9b287737c0079aaf1eb2b43441da16661c47777e09"
+    },
+    {
+      "path": ".cursor/hooks/_common.py",
+      "type": "file",
+      "sha256": "eb01e663b59a0654d5ba7eb611d34832b27cb23f494015cf80ae41a81d687e51"
+    },
+    {
+      "path": ".cursor/hooks/java_guard.py",
+      "type": "file",
+      "sha256": "6650210af402ffa523409ffd569744ffde659c2cdf396a49005ff1063d8cabc3"
+    },
+    {
+      "path": ".cursor/hooks/parity_triage.py",
+      "type": "file",
+      "sha256": "919fd499165539422d38b9a748922d048d5f41c2741d05b756a990fb399094d2"
+    },
+    {
+      "path": ".cursor/hooks/protect_sources.py",
+      "type": "file",
+      "sha256": "cc3155824962531943baa6f07120bfbb98490dfb102accb1fe29bee3c06326c9"
+    },
+    {
+      "path": ".cursor/hooks/session_context.py",
+      "type": "file",
+      "sha256": "982e2d07d7631e046fd463216eaf8ab26d337a3bc39ea9be839b5db27ab1bfc3"
+    },
+    {
+      "path": ".cursor/modernization-kit/setup.sh",
+      "type": "file",
+      "sha256": "8594fa4f3274b4b55fcf2147ebb0bf61a277e2e32410f52f52a2e0c59dadce87"
+    },
+    {
+      "path": ".cursor/rules/00-modernization-guardrails.mdc",
+      "type": "file",
+      "sha256": "1b0a72e6d637994b49fce1449802772072fed737801d44531bd4183a96a75e0d"
+    },
+    {
+      "path": ".cursor/rules/cobol-reading.mdc",
+      "type": "file",
+      "sha256": "565f4e0316ce817ae630c81939986485381734d7c828d359fc5e9a8b3607dc8c"
+    },
+    {
+      "path": ".cursor/rules/java-target.mdc",
+      "type": "file",
+      "sha256": "f0f8447dbf9d7e67612b156de8d217fea36ed7244e986cb47f531a507adf66a7"
+    },
+    {
+      "path": ".cursor/rules/parity.mdc",
+      "type": "file",
+      "sha256": "8fd47651847d80d24e1b4c2822a66e42f4cd66fd20fc571cd7b6e4d9a5da8a96"
+    },
+    {
+      "path": ".cursor/rules/postgres-target.mdc",
+      "type": "file",
+      "sha256": "28be84b5c8189fe4b410cd3eff607d76ce43ebd5bb6451c240c8a71dcb9ea400"
+    },
+    {
+      "path": ".cursor/rules/traceability.mdc",
+      "type": "file",
+      "sha256": "5e3ff86a4befe3706246a5c937f9612903e238a95847a07a0a80cca6712c50e5"
+    },
+    {
+      "path": ".cursor/skills/business-rule-extraction/SKILL.md",
+      "type": "file",
+      "sha256": "93811973990c7590c0399cb9b53c23b6d1cc81d8d9a4a43fcfee0f493ef63b6f"
+    },
+    {
+      "path": ".cursor/skills/cutover-planning/SKILL.md",
+      "type": "file",
+      "sha256": "1b6aa27d0e3b3b07cc20b9a0af3759154623ee85d6e1aa8b35d3bb660da6d2a1"
+    },
+    {
+      "path": ".cursor/skills/data-mapping/SKILL.md",
+      "type": "file",
+      "sha256": "5051998662cab7bb4a83bc8271712a655d836fda650954de9763311015197b86"
+    },
+    {
+      "path": ".cursor/skills/dependency-graph/SKILL.md",
+      "type": "file",
+      "sha256": "a3ad4a9d63474ce040e9a177eb10c9fb42f28c9788b3fac1af0f2f48902c8cd2"
+    },
+    {
+      "path": ".cursor/skills/equivalence-diff-triage/SKILL.md",
+      "type": "file",
+      "sha256": "e78202474f7d547ed85645b4bf498ef8276cbbc3089278c7538f23c697ca891f"
+    },
+    {
+      "path": ".cursor/skills/java-generation/SKILL.md",
+      "type": "file",
+      "sha256": "0bb42108e055c8a8de281f603fea358262efae8e31f451cda0a421b9c19c3900"
+    },
+    {
+      "path": ".cursor/skills/java-generation/references/cobol-semantics.md",
+      "type": "file",
+      "sha256": "36adda39c8026a71bdf80c3753cc87666cb0c0ee6c447dc399b1ed22ded3d460"
+    },
+    {
+      "path": ".cursor/skills/java-generation/references/pli-and-assembler.md",
+      "type": "file",
+      "sha256": "cc3d1c13f340bfc8febd3b3f49af7333e08be201b81c18642b655ed7363d5f17"
+    },
+    {
+      "path": ".cursor/skills/mainframe-inventory/SKILL.md",
+      "type": "file",
+      "sha256": "0381127fa966a2d6577f7059e8cec623cf3e68e166f252c4615e44e7653d3da2"
+    },
+    {
+      "path": ".cursor/skills/mainframe-modernization/SKILL.md",
+      "type": "file",
+      "sha256": "a7fdf955d98509729d3db2ca92f63694672e8ba2f6fe8fbba2b97ee5707280fd"
+    },
+    {
+      "path": ".cursor/skills/migration-dashboard/SKILL.md",
+      "type": "file",
+      "sha256": "dc979d741beb29d351d1fcfb069f8cb922aff50004ee68acd873cf091905c8fa"
+    },
+    {
+      "path": ".cursor/skills/parity-testing/SKILL.md",
+      "type": "file",
+      "sha256": "c6d31f2d2bace88592a24b56f37d1cbba3ca6a51f8e7ea17366a666499c16560"
+    },
+    {
+      "path": ".cursor/skills/setup-cobol-modernizer/SKILL.md",
+      "type": "file",
+      "sha256": "97559f015b93f9e04320a9e999716f3bcb6bcc6da0dbc7cb904324b842809ec1"
+    },
+    {
+      "path": "templates",
+      "type": "symlink"
+    },
+    {
+      "path": "tools",
+      "type": "symlink"
+    }
+  ],
+  "hook_commands": [
+    [
+      "sessionStart",
+      "python3 .cursor/hooks/session_context.py"
+    ],
+    [
+      "preToolUse",
+      "python3 .cursor/hooks/protect_sources.py"
+    ],
+    [
+      "beforeShellExecution",
+      "python3 .cursor/hooks/protect_sources.py --shell"
+    ],
+    [
+      "postToolUse",
+      "python3 .cursor/hooks/java_guard.py"
+    ],
+    [
+      "postToolUse",
+      "python3 .cursor/hooks/parity_triage.py"
+    ]
+  ],
+  "gitignore": [
+    "/tools",
+    "/templates"
+  ]
+}

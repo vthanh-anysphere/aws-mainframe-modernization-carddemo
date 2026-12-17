@@ -1,0 +1,47 @@
+{
+  "$comment": "Copy to modernize.config.json at the root of the repository being modernized and edit. Every value here is an opinionated default; all are configurable.",
+  "project": "carddemo",
+  "paths": {
+    "legacy": "app",
+    "artifacts": "modernization",
+    "migrated": "migrated",
+    "knowledgeSources": "knowledge-sources.json"
+  },
+  "wiki": {
+    "$comment": "Code citations link to the original file on GitHub / GitHub Enterprise, pinned to a commit: <sourceBaseUrl>/blob/<sourceRef>/<sourceRoot>/<path>#L<n>. By default all three come from the git checkout holding paths.legacy (remote origin, HEAD, the tree's place in the repo). Set them when that checkout has no usable remote or the legacy tree is not a git checkout; the wiki build fails rather than linking anywhere else.",
+    "sourceBaseUrl": null,
+    "sourceRef": null,
+    "sourceRoot": null
+  },
+  "target": {
+    "language": "Java 21",
+    "framework": "Spring Boot 3",
+    "frameworkIsDefaultNotRequirement": true,
+    "build": "Maven",
+    "database": "PostgreSQL 16",
+    "schemaMigrations": "Flyway",
+    "deployment": "Zero-trust cloud (GCP-style): private networking, workload identity, no service-account keys, secrets from a managed secret store, TLS everywhere",
+    "basePackage": "com.example.modernization"
+  },
+  "parity": {
+    "thresholdPct": 95,
+    "goldenCommand": "bin/run-legacy.sh",
+    "actualCommand": "bin/run-migrated.sh",
+    "goldenPath": "golden",
+    "actualPath": "migrated-out"
+  },
+  "commands": {
+    "build": "mvn -q -B -f migrated/pom.xml -DskipTests package"
+  },
+  "agent": {
+    "model": "composer-2.5",
+    "concurrency": 4,
+    "maxAttempts": 2
+  },
+  "cloud": {
+    "repo": null,
+    "startingRef": "main",
+    "pool": null,
+    "autoCreatePR": true
+  }
+}
