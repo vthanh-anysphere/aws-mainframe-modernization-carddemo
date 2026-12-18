@@ -1,0 +1,40 @@
+{
+  "schema": "parity-case/v1",
+  "case": "poc-cobtupdt-delete-referenced",
+  "kind": "batch",
+  "programs": [
+    "COBTUPDT"
+  ],
+  "entry": {
+    "job": "MNTTRDB2",
+    "step": "STEP1",
+    "transaction": null
+  },
+  "measured": false,
+  "reason": "Golden would come from the Open-COBOL-ESQL/PostgreSQL emulator, which differs from Db2 here: a delete blocked by TRANSACTION_TYPE_CATEGORY rows returns SQLCODE -400, Db2 returns -532.",
+  "run_date": "2026-12-17",
+  "parm": "",
+  "env": {},
+  "inputs": [
+    {
+      "file": "INPFILE.dat",
+      "dd": "INPFILE",
+      "format": "fixed",
+      "record_length": 53,
+      "encoding": "ascii"
+    },
+    {
+      "file": "seed.sql",
+      "dd": "DB2",
+      "format": "sql",
+      "record_length": null,
+      "encoding": "utf-8"
+    }
+  ],
+  "outputs": [],
+  "rules": [
+    "BR-COBTUPDT-006",
+    "BR-COBTUPDT-007"
+  ],
+  "source": "legacy-rerun"
+}

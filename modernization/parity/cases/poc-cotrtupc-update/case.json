@@ -1,0 +1,33 @@
+{
+  "schema": "parity-case/v1",
+  "case": "poc-cotrtupc-update",
+  "kind": "online",
+  "programs": [
+    "COTRTUPC"
+  ],
+  "entry": {
+    "job": null,
+    "step": null,
+    "transaction": "CTTU"
+  },
+  "measured": false,
+  "reason": "Needs a CICS region (BMS map I/O, COMMAREA, SYNCPOINT) and Db2; no CICS runtime is available off-mainframe here.",
+  "run_date": "2026-12-17",
+  "parm": "",
+  "env": {},
+  "inputs": [
+    {
+      "file": "request.json",
+      "dd": "COMMAREA",
+      "format": "json",
+      "record_length": null,
+      "encoding": "utf-8"
+    }
+  ],
+  "outputs": [],
+  "rules": [
+    "BR-COTRTUPC-010",
+    "BR-COTRTUPC-027"
+  ],
+  "source": "online-recording"
+}

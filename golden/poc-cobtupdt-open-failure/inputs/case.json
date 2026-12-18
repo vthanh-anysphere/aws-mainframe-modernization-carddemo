@@ -1,0 +1,39 @@
+{
+  "schema": "parity-case/v1",
+  "case": "poc-cobtupdt-open-failure",
+  "kind": "batch",
+  "programs": [
+    "COBTUPDT"
+  ],
+  "entry": {
+    "job": "MNTTRDB2",
+    "step": "STEP1",
+    "transaction": null
+  },
+  "measured": false,
+  "reason": "INPFILE missing: on GnuCOBOL the program loops forever after 'OPEN FILE NOT OK' (status 35, READ never reaches AT END); on z/OS the unhandled READ error abends. Neither is a capturable golden.",
+  "run_date": "2026-12-17",
+  "parm": "",
+  "env": {},
+  "inputs": [
+    {
+      "file": "INPFILE.dat",
+      "dd": "INPFILE",
+      "format": "fixed",
+      "record_length": 53,
+      "encoding": "ascii"
+    },
+    {
+      "file": "seed.sql",
+      "dd": "DB2",
+      "format": "sql",
+      "record_length": null,
+      "encoding": "utf-8"
+    }
+  ],
+  "outputs": [],
+  "rules": [
+    "BR-COBTUPDT-010"
+  ],
+  "source": "legacy-rerun"
+}

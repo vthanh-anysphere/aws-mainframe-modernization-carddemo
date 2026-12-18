@@ -276,7 +276,7 @@
     {
       "id": "BR-COBTUPDT-010",
       "title": "Input file that fails to open is reported but not stopped",
-      "statement": "The job logs 'OPEN FILE OK' when the input opens with status 00, otherwise 'OPEN FILE NOT OK', and in both cases goes on to read the file. Read errors other than end of file are not checked. At end of file the input is closed and the run ends; the return code is 0 unless an error set it to 4.",
+      "statement": "The job logs 'OPEN FILE OK' when the input opens with status 00, otherwise 'OPEN FILE NOT OK', and in both cases goes on to read the file. Read errors other than end of file are not checked. At end of file the input is closed and the run ends; the final return code follows BR-COBTUPDT-012.",
       "kind": "validation",
       "source": [
         {
@@ -299,8 +299,8 @@
       ],
       "status": "approved",
       "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
-      "open_question": "After a failed open the behaviour depends on the runtime (on z/OS an unhandled read error abends; GnuCOBOL may stop with a runtime error). Not measured; the migrated job fails fast on open errors only if the SME approves a change.",
-      "decision_note": "Approved as current legacy behaviour, preserved for parity; open question stays for the real SME."
+      "open_question": "After a failed open the behaviour depends on the runtime: on z/OS an unhandled read error abends; on GnuCOBOL the read loop never reaches end of file and the job runs until killed (seen while building the phase 5 harness). Not measured; the migrated job fails fast on open errors only if the SME approves a change.",
+      "decision_note": "Approved as current legacy behaviour, preserved for parity; open question stays for the real SME. Amended in phase 5: return-code wording moved to BR-COBTUPDT-012 and the GnuCOBOL loop recorded."
     },
     {
       "id": "BR-COBTUPDT-011",
@@ -328,6 +328,45 @@
       "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
       "open_question": "Implicit commit at thread termination is DSN behaviour, not visible in the code. Under PostgreSQL a failed statement aborts the whole transaction unless savepoints are used, so the golden emulator differs here (known from rounds 3-4).",
       "decision_note": "Approved as current legacy behaviour, preserved for parity; open question stays for the real SME."
+    },
+    {
+      "id": "BR-COBTUPDT-012",
+      "title": "Final return code is 4 only if no SQL statement runs after the last error",
+      "statement": "9999-ABEND moves 4 to RETURN-CODE, but every later EXEC SQL statement is a precompiler-generated CALL that overwrites RETURN-CODE with the call's own result (0). The job therefore ends with return code 4 only when no SQL statement executed after the last error (for example a run whose last processed records are invalid action codes); an error followed by any successful insert, update or delete ends with return code 0.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 230,
+          "end_line": 233,
+          "paragraph": "9999-ABEND"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 137,
+          "end_line": 148,
+          "paragraph": "10031-INSERT-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 171,
+          "end_line": 175,
+          "paragraph": "10032-UPDATE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 201,
+          "end_line": 204,
+          "paragraph": "10033-DELETE-DB"
+        }
+      ],
+      "data_items": [
+        "RETURN-CODE"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "open_question": "Observed on the GnuCOBOL + Open-COBOL-ESQL golden (cases poc-cobtupdt-comment-invalid RC 4, poc-cobtupdt-error-then-sql RC 0). On z/OS the Db2 precompiler's CALL to DSNHLI should reset RETURN-CODE the same way, but this has not been run on Db2; the SME should confirm before anyone relies on RC 4 for alerting.",
+      "decision_note": "Approved as observed legacy behaviour, preserved for parity; SME to confirm on Db2."
     }
   ]
 }

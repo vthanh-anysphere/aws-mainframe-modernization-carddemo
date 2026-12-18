@@ -1,0 +1,22 @@
+{
+  "normalize": [],
+  "layouts": [
+    {
+      "file": "TRANSACTION_TYPE.dat",
+      "encoding": "latin-1",
+      "fields": [
+        {"name": "DCL-TR-TYPE", "picture": "X(2)", "offset": 0, "length": 2},
+        {"name": "DCL-TR-DESCRIPTION-LEN", "picture": "9(2)", "offset": 2, "length": 2},
+        {"name": "DCL-TR-DESCRIPTION-TEXT", "picture": "X(50)", "offset": 4, "length": 50}
+      ]
+    },
+    {
+      "file": "SYSTSPRT.txt",
+      "encoding": "latin-1",
+      "fields": [
+        {"name": "DISPLAY-PREFIX", "picture": "X(13)", "offset": 0, "length": 13},
+        {"name": "INPUT-REC (or message tail)", "picture": "X(67)", "offset": 13, "length": 67}
+      ]
+    }
+  ]
+}

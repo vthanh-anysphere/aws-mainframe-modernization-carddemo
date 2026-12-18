@@ -1,0 +1,40 @@
+{
+  "schema": "parity-case/v1",
+  "case": "poc-cobtupdt-update-missing",
+  "kind": "batch",
+  "programs": [
+    "COBTUPDT"
+  ],
+  "entry": {
+    "job": "MNTTRDB2",
+    "step": "STEP1",
+    "transaction": null
+  },
+  "measured": false,
+  "reason": "Golden would come from the Open-COBOL-ESQL/PostgreSQL emulator, which differs from Db2 here: an UPDATE that matches no row returns SQLCODE 0, Db2 returns +100 ('No records found.').",
+  "run_date": "2026-12-17",
+  "parm": "",
+  "env": {},
+  "inputs": [
+    {
+      "file": "INPFILE.dat",
+      "dd": "INPFILE",
+      "format": "fixed",
+      "record_length": 53,
+      "encoding": "ascii"
+    },
+    {
+      "file": "seed.sql",
+      "dd": "DB2",
+      "format": "sql",
+      "record_length": null,
+      "encoding": "utf-8"
+    }
+  ],
+  "outputs": [],
+  "rules": [
+    "BR-COBTUPDT-005",
+    "BR-COBTUPDT-003"
+  ],
+  "source": "legacy-rerun"
+}

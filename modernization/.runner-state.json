@@ -34,19 +34,37 @@
     "poc": {
       "phases": {
         "3-rules": {
-          "status": "approved",
-          "at": "2026-12-18T00:30:53.668Z",
+          "at": "2026-12-18T00:45:18.733Z",
           "runtime": "ide",
-          "outputs_hash": "b6d89d254e4cfc67",
+          "history": [
+            {
+              "event": "approval-cleared",
+              "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+              "approved_at": "2026-12-18T00:30:54.089Z",
+              "note": "Delegated, round 5 run only. 125 rules; 10 spot-checked against source; defects approved as current behaviour",
+              "delegated_by": "Vinny Thanh, repo owner",
+              "approved_via": "delegate key 3cdc52b42ad16b2b (agent session: CURSOR_AGENT)",
+              "signature": {
+                "alg": "ed25519",
+                "key": "3cdc52b42ad16b2b",
+                "value": "CAd6SmqoiPK-U2pwJFIv0JEvNsvHZwr8wwn8fGibePKe863Obez9jk0f7I11URSI8EKbqat615B6-LpoILdpAw"
+              },
+              "cleared_at": "2026-12-18T00:45:18.733Z",
+              "runtime": "ide",
+              "reason": "gate re-run: awaiting-approval"
+            }
+          ],
+          "status": "approved",
+          "outputs_hash": "07e8ccf0399d2ba8",
           "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
-          "note": "Delegated, round 5 run only. 125 rules; 10 spot-checked against source; defects approved as current behaviour",
-          "approved_at": "2026-12-18T00:30:54.089Z",
+          "note": "Re-approval after phase 5 goldens: added BR-COBTUPDT-012 (RC reset by later SQL calls), amended BR-COBTUPDT-010. Gate passed: 126 rules, 0 errors.",
+          "approved_at": "2026-12-18T00:45:20.871Z",
           "delegated_by": "Vinny Thanh, repo owner",
           "approved_via": "delegate key 3cdc52b42ad16b2b (agent session: CURSOR_AGENT)",
           "signature": {
             "alg": "ed25519",
             "key": "3cdc52b42ad16b2b",
-            "value": "CAd6SmqoiPK-U2pwJFIv0JEvNsvHZwr8wwn8fGibePKe863Obez9jk0f7I11URSI8EKbqat615B6-LpoILdpAw"
+            "value": "DFNhxhDXcxEuDK_y5BbJeFRoTjw8IUKVrkIGs7pSjk54xX8RdMcKOzTBqK_8jAdvrYcxWRBQQlOz7hYQI-ZQDA"
           }
         },
         "4-data": {
@@ -64,6 +82,12 @@
             "key": "3cdc52b42ad16b2b",
             "value": "gS2W2aY1sxVe9yfnEFqTWaKQdDvdWcvBuuo87NPiqfG04iBWY8YCpgykC1-zukTDeenInFB3Z0m4cnaKAvzkBQ"
           }
+        },
+        "5-harness": {
+          "status": "passed",
+          "at": "2026-12-18T00:45:30.523Z",
+          "runtime": "ide",
+          "outputs_hash": "cf516bde5e07abab"
         }
       },
       "definition": {

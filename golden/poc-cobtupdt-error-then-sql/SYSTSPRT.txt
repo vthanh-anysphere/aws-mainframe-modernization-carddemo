@@ -1,0 +1,6 @@
+OPEN FILE OK
+PROCESSING   X01BAD ACTION                                        
+ERROR: TYPE NOT VALID                                                           
+PROCESSING   A12ADDED AFTER AN ERROR                              
+ADDING RECORD
+RECORD INSERTED SUCCESSFULLY

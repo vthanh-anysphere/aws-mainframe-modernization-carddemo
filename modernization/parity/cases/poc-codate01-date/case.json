@@ -1,0 +1,33 @@
+{
+  "schema": "parity-case/v1",
+  "case": "poc-codate01-date",
+  "kind": "online",
+  "programs": [
+    "CODATE01"
+  ],
+  "entry": {
+    "job": null,
+    "step": null,
+    "transaction": "CDRD"
+  },
+  "measured": false,
+  "reason": "Needs a CICS region and an IBM MQ queue manager (MQOPEN/MQGET/MQPUT, trigger message); neither is available, and the MQ copybooks are not in the export.",
+  "run_date": "2026-12-17",
+  "parm": "",
+  "env": {},
+  "inputs": [
+    {
+      "file": "request.json",
+      "dd": "COMMAREA",
+      "format": "json",
+      "record_length": null,
+      "encoding": "utf-8"
+    }
+  ],
+  "outputs": [],
+  "rules": [
+    "BR-CODATE01-004",
+    "BR-CODATE01-006"
+  ],
+  "source": "online-recording"
+}

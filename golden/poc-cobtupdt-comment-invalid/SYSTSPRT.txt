@@ -1,0 +1,9 @@
+OPEN FILE OK
+PROCESSING   *  HEADER COMMENT                                    
+IGNORING COMMENTED LINE
+PROCESSING   X01BAD ACTION                                        
+ERROR: TYPE NOT VALID                                                           
+PROCESSING   a02LOWER CASE ACTION                                 
+ERROR: TYPE NOT VALID                                                           
+PROCESSING    03BLANK ACTION                                      
+ERROR: TYPE NOT VALID                                                           
