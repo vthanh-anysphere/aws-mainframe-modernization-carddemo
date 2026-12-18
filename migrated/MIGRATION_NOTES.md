@@ -136,3 +136,77 @@ Open questions:
 
 Assumptions: MQ-MSG-COUNT starts at zero; the only timestamp in the export, DEFINETIME(23/03/23 15:10:46) of
 `csd/CRDDEMOM.csd:14`, is used as the test clock and reads as 2023-03-23 in either yy/mm/dd or dd/mm/yy order.
+
+## COTRTLIC (scope poc, phase 6 wave-2) — `poc.typelist`
+
+Shape copied from `reference.settlement`: a use case (`ListTransactionTypes`) taking a request record and returning
+a reply record, ports in `application`, in-memory and JDBC adapters, a REST controller and a configuration class in
+`adapter`. One CICS task is one call; nothing is kept between calls except the 2000-byte COMMAREA, which the
+adapter (`adapter.record.TypeListCommarea`) decodes into `SessionArea` (the shared `CARDDEMO_COMMAREA` record,
+passed through byte for byte) and `ListState` (WS-THIS-PROGCOMMAREA, 427 bytes) and encodes again on reply.
+The reply is sealed: `SendMap` (map + COMMAREA for RETURN TRANSID(CTLI)), `Transfer` (XCTL) or `SendText`.
+
+Facade boundary:
+- PF3 hands control to COADM01C, or to the caller recorded in the session, through `LegacyNavigation`; the adapter
+  `CicsProgramNavigation` only returns a `Handoff(program, 160-byte session)` for the front end or a CICS bridge.
+- PF2 goes to COTRTUPC through the `TypeMaintenanceGateway` port (`CotrtupcGateway`), same handoff shape.
+- DSNTIAC is the `SqlMessageFormatter` port; the adapter returns RC 0 and the database's own diagnostic text.
+- `TypeListConfiguration` and `TypeListController` exist only with `carddemo.typelist.jdbc-url`; the default
+  context has no DataSource.
+
+Primitive added to `platform.cobol`: `Alphanumeric` (MOVE padding/truncation, LOW-VALUES, FUNCTION TRIM, UPPER-CASE,
+INSPECT CONVERTING, padded comparison, NUMERIC class test), with a jqwik property for MOVE.
+
+Reproduced quirks (not fixed):
+- BR-COTRTLIC-016: the page number is PIC 9(1): page 9 + 1 is stored as 0 and shown as page 1 after the read;
+  0 - 1 is stored as 1 (`PicNumber 9(1)` with truncation).
+- BR-COTRTLIC-018: page up with fewer than 7 earlier rows is a Db2 error (+100 included); the rows already read sit
+  at the bottom and the first key is not updated. A failed backward OPEN does not stop the fetches.
+- BR-COTRTLIC-019: 'No previous pages to display' is set at display time, so it also appears when PF7 arrives on
+  page 1 from page 2, replacing any Db2 message of that read.
+- BR-COTRTLIC-024: the selection reset in 1210 never fires (change switches still blank); a D/U typed with a new
+  filter applies to the same row of the new list, prompt suppressed.
+- BR-COTRTLIC-026: U pending, then D on the same row with PF10 deletes immediately.
+- BR-COTRTLIC-029: a successful delete clears the whole CARDDEMO-COMMAREA (user id and type included).
+- BR-COTRTLIC-032: 'No change detected' is not an error and PF10 still updates (case-only changes are saved).
+- BR-COTRTLIC-034: the updated description is stored padded to 50 characters.
+- BR-COTRTLIC-036: WS-LONG-MSG is built with STRING, which does not pad; a shorter second message in the same task
+  keeps the tail of the first (`Db2ErrorMessage.stringInto`). The screen shows its first 75 characters.
+- BR-COTRTLIC-037: a page-row fetch failure is reported as 'C-TR-TYPE-FORWARD close'; a look-ahead fetch failure
+  as 'C-TR-TYPE-FORWARD fetch' without setting WS-DB2-ERROR.
+- A failed count (9100) sets its Db2 message, then 1290 sees the count still 0 and overwrites it with
+  'No Records found for these filter conditions'.
+- CA-DELETE-SUCCEEDED / CA-UPDATE-SUCCEEDED are LOW-VALUES, the same value as 'not requested'; INITIALIZE leaves a
+  space, which is neither 88-level (`Indicator.UNSET`).
+- An invalid type filter is remembered and resets paging, so the page number shows 0.
+
+Assumptions:
+- A-COTRTLIC-1: INITIALIZE of WS-THIS-PROGCOMMAREA sets the named rows under its FILLER group to spaces (not
+  LOW-VALUES), so 'row empty' (EQUAL LOW-VALUES) is false for initialized rows.
+- A-COTRTLIC-2: FUNCTION TRIM removes spaces only, and of an all-space argument returns a zero-length value.
+- A-COTRTLIC-3: a COMMAREA shorter than 587 bytes restores an initialized list state; a shorter session part is
+  padded with spaces (the legacy program would read past EIBCALEN).
+- A-COTRTLIC-4: when a cursor OPEN fails, the following FETCH and CLOSE outcomes repeat the OPEN outcome
+  (`CursorPage`); only WS-DB2-ERROR is affected, as the message is already set.
+- A-COTRTLIC-5: tests need more than 7 rows for paging and a row without categories for a successful delete; rows
+  08-16 'SYNTHETIC TYPE n' are synthetic. All seven DB2LTTYP rows have DB2LTCAT categories, so deleting them is -532.
+- A-COTRTLIC-6: each statement autocommits; this matches SYNCPOINT after successful update/delete and the implicit
+  commit at task end, as no unit of work spans two statements.
+- A-COTRTLIC-7: the reply carries field values, attributes (DFHBMPRF/PRO/FSE/ASF), colours (DFHRED/BLUE/NEUTR/
+  BMDAR) and cursor flags as names; their DFHBMSCA byte values are not in the export and are not modelled. The
+  static BMS texts (heading 'Maintain Transaction Type', key legend) belong to the map and are not in the reply.
+- A-COTRTLIC-8: the RECEIVE MAP RESP is not checked by the program; the request always carries map input.
+- A-COTRTLIC-9: ORDER BY uses `COLLATE "C"` (byte order). Db2 on z/OS orders EBCDIC; for the two-digit codes in the
+  export the orders agree, for codes mixing letters and digits they do not.
+
+Open questions:
+- OQ-COTRTLIC-1: WS-DSNTIAC-MESG-LEN (VALUE +720) sits inside WS-MISC-STORAGE, which is INITIALIZEd every task,
+  so DSNTIAC receives a message area length of 0. What DSNTIAC returns then is not in the export; the port receives 0.
+- OQ-COTRTLIC-2: the DSNTIAC text itself is not imitated; the adapter passes the PostgreSQL diagnostic text.
+- OQ-COTRTLIC-3: SQLSTATEs other than 23503 (-532) and no-row (+100) have no SQLCODE in the export: -911 cannot be
+  produced from PostgreSQL deadlock/serialization states (40P01, 40001) without a DBA decision, so they throw
+  `UnmappedSqlStateException`; so does a failed priming query or cursor.
+- OQ-COTRTLIC-4: `app/data/ASCII/trantype.txt` spells the descriptions in mixed case ('Reversal', line 6) while
+  DB2LTTYP.ctl loads upper case with 'REVERAL' (line 22); which load the parity harness uses decides the expected
+  descriptions. Tests use DB2LTTYP.ctl, the Db2 load.
+- OQ-COTRTLIC-5: `golden/poc-cotrtlic-list-page` has inputs only, so nothing here is measured against outputs yet.
