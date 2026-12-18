@@ -54,9 +54,10 @@
         "WS-CA-SCREEN-NUM",
         "WS-CA-LAST-PAGE-DISPLAYED"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "(1) Starting CTLI directly sets the user type to administrator without any sign-on or authority check (line 520). Is that acceptable in the target? (2) On entry from another program, the program area is copied from the bytes after the 160-byte common area (lines 529-531), even though a caller that passes only the common area (as PF2/PF3 here do) supplies none. Those bytes stay undefined until the reset at line 548 or 742, but the PF7-on-first-page test (lines 721-727) is evaluated before the re-entry reset at lines 738-744. Confirm the target should always start such entries from clean state."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "(1) Starting CTLI directly sets the user type to administrator without any sign-on or authority check (line 520). Is that acceptable in the target? (2) On entry from another program, the program area is copied from the bytes after the 160-byte common area (lines 529-531), even though a caller that passes only the common area (as PF2/PF3 here do) supplies none. Those bytes stay undefined until the reset at line 548 or 742, but the PF7-on-first-page test (lines 721-727) is evaluated before the re-entry reset at lines 738-744. Confirm the target should always start such entries from clean state.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-002",
@@ -121,9 +122,10 @@
         "WS-CA-UPDATE-FLAG",
         "WS-RESP-CD"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "The RECEIVE MAP response code (line 934) is never checked. For keys that send no data (CLEAR, PA keys), the edits run on whatever the input buffer holds. Confirm the target treats those keys as a plain Enter on the last state."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "The RECEIVE MAP response code (line 934) is never checked. For keys that send no data (CLEAR, PA keys), the edits run on whatever the input buffer holds. Confirm the target treats those keys as a plain Enter on the last state.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-003",
@@ -175,9 +177,10 @@
         "LIT-ADMINPGM",
         "LIT-ADMINTRANID"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "(1) The 'return to caller' branch is effectively dead in normal use: PF3 always lands on COADM01C. Confirm the intended PF3 target. (2) The PF3 case inside the main decision (line 738) can never be reached, because PF3 has already transferred control at line 620. (3) CDEMO-TO-TRANID is computed but the transfer uses only the program name. (4) PF3 always sets user type to administrator (line 611), whatever the user was before."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "(1) The 'return to caller' branch is effectively dead in normal use: PF3 always lands on COADM01C. Confirm the intended PF3 target. (2) The PF3 case inside the main decision (line 738) can never be reached, because PF3 has already transferred control at line 620. (3) CDEMO-TO-TRANID is computed but the transfer uses only the program name. (4) PF3 always sets user type to administrator (line 611), whatever the user was before.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-004",
@@ -210,9 +213,10 @@
         "CCARD-NEXT-MAP",
         "WS-RETURN-MSG"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "(1) PF2 downgrades the user type to 'U' (line 634), while PF3 and direct start set 'A'. Is that intended, or a defect? (2) The 'PF03 pressed. Exiting' message (line 642) and the next-map fields (lines 640-641) are set but never reach the add screen, because only the common area is passed. They are dead writes."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "(1) PF2 downgrades the user type to 'U' (line 634), while PF3 and direct start set 'A'. Is that intended, or a defect? (2) The 'PF03 pressed. Exiting' message (line 642) and the next-map fields (lines 640-641) are set but never reach the add screen, because only the common area is passed. They are dead writes.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-005",
@@ -285,9 +289,10 @@
         "WS-RETURN-MSG",
         "WS-CA-ALL-ROWS-OUT"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "With an invalid filter, the screen keeps showing the previous page's rows under the new, rejected filter value. Confirm that is acceptable in the target, rather than an empty list."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "With an invalid filter, the screen keeps showing the previous page's rows under the new, rejected filter value. Confirm that is acceptable in the target, rather than an empty list.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-006",
@@ -344,9 +349,10 @@
         "WS-TYPE-DESC-FILTER",
         "WS-EDIT-DESC-FLAG"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "(1) User-typed '%' and '_' act as wildcards. Keep that, or escape them in the target? (2) Whether matching ignores case depends on the database collation; the program does not fold case. The SME should confirm the expected case behaviour for PostgreSQL."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "(1) User-typed '%' and '_' act as wildcards. Keep that, or escape them in the target? (2) Whether matching ignores case depends on the database collation; the program does not fold case. The SME should confirm the expected case behaviour for PostgreSQL.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-007",
@@ -382,9 +388,10 @@
         "WS-EDIT-DESC-FLAG",
         "WS-TYPE-DESC-FILTER"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": null
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": null,
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-008",
@@ -432,9 +439,10 @@
         "WS-RETURN-MSG",
         "SQLCODE"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Suspected defect: a database failure on the count query is reported to the user as 'No Records found for these filter conditions' (line 1263 overwrites the Db2 message set at line 1828). Keep for parity, or surface the database error?"
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Suspected defect: a database failure on the count query is reported to the user as 'No Records found for these filter conditions' (line 1263 overwrites the Db2 message set at line 1828). Keep for parity, or surface the database error?",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-009",
@@ -514,9 +522,10 @@
         "WS-EDIT-SELECT-FLAGS",
         "WS-CA-ROW-SELECTED"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Suspected defect: line 991 reads WS-TYPEFILTER-CHANGED / WS-DESCFILTER-CHANGED before 1220/1230 set them (they are reset to space at line 500; 'Y' is set only at lines 1136/1174, which run after 1210). So the intended clearing of selections on a filter change never happens, and a 'D' typed together with a new filter can delete a different type than the one the user saw. Preserve for parity or fix?"
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Suspected defect: line 991 reads WS-TYPEFILTER-CHANGED / WS-DESCFILTER-CHANGED before 1220/1230 set them (they are reset to space at line 500; 'Y' is set only at lines 1136/1174, which run after 1210). So the intended clearing of selections on a filter change never happens, and a 'D' typed together with a new filter can delete a different type than the one the user saw. Preserve for parity or fix?",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-010",
@@ -580,9 +589,10 @@
         "WS-BAD-SELECTION-ACTION",
         "WS-RETURN-MSG"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Lowercase 'd'/'u' are rejected as invalid. Confirm the target should not fold case."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Lowercase 'd'/'u' are rejected as invalid. Confirm the target should not fold case.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-011",
@@ -648,9 +658,10 @@
         "WS-EDIT-ALPHANUM-ONLY",
         "WS-RETURN-MSG"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "(1) Punctuation (for example '-', '/', '.', '&') is rejected, so an existing description containing punctuation cannot be edited. Is that the intended business rule? (2) A change in letter case only is reported as 'no change', yet it is still saved if the user presses PF10 (BR-COTRTLIC-016). (3) The 'letters/digits/spaces only' test treats the converted text as valid when its trimmed length is 0. The target must reproduce that all-spaces -> valid outcome explicitly."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "(1) Punctuation (for example '-', '/', '.', '&') is rejected, so an existing description containing punctuation cannot be edited. Is that the intended business rule? (2) A change in letter case only is reported as 'no change', yet it is still saved if the user presses PF10 (BR-COTRTLIC-016). (3) The 'letters/digits/spaces only' test treats the converted text as valid when its trimmed length is 0. The target must reproduce that all-spaces -> valid outcome explicitly.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-012",
@@ -709,9 +720,10 @@
         "WS-INFO-MSG",
         "WS-CA-FIRST-TR-CODE"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": null
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": null,
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-013",
@@ -789,9 +801,10 @@
         "CARDDEMO-COMMAREA",
         "WS-THIS-PROGCOMMAREA"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "(1) After a successful delete, the common area (user id, user type, customer/account context) is wiped (line 827). A later PF3 reaches the admin menu with a blank user id. Intended? (2) The deleted row stays on screen until the next Enter. (3) The 'delete succeeded' state and 'delete not requested' state share the same value (lines 412/414), so success is recognised only because the delete routine explicitly sets it."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "(1) After a successful delete, the common area (user id, user type, customer/account context) is wiped (line 827). A later PF3 reaches the admin menu with a blank user id. Intended? (2) The deleted row stays on screen until the next Enter. (3) The 'delete succeeded' state and 'delete not requested' state share the same value (lines 412/414), so success is recognised only because the delete routine explicitly sets it.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-014",
@@ -843,9 +856,10 @@
         "WS-DB2-CURRENT-ACTION",
         "WS-RETURN-MSG"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "(1) Only code -532 gets the child-record message. Confirm with the DBA which codes a referential-integrity violation raises, and map the PostgreSQL equivalent (foreign-key violation). (2) No explicit rollback is issued after a failed delete. Confirm the target's transaction boundary. (3) The message is cut to 75 characters, so most of the database's own text is lost."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "(1) Only code -532 gets the child-record message. Confirm with the DBA which codes a referential-integrity violation raises, and map the PostgreSQL equivalent (foreign-key violation). (2) No explicit rollback is issued after a failed delete. Confirm the target's transaction boundary. (3) The message is cut to 75 characters, so most of the database's own text is lost.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-015",
@@ -905,9 +919,10 @@
         "WS-ARRAY-DESCRIPTION-FLGS",
         "WS-INFO-MSG"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": null
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": null,
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-016",
@@ -975,9 +990,10 @@
         "WS-UPDATE-STATUS",
         "TR_DESCRIPTION"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Suspected defects: (1) the stored length is always 50 (line 1844 takes the length of the 50-byte field, not of the trimmed text), so descriptions are saved with trailing spaces. The list compares case- and trim-insensitively, but other readers of TR_DESCRIPTION may not. (2) An update with no change is still executed and committed. Preserve both for parity?"
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Suspected defects: (1) the stored length is always 50 (line 1844 takes the length of the 50-byte field, not of the trimmed text), so descriptions are saved with trailing spaces. The list compares case- and trim-insensitively, but other readers of TR_DESCRIPTION may not. (2) An update with no change is still executed and committed. Preserve both for parity?",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-017",
@@ -1012,9 +1028,10 @@
         "WS-DB2-CURRENT-ACTION",
         "WS-RETURN-MSG"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Positive SQL warnings other than +100 leave the update uncommitted, with no message (no WHEN branch at lines 1854-1889). Intended? Also confirm the PostgreSQL equivalents for the deadlock (-911) path."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Positive SQL warnings other than +100 leave the update uncommitted, with no message (no WHEN branch at lines 1854-1889). Intended? Also confirm the PostgreSQL equivalents for the deadlock (-911) path.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-018",
@@ -1085,9 +1102,10 @@
         "WS-DELETES-REQUESTED",
         "WS-UPDATES-REQUESTED"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Suspected defect (confirmation bypass): a delete can be executed without its confirmation step. Reproduce for parity, or require the pending action to match the current action code before PF10 executes?"
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Suspected defect (confirmation bypass): a delete can be executed without its confirmation step. Reproduce for parity, or require the pending action to match the current action code before PF10 executes?",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-019",
@@ -1149,9 +1167,10 @@
         "WS-RETURN-MSG",
         "WS-INFO-MSG"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "When a page has fewer than 7 rows, the saved 'last key' becomes blank (line 1697 copies the host variable cleared at line 1624). It is not used, because no next page exists. Confirm the target need not reproduce that value."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "When a page has fewer than 7 rows, the saved 'last key' becomes blank (line 1697 copies the host variable cleared at line 1624). It is not used, because no next page exists. Confirm the target need not reproduce that value.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-020",
@@ -1219,9 +1238,10 @@
         "SQLCODE",
         "WS-RETURN-MSG"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Suspected defects: (1) the end-of-data case on the backward read has no branch of its own (only 0 and OTHER at lines 1762/1777), so a short previous page is reported as a database error. (2) PF7 combined with a filter change subtracts 1 from a page number of 0 in an unsigned one-digit counter (line 784). (3) A failed cursor open (line 1997) is not checked before fetching. Preserve for parity?"
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Suspected defects: (1) the end-of-data case on the backward read has no branch of its own (only 0 and OTHER at lines 1762/1777), so a short previous page is reported as a database error. (2) PF7 combined with a filter change subtracts 1 from a page number of 0 in an unsigned one-digit counter (line 784). (3) A failed cursor open (line 1997) is not checked before fetching. Preserve for parity?",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-021",
@@ -1270,9 +1290,10 @@
         "WS-CA-SCREEN-NUM",
         "PAGENOO"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Suspected defect: an ADD that overflows, with no size-error check (line 770). The result that an overflowing ADD leaves behind should be confirmed on the mainframe compiler before parity tests pin it. The limit is also a hardcoded capacity (configuration candidate). Preserve the wrap for parity, or widen the counter (the screen field holds 3 characters)?"
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Suspected defect: an ADD that overflows, with no size-error check (line 770). The result that an overflowing ADD leaves behind should be confirmed on the mainframe compiler before parity tests pin it. The limit is also a hardcoded capacity (configuration candidate). Preserve the wrap for parity, or widen the counter (the screen field holds 3 characters)?",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-022",
@@ -1343,9 +1364,10 @@
         "WS-ROW-NUMBER",
         "WS-RETURN-MSG"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": null
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": null,
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-023",
@@ -1402,9 +1424,10 @@
         "TITLE02O",
         "PAGENOO"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "The date is shown with a 2-digit year (display only; not used in any comparison). Keep MM/DD/YY in the target?"
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "The date is shown with a 2-digit year (display only; not used in any comparison). Keep MM/DD/YY in the target?",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-024",
@@ -1452,9 +1475,10 @@
         "INFOMSGO",
         "ERRMSGO"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Message precedence is a mix of first-wins (set only when no message exists) and last-wins (unconditional set or move). Parity tests should pin the exact text for each combined-error case."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Message precedence is a mix of first-wins (set only when no message exists) and last-wins (unconditional set or move). Parity tests should pin the exact text for each combined-error case.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-025",
@@ -1494,14 +1518,15 @@
         "WS-LONG-MSG",
         "SQLCODE"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "The code comment marks SEND-LONG-TEXT as 'primarily for debugging and should not be used in regular course', yet it is the production path for a database outage. Confirm the target behaviour (error screen vs. ending the session)."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "The code comment marks SEND-LONG-TEXT as 'primarily for debugging and should not be used in regular course', yet it is the production path for a database outage. Confirm the target behaviour (error screen vs. ending the session).",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-026",
       "title": "Format of database error messages",
-      "statement": "Database errors are reported as the action text, then ' SQLCODE:', then the code as a signed number of up to 4 digits in a 5-character field, then a space and the database's formatted message text. The result is cut to the 75-character error line. It is only written when no earlier message exists in the interaction. The action texts are: 'C-TR-TYPE-FORWARD Open'; 'C-TR-TYPE-FORWARD fetch' (fetch of the extra look-ahead row); 'C-TR-TYPE-FORWARD close', used for both a failed fetch of a page row and a failed close; 'Error on fetch Cursor C-TR-TYPE-BACKWARD'; 'C-TR-TYPE-BACKWARD Open'/'close'; 'Error reading TRANSACTION_TYPE table '; and the update and delete texts in BR-COTRTLIC-014/017. The list screen is still sent after a list-read error.",
+      "statement": "Database errors are reported as the action text, then ' SQLCODE:', then the code as a signed number of up to 4 digits in a 5-character field, then a space and the database's formatted message text. The result is cut to the 75-character error line. It is only written when no earlier message exists in the interaction, except the startup connectivity check (BR-COTRTLIC-025), which always formats and shows its message. The action texts are: 'C-TR-TYPE-FORWARD Open'; 'C-TR-TYPE-FORWARD fetch' (fetch of the extra look-ahead row); 'C-TR-TYPE-FORWARD close', used for both a failed fetch of a page row and a failed close; 'Error on fetch Cursor C-TR-TYPE-BACKWARD'; 'C-TR-TYPE-BACKWARD Open'/'close'; 'Error reading TRANSACTION_TYPE table '; and the update and delete texts in BR-COTRTLIC-014/017. The list screen is still sent after a list-read error.",
       "kind": "reporting",
       "source": [
         {
@@ -1575,9 +1600,10 @@
         "WS-LONG-MSG",
         "WS-RETURN-MSG"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "(1) The Db2 work fields are inside WS-MISC-STORAGE (INCLUDE at line 304), which is reset at the start of every interaction (line 500). That reset turns the message-area length passed to the formatting routine from its declared 720 into 0, and blanks the 'DSNTIAC CD' prefix. The formatted database text may therefore be empty or replaced by a return-code note; behaviour must be observed on the mainframe. (2) A failed fetch of a page row is labelled 'close' (line 1712). A failed look-ahead fetch does not set the database-error flag (lines 1681-1691). (3) WS-LONG-MSG is filled by STRING without being cleared first; it is only blank because of the reset at line 500."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "(1) The Db2 work fields are inside WS-MISC-STORAGE (INCLUDE at line 304), which is reset at the start of every interaction (line 500). That reset turns the message-area length passed to the formatting routine from its declared 720 into 0, and blanks the 'DSNTIAC CD' prefix. The formatted database text may therefore be empty or replaced by a return-code note; behaviour must be observed on the mainframe. (2) A failed fetch of a page row is labelled 'close' (line 1712). A failed look-ahead fetch does not set the database-error flag (lines 1681-1691). (3) WS-LONG-MSG is filled by STRING without being cleared first; it is only blank because of the reset at line 500.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-027",
@@ -1633,9 +1659,10 @@
         "CCARD-ERROR-MSG",
         "CCARD-NEXT-PROG"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": null
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": null,
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-028",
@@ -1683,9 +1710,10 @@
         "FLG-PROTECT-SELECT-ROWS",
         "WS-ACTIONS-REQUESTED"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Several fields can request the cursor in one screen (for example a red action field and a filter in error). Which one wins is decided by the terminal map, not by this program. Parity tests must pin the expected position."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Several fields can request the cursor in one screen (for example a red action field and a filter in error). Which one wins is decided by the terminal map, not by this program. Parity tests must pin the expected position.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-029",
@@ -1745,9 +1773,10 @@
         "EACH-ROWI",
         "EACH-ROWO"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Configuration candidate: should the page size be configurable in the target, and should the unused 8th map row be dropped?"
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Configuration candidate: should the page size be configurable in the target, and should the unused 8th map row be dropped?",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-030",
@@ -1779,9 +1808,10 @@
         "LIT-UPDATE-FLAG",
         "WS-EDIT-SELECT"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Configuration candidate: keep the codes fixed or make them configurable/localisable?"
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Configuration candidate: keep the codes fixed or make them configurable/localisable?",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-031",
@@ -1809,9 +1839,10 @@
         "LIT-ADDTMAPSET",
         "LIT-ADDTMAP"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Configuration candidate: the target navigation map should own these routes. LIT-ADMINMAPSET is declared but never used."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Configuration candidate: the target navigation map should own these routes. LIT-ADMINMAPSET is declared but never used.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-032",
@@ -1859,9 +1890,10 @@
       "data_items": [
         "LIT-TRANTYPE-TABLE"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Configuration candidate: the schema qualifier should come from configuration in the target."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Configuration candidate: the schema qualifier should come from configuration in the target.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-033",
@@ -1895,9 +1927,10 @@
         "WS-EDIT-ALPHANUM-LENGTH",
         "WS-EDIT-VARIABLE-NAME"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Configuration candidate: is the allowed character set a business rule or a demo simplification? The database column accepts any characters."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Configuration candidate: is the allowed character set a business rule or a demo simplification? The database column accepts any characters.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COTRTLIC-034",
@@ -1952,9 +1985,10 @@
         "WS-INFO-MSG",
         "WS-RETURN-MSG"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Configuration candidate: move the texts into a message catalog. Parity tests need the exact strings, including the missing space in 'deleted.Hit'."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Configuration candidate: move the texts into a message catalog. Parity tests need the exact strings, including the missing space in 'deleted.Hit'.",
+      "approved_at": "2026-12-18T16:19:17Z"
     }
   ]
 }

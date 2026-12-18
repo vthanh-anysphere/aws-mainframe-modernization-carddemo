@@ -49,9 +49,10 @@
         "WS-CICS-RESP1-CD",
         "WS-CICS-RESP2-CD"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": null
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": null,
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-CODATE01-002",
@@ -86,9 +87,10 @@
         "MQ-ERROR-PARA",
         "MQ-APPL-RETURN-MESSAGE"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Suspected defect: line 151 moves WS-CICS-RESP2-CD to itself, so WS-CICS-RESP2-CD-D keeps its initial zero and the secondary response code is never reported. The response code is also shown unsigned (sign lost on the move to PIC 9(08)). Should the new system reproduce the always-zero secondary code?"
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Suspected defect: line 151 moves WS-CICS-RESP2-CD to itself, so WS-CICS-RESP2-CD-D keeps its initial zero and the secondary response code is never reported. The response code is also shown unsigned (sign lost on the move to PIC 9(08)). Should the new system reproduce the always-zero secondary code?",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-CODATE01-003",
@@ -146,14 +148,15 @@
         "MQ-QUEUE-REPLY",
         "SAVE-REPLY2Q"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Configuration candidate: the reply queue name 'CARD.DEMO.REPLY.DATE' is hardcoded. Is ignoring the requester's reply-to queue intended? The legacy README (app/app-vsam-mq/README.md lines 50-55, 68-73) names 'CARDDEMO.REQUEST.QUEUE' and 'CARDDEMO.RESPONSE.QUEUE', which do not match the code; the code is what runs."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Configuration candidate: the reply queue name 'CARD.DEMO.REPLY.DATE' is hardcoded. Is ignoring the requester's reply-to queue intended? The legacy README (app/app-vsam-mq/README.md lines 50-55, 68-73) names 'CARDDEMO.REQUEST.QUEUE' and 'CARDDEMO.RESPONSE.QUEUE', which do not match the code; the code is what runs.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-CODATE01-004",
       "title": "Errors are reported on the fixed queue CARD.DEMO.ERROR",
-      "statement": "All error records produced by the service (trigger-read failure, queue open/read/write failures, error-queue close failure) are written to the queue named 'CARD.DEMO.ERROR', which is hardcoded in the program. The error queue is opened first, before the trigger data is read.",
+      "statement": "Error records for these failures go to the hardcoded queue 'CARD.DEMO.ERROR': reading the trigger, opening the request or reply queue, reading a request, writing a reply, and closing the error queue. If opening the error queue fails, or a write to it fails, the error is only displayed. If closing the request or reply queue fails, nothing is reported. The error queue is opened first, before the trigger data is read.",
       "kind": "routing",
       "source": [
         {
@@ -185,9 +188,10 @@
         "ERROR-QUEUE-NAME",
         "ERROR-QUEUE-HANDLE"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Configuration candidate: the error queue name 'CARD.DEMO.ERROR' is hardcoded."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Configuration candidate: the error queue name 'CARD.DEMO.ERROR' is hardcoded.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-CODATE01-005",
@@ -250,9 +254,10 @@
         "WS-ERR-QUEUE-STS",
         "MQ-ERR-DISPLAY"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "No explicit queue-manager connect is issued: opens use QMGR-HANDLE-CONN and get/put/close use MQ-HCONN, two different fields both initialised to 0 and never set. Confirm the CICS-MQ adapter connection is what makes this work. The open-flag naming is crossed: a successful request-queue open sets REPLY-QUEUE-OPEN (line 194) and a reply-queue open sets RESP-QUEUE-OPEN (line 228); termination uses them consistently (BR-CODATE01-016)."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "No explicit queue-manager connect is issued: opens use QMGR-HANDLE-CONN and get/put/close use MQ-HCONN, two different fields both initialised to 0 and never set. Confirm the CICS-MQ adapter connection is what makes this work. The open-flag naming is crossed: a successful request-queue open sets REPLY-QUEUE-OPEN (line 194) and a reply-queue open sets RESP-QUEUE-OPEN (line 228); termination uses them consistently (BR-CODATE01-016).",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-CODATE01-006",
@@ -311,9 +316,10 @@
         "MQGMO-OPTIONS",
         "MQPMO-OPTIONS"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "The end-of-run outcome of any work not yet committed by an explicit SYNCPOINT (only possible on the error paths, BR-CODATE01-008, BR-CODATE01-013, BR-CODATE01-015) is left to CICS task-end processing; the SME should confirm the intended outcome. The 'no more messages' test checks only the reason code MQRC-NO-MSG-AVAILABLE, regardless of the completion code."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "The end-of-run outcome of any work not yet committed by an explicit SYNCPOINT (only possible on the error paths, BR-CODATE01-008, BR-CODATE01-013, BR-CODATE01-015) is left to CICS task-end processing; the SME should confirm the intended outcome. The 'no more messages' test checks only the reason code MQRC-NO-MSG-AVAILABLE, regardless of the completion code.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-CODATE01-007",
@@ -338,9 +344,10 @@
         "MQGMO-WAITINTERVAL",
         "MQGMO-OPTIONS"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Configuration candidate: the 5,000 ms wait interval is hardcoded."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Configuration candidate: the 5,000 ms wait interval is hardcoded.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-CODATE01-008",
@@ -364,9 +371,10 @@
         "MQ-APPL-RETURN-MESSAGE",
         "INPUT-QUEUE-NAME"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Any non-OK completion other than the no-message reason is treated as fatal, including warnings (for example a request longer than the 1,000-byte buffer). Confirm this is intended."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Any non-OK completion other than the no-message reason is treated as fatal, including warnings (for example a request longer than the 1,000-byte buffer). Confirm this is intended.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-CODATE01-009",
@@ -412,9 +420,10 @@
         "WS-FUNC",
         "WS-KEY"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Spec conflict: the legacy README (app/app-vsam-mq/README.md lines 99-104) describes a date request with REQUEST-TYPE 'DATE' and an 8-byte REQUEST-ID; the code ignores the request content entirely. Also unused: the account-file name literal 'ACCTDAT' (lines 114-120) and the key work area are leftovers in this program. Should the new service validate the request type?"
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Spec conflict: the legacy README (app/app-vsam-mq/README.md lines 99-104) describes a date request with REQUEST-TYPE 'DATE' and an 8-byte REQUEST-ID; the code ignores the request content entirely. Also unused: the account-file name literal 'ACCTDAT' (lines 114-120) and the key work area are leftovers in this program. Should the new service validate the request type?",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-CODATE01-010",
@@ -441,9 +450,10 @@
         "WS-MMDDYYYY",
         "WS-TIME"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Which clock/time zone is the business time (CICS region local time)? The time separator is the CICS default (TIMESEP with no argument); the SME should confirm the expected character so the new system can reproduce it. Date order is month-day-year."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Which clock/time zone is the business time (CICS region local time)? The time separator is the CICS default (TIMESEP with no argument); the SME should confirm the expected character so the new system can reproduce it. Date order is month-day-year.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-CODATE01-011",
@@ -481,9 +491,10 @@
         "WS-MMDDYYYY",
         "WS-TIME"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Spec conflict: the legacy README (app/app-vsam-mq/README.md lines 106-112) describes the date response as RESPONSE-TYPE 'DATE' + RESPONSE-ID (8) + SYSTEM-DATE (10); the code sends the labelled 46-character text with the time and no response type or id. The code is what runs."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Spec conflict: the legacy README (app/app-vsam-mq/README.md lines 106-112) describes the date response as RESPONSE-TYPE 'DATE' + RESPONSE-ID (8) + SYSTEM-DATE (10); the code sends the labelled 46-character text with the time and no response type or id. The code is what runs.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-CODATE01-012",
@@ -527,9 +538,10 @@
         "MQ-BUFFER-LENGTH",
         "MQPMO-OPTIONS"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "The reply reuses the request's message id as its own message id and copies the request's correlation id (not its message id) into the correlation id; requesters that match replies on correlation id = request message id would not match. The rest of the descriptor is inherited from the request. Confirm the correlation contract the requesters rely on."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "The reply reuses the request's message id as its own message id and copies the request's correlation id (not its message id) into the correlation id; requesters that match replies on correlation id = request message id would not match. The rest of the descriptor is inherited from the request. Confirm the correlation contract the requesters rely on.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-CODATE01-013",
@@ -551,9 +563,10 @@
         "MQ-APPL-QUEUE-NAME",
         "REPLY-QUEUE-NAME"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "The failed request was read under the unit of work and not explicitly committed or backed out before the run ends; confirm whether it should be re-delivered."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "The failed request was read under the unit of work and not explicitly committed or backed out before the run ends; confirm whether it should be re-delivered.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-CODATE01-014",
@@ -597,9 +610,10 @@
         "MQ-BUFFER-LENGTH",
         "MQ-DATA-LENGTH"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Configuration candidate: the 1,000-byte buffer and message length are hardcoded. A request longer than 1,000 bytes ends the run via BR-CODATE01-008 if the read reports it as not OK."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Configuration candidate: the 1,000-byte buffer and message length are hardcoded. A request longer than 1,000 bytes ends the run via BR-CODATE01-008 if the read reports it as not OK.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-CODATE01-015",
@@ -637,9 +651,10 @@
         "MQMD-MSGID",
         "MQMD-CORRELID"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Suspected defect: completion and reason codes (signed 9-digit binary) are stored in 2- and 5-digit unsigned fields, keeping only low-order digits and dropping signs. Error messages inherit stale message/correlation ids. The error record is written under the unit of work and the run then ends without an explicit commit; confirm it is meant to be delivered (CICS task-end processing decides)."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Suspected defect: completion and reason codes (signed 9-digit binary) are stored in 2- and 5-digit unsigned fields, keeping only low-order digits and dropping signs. Error messages inherit stale message/correlation ids. The error record is written under the unit of work and the run then ends without an explicit commit; confirm it is meant to be delivered (CICS task-end processing decides).",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-CODATE01-016",
@@ -688,9 +703,10 @@
         "MQ-APPL-QUEUE-NAME",
         "MQ-APPL-RETURN-MESSAGE"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Suspected defects: (a) a close failure re-performs 8000-TERMINATION recursively while the open flags are still set, which can loop; (b) the reply-queue close failure records the request queue name (line 496); (c) request/reply close failures are never reported; (d) the error-queue close failure is reported on the queue that failed to close. Business decision needed on the intended shutdown error handling."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Suspected defects: (a) a close failure re-performs 8000-TERMINATION recursively while the open flags are still set, which can loop; (b) the reply-queue close failure records the request queue name (line 496); (c) request/reply close failures are never reported; (d) the error-queue close failure is reported on the queue that failed to close. Business decision needed on the intended shutdown error handling.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-CODATE01-017",
@@ -714,9 +730,10 @@
       "data_items": [
         "MQ-MSG-COUNT"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Suspected defect: MQ-MSG-COUNT (PIC 9(09)) has no VALUE clause, so the ADD works on undefined storage (possible data exception) and the result is never used. Should the new system drop it, or keep a count (for example in logs)?"
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Suspected defect: MQ-MSG-COUNT (PIC 9(09)) has no VALUE clause, so the ADD works on undefined storage (possible data exception) and the result is never used. Should the new system drop it, or keep a count (for example in logs)?",
+      "approved_at": "2026-12-18T16:19:17Z"
     }
   ]
 }

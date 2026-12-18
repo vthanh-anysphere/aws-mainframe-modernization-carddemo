@@ -34,10 +34,45 @@
     "poc": {
       "phases": {
         "3-rules": {
-          "status": "awaiting-approval",
-          "at": "2026-12-18T16:14:48.779Z",
+          "status": "approved",
+          "at": "2026-12-18T16:19:20.065Z",
           "runtime": "ide",
-          "outputs_hash": "8d7881beaf4a1110"
+          "outputs_hash": "9caa6e93476bc989",
+          "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+          "note": "Round 6 delegated SME decision: 137 rules approved after rule-auditor pass (9 statements fixed, 5 SQLCA open questions added)",
+          "approved_at": "2026-12-18T16:19:20.506Z",
+          "delegated_by": "Vinny Thanh, repo owner",
+          "approved_via": "delegate key 69ea41e7645422f6 (agent session: CURSOR_AGENT)",
+          "signature": {
+            "alg": "ed25519",
+            "key": "69ea41e7645422f6",
+            "value": "ARTDLO3YxJpfeHuCKrmRp0csjScrLCXqfhbwxZfQf40YiUZtyy0cu2XlRkjCtfDJBwsVKRodwoJjuL8z4A4-CQ"
+          }
+        },
+        "4-data": {
+          "status": "approved",
+          "at": "2026-12-18T16:19:27.055Z",
+          "runtime": "ide",
+          "outputs_hash": "9e3a30bfe037afb1",
+          "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+          "note": "Round 6 delegated data-owner decision (poc)",
+          "approved_at": "2026-12-18T16:19:27.379Z",
+          "delegated_by": "Vinny Thanh, repo owner",
+          "approved_via": "delegate key 69ea41e7645422f6 (agent session: CURSOR_AGENT)",
+          "upstream": {
+            "3-rules": "9caa6e93476bc989"
+          },
+          "signature": {
+            "alg": "ed25519",
+            "key": "69ea41e7645422f6",
+            "value": "B4VXm7Mup62bUOJ8wxw4O07UiXUH1ucRwiXL6oCFobIduvLZw7wVnKLon5A7xBbCquAcVA4G4GnBvLDuIJymDw"
+          }
+        },
+        "5-harness": {
+          "status": "passed",
+          "at": "2026-12-18T16:19:30.515Z",
+          "runtime": "ide",
+          "outputs_hash": "16733aebd975d545"
         }
       },
       "definition": {
@@ -60,9 +95,20 @@
     "shared": {
       "phases": {
         "4-data": {
-          "status": "in-progress",
-          "at": "2026-12-18T16:10:40.127Z",
-          "runtime": "ide"
+          "status": "approved",
+          "at": "2026-12-18T16:19:24.821Z",
+          "runtime": "ide",
+          "outputs_hash": "e3bb193062c1167b",
+          "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+          "note": "Round 6 delegated data-owner decision (shared)",
+          "approved_at": "2026-12-18T16:19:25.133Z",
+          "delegated_by": "Vinny Thanh, repo owner",
+          "approved_via": "delegate key 69ea41e7645422f6 (agent session: CURSOR_AGENT)",
+          "signature": {
+            "alg": "ed25519",
+            "key": "69ea41e7645422f6",
+            "value": "4cRxKvmP6G-zlrV3lln_eDc_gNHMXCa9LZadK-lQs-oUn3t0S8jbz7-RyXQQTrFJl6rYEanNBiCf4LQjTKVYDA"
+          }
         }
       },
       "definition": {

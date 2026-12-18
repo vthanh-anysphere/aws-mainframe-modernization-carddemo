@@ -9,17 +9,57 @@
       "statement": "Each maintenance request is one fixed-length 53-byte record of the input file (DD INPFILE): position 1 is the action code, positions 2-3 are the 2-character transaction type code, and positions 4-53 are the 50-character description. Each record is copied into a working copy of the same 53-byte layout before it is examined, and all later decisions and database statements use that working copy.",
       "kind": "derivation",
       "source": [
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 31, "end_line": 34, "paragraph": "FILE-CONTROL"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 39, "end_line": 46, "paragraph": "FILE SECTION (FD TR-RECORD)"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 71, "end_line": 77, "paragraph": "WORKING-STORAGE (WS-INPUT-REC)"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 101, "end_line": 101, "paragraph": "1002-READ-RECORDS"},
-        {"file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl", "start_line": 8, "end_line": 18, "paragraph": "job comments"},
-        {"file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl", "start_line": 27, "end_line": 27, "paragraph": "STEP1 INPFILE DD"}
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 31,
+          "end_line": 34,
+          "paragraph": "FILE-CONTROL"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 39,
+          "end_line": 46,
+          "paragraph": "FILE SECTION (FD TR-RECORD)"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 71,
+          "end_line": 77,
+          "paragraph": "WORKING-STORAGE (WS-INPUT-REC)"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 101,
+          "end_line": 101,
+          "paragraph": "1002-READ-RECORDS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl",
+          "start_line": 8,
+          "end_line": 18,
+          "paragraph": "job comments"
+        },
+        {
+          "file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl",
+          "start_line": 27,
+          "end_line": 27,
+          "paragraph": "STEP1 INPFILE DD"
+        }
       ],
-      "data_items": ["WS-INPUT-VARS", "INPUT-TYPE", "INPUT-TR-NUMBER", "INPUT-TR-DESC", "WS-INPUT-REC", "INPUT-REC-TYPE", "INPUT-REC-NUMBER", "INPUT-REC-DESC"],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "The INPFILE DD (MNTTRDB2.jcl line 27) gives no DCB, so the record length comes from the dataset label; the program declares fixed 53-byte records (RECORDING MODE F, lines 39-46). What is the catalogued LRECL of the real input dataset, and how should a modern loader treat lines longer or shorter than 53 bytes?"
+      "data_items": [
+        "WS-INPUT-VARS",
+        "INPUT-TYPE",
+        "INPUT-TR-NUMBER",
+        "INPUT-TR-DESC",
+        "WS-INPUT-REC",
+        "INPUT-REC-TYPE",
+        "INPUT-REC-NUMBER",
+        "INPUT-REC-DESC"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "The INPFILE DD (MNTTRDB2.jcl line 27) gives no DCB, so the record length comes from the dataset label; the program declares fixed 53-byte records (RECORDING MODE F, lines 39-46). What is the catalogued LRECL of the real input dataset, and how should a modern loader treat lines longer or shorter than 53 bytes?",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COBTUPDT-002",
@@ -27,14 +67,32 @@
       "statement": "The action code in position 1 decides what is done with the record: 'A' adds a transaction type (prints 'ADDING RECORD' then performs the insert), 'U' updates its description (prints 'UPDATING RECORD' then performs the update), 'D' deletes it (prints 'DELETING RECORD' then performs the delete), and '*' marks a comment line. Only these four exact characters are recognised; the comparison is case-sensitive, so lowercase 'a', 'u' or 'd' are not accepted. Records are applied one at a time in file order, so later records see the effect of earlier ones in the same run.",
       "kind": "routing",
       "source": [
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 109, "end_line": 120, "paragraph": "1003-TREAT-RECORD"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 129, "end_line": 130, "paragraph": "1003-TREAT-RECORD"},
-        {"file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl", "start_line": 11, "end_line": 14, "paragraph": "job comments"}
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 109,
+          "end_line": 120,
+          "paragraph": "1003-TREAT-RECORD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 129,
+          "end_line": 130,
+          "paragraph": "1003-TREAT-RECORD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl",
+          "start_line": 11,
+          "end_line": 14,
+          "paragraph": "job comments"
+        }
       ],
-      "data_items": ["INPUT-REC-TYPE"],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": null
+      "data_items": [
+        "INPUT-REC-TYPE"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": null,
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COBTUPDT-003",
@@ -42,13 +100,26 @@
       "statement": "A record whose position 1 is '*' is not applied to the database: the program prints 'IGNORING COMMENTED LINE' and moves on to the next record. It does not change the return code. The record is still echoed first as a 'PROCESSING   ' line (see BR-COBTUPDT-015).",
       "kind": "routing",
       "source": [
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 120, "end_line": 121, "paragraph": "1003-TREAT-RECORD"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 104, "end_line": 106, "paragraph": "1002-READ-RECORDS"}
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 120,
+          "end_line": 121,
+          "paragraph": "1003-TREAT-RECORD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 104,
+          "end_line": 106,
+          "paragraph": "1002-READ-RECORDS"
+        }
       ],
-      "data_items": ["INPUT-REC-TYPE"],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": null
+      "data_items": [
+        "INPUT-REC-TYPE"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": null,
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COBTUPDT-004",
@@ -56,14 +127,34 @@
       "statement": "Any record whose position 1 is not 'A', 'U', 'D' or '*' (including a blank, a lowercase letter or any other character) is rejected: no database statement is run, the message 'ERROR: TYPE NOT VALID' is written into the 80-character message area and printed, and the job return code is set to 4. The program does not stop; it reads and processes the next record.",
       "kind": "validation",
       "source": [
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 122, "end_line": 128, "paragraph": "1003-TREAT-RECORD"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 230, "end_line": 233, "paragraph": "9999-ABEND"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 93, "end_line": 96, "paragraph": "1001-READ-NEXT-RECORDS"}
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 122,
+          "end_line": 128,
+          "paragraph": "1003-TREAT-RECORD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 230,
+          "end_line": 233,
+          "paragraph": "9999-ABEND"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 93,
+          "end_line": 96,
+          "paragraph": "1001-READ-NEXT-RECORDS"
+        }
       ],
-      "data_items": ["INPUT-REC-TYPE", "WS-RETURN-MSG", "RETURN-CODE"],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "The message text is written over the shared message area without clearing it first, so the printed line can carry leftovers of an earlier, longer message (see BR-COBTUPDT-011). Is a wholly blank line (all 53 bytes spaces) meant to be an error with return code 4, or should blank lines be skipped like comments?"
+      "data_items": [
+        "INPUT-REC-TYPE",
+        "WS-RETURN-MSG",
+        "RETURN-CODE"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "The message text is written over the shared message area without clearing it first, so the printed line can carry leftovers of an earlier, longer message (see BR-COBTUPDT-011). Is a wholly blank line (all 53 bytes spaces) meant to be an error with return code 4, or should blank lines be skipped like comments?",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COBTUPDT-005",
@@ -71,15 +162,39 @@
       "statement": "The program applies no edits to the 2-character type code (positions 2-3) or the 50-character description (positions 4-53): it does not check that the type code is numeric or non-blank, nor that the description is non-blank. Whatever bytes are present are passed to the database as-is. The job comments say the type code is a 'NUMERIC VALUE', but nothing enforces that; only the table definition (type code CHAR(2) NOT NULL primary key, description VARCHAR(50) NOT NULL) constrains the values.",
       "kind": "validation",
       "source": [
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 109, "end_line": 119, "paragraph": "1003-TREAT-RECORD"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 137, "end_line": 148, "paragraph": "10031-INSERT-DB"},
-        {"file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl", "start_line": 16, "end_line": 18, "paragraph": "job comments"},
-        {"file": "app/app-transaction-type-db2/ddl/TRNTYPE.ddl", "start_line": 1, "end_line": 4, "paragraph": "CREATE TABLE TRANSACTION_TYPE"}
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 109,
+          "end_line": 119,
+          "paragraph": "1003-TREAT-RECORD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 137,
+          "end_line": 148,
+          "paragraph": "10031-INSERT-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl",
+          "start_line": 16,
+          "end_line": 18,
+          "paragraph": "job comments"
+        },
+        {
+          "file": "app/app-transaction-type-db2/ddl/TRNTYPE.ddl",
+          "start_line": 1,
+          "end_line": 4,
+          "paragraph": "CREATE TABLE TRANSACTION_TYPE"
+        }
       ],
-      "data_items": ["INPUT-REC-NUMBER", "INPUT-REC-DESC"],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Code and job documentation disagree: the JCL comment (line 16) says columns 2-3 are a numeric value, but the program accepts any two characters, including spaces (a blank type code '  ' or a blank 50-space description can be added). Keep accepting anything (parity) or add the numeric/non-blank edit as an approved change?"
+      "data_items": [
+        "INPUT-REC-NUMBER",
+        "INPUT-REC-DESC"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Code and job documentation disagree: the JCL comment (line 16) says columns 2-3 are a numeric value, but the program accepts any two characters, including spaces (a blank type code '  ' or a blank 50-space description can be added). Keep accepting anything (parity) or add the numeric/non-blank edit as an approved change?",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COBTUPDT-006",
@@ -87,17 +202,53 @@
       "statement": "On add and update the description sent to the database is always the full 50-character field from positions 4-53, including any trailing spaces; it is never trimmed and can never exceed 50 characters, so the table's 50-character variable-length description column is filled from a fixed 50-character value. The variable-length host structure generated for the table (length + text) is included in the program but never used.",
       "kind": "derivation",
       "source": [
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 76, "end_line": 77, "paragraph": "WORKING-STORAGE (INPUT-REC-DESC)"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 145, "end_line": 146, "paragraph": "10031-INSERT-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 173, "end_line": 173, "paragraph": "10032-UPDATE-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 54, "end_line": 54, "paragraph": "WORKING-STORAGE (INCLUDE DCLTRTYP)"},
-        {"file": "app/app-transaction-type-db2/dcl/DCLTRTYP.dcl", "start_line": 35, "end_line": 46, "paragraph": "DCLTRANSACTION-TYPE"},
-        {"file": "app/app-transaction-type-db2/ddl/TRNTYPE.ddl", "start_line": 3, "end_line": 3, "paragraph": "CREATE TABLE TRANSACTION_TYPE"}
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 76,
+          "end_line": 77,
+          "paragraph": "WORKING-STORAGE (INPUT-REC-DESC)"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 145,
+          "end_line": 146,
+          "paragraph": "10031-INSERT-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 173,
+          "end_line": 173,
+          "paragraph": "10032-UPDATE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 54,
+          "end_line": 54,
+          "paragraph": "WORKING-STORAGE (INCLUDE DCLTRTYP)"
+        },
+        {
+          "file": "app/app-transaction-type-db2/dcl/DCLTRTYP.dcl",
+          "start_line": 35,
+          "end_line": 46,
+          "paragraph": "DCLTRANSACTION-TYPE"
+        },
+        {
+          "file": "app/app-transaction-type-db2/ddl/TRNTYPE.ddl",
+          "start_line": 3,
+          "end_line": 3,
+          "paragraph": "CREATE TABLE TRANSACTION_TYPE"
+        }
       ],
-      "data_items": ["INPUT-REC-DESC", "TR_DESCRIPTION", "DCL-TR-DESCRIPTION-LEN", "DCL-TR-DESCRIPTION-TEXT"],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Because a fixed 50-character value is bound to a VARCHAR(50) column, the stored description presumably keeps its trailing spaces (stored length 50) rather than being trimmed; this must be confirmed on the legacy database (e.g. LENGTH(TR_DESCRIPTION) after a run). The target must reproduce whichever behaviour is observed, and readers of the table (online list/update programs) may depend on it."
+      "data_items": [
+        "INPUT-REC-DESC",
+        "TR_DESCRIPTION",
+        "DCL-TR-DESCRIPTION-LEN",
+        "DCL-TR-DESCRIPTION-TEXT"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Because a fixed 50-character value is bound to a VARCHAR(50) column, the stored description presumably keeps its trailing spaces (stored length 50) rather than being trimmed; this must be confirmed on the legacy database (e.g. LENGTH(TR_DESCRIPTION) after a run). The target must reproduce whichever behaviour is observed, and readers of the table (online list/update programs) may depend on it.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COBTUPDT-007",
@@ -105,15 +256,45 @@
       "statement": "For an 'A' record the program inserts one row into the transaction-type table with type code = positions 2-3 and description = positions 4-53. If the database reports success (SQLCODE 0) it prints 'RECORD INSERTED SUCCESSFULLY'. If it reports an error (any negative SQLCODE) it prints 'Error accessing: TRANSACTION_TYPE table. SQLCODE:' followed by the edited code (BR-COBTUPDT-010), sets return code 4 and continues with the next record. If it reports any positive SQLCODE (a warning, including +100), nothing is printed and the return code is not changed. Adding a type code that already exists is not checked by the program; it relies on the table's primary key on the type code to refuse it, which leads to the error branch.",
       "kind": "derivation",
       "source": [
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 132, "end_line": 164, "paragraph": "10031-INSERT-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 230, "end_line": 233, "paragraph": "9999-ABEND"},
-        {"file": "app/app-transaction-type-db2/ddl/TRNTYPE.ddl", "start_line": 1, "end_line": 4, "paragraph": "CREATE TABLE TRANSACTION_TYPE"},
-        {"file": "app/app-transaction-type-db2/ddl/XTRNTYPE.ddl", "start_line": 1, "end_line": 5, "paragraph": "CREATE UNIQUE INDEX XTRAN_TYPE"}
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 132,
+          "end_line": 164,
+          "paragraph": "10031-INSERT-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 230,
+          "end_line": 233,
+          "paragraph": "9999-ABEND"
+        },
+        {
+          "file": "app/app-transaction-type-db2/ddl/TRNTYPE.ddl",
+          "start_line": 1,
+          "end_line": 4,
+          "paragraph": "CREATE TABLE TRANSACTION_TYPE"
+        },
+        {
+          "file": "app/app-transaction-type-db2/ddl/XTRNTYPE.ddl",
+          "start_line": 1,
+          "end_line": 5,
+          "paragraph": "CREATE UNIQUE INDEX XTRAN_TYPE"
+        }
       ],
-      "data_items": ["INPUT-REC-NUMBER", "INPUT-REC-DESC", "SQLCODE", "WS-VAR-SQLCODE", "WS-RETURN-MSG", "RETURN-CODE", "TR_TYPE", "TR_DESCRIPTION"],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Insert has no branch for positive SQLCODEs (unlike update/delete it has no +100 branch and there is no catch-all): a positive code produces no result line at all. Is silence on warnings acceptable? Which SQLCODE a duplicate type code produces must be taken from a legacy run, not assumed."
+      "data_items": [
+        "INPUT-REC-NUMBER",
+        "INPUT-REC-DESC",
+        "SQLCODE",
+        "WS-VAR-SQLCODE",
+        "WS-RETURN-MSG",
+        "RETURN-CODE",
+        "TR_TYPE",
+        "TR_DESCRIPTION"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Insert has no branch for positive SQLCODEs (unlike update/delete it has no +100 branch and there is no catch-all): a positive code produces no result line at all. Is silence on warnings acceptable? Which SQLCODE a duplicate type code produces must be taken from a legacy run, not assumed.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COBTUPDT-008",
@@ -121,13 +302,33 @@
       "statement": "For a 'U' record the program sets the description (positions 4-53) of the row whose type code equals positions 2-3. SQLCODE 0 prints 'RECORD UPDATED SUCCESSFULLY'. SQLCODE +100 (no row matched) prints 'No records found.' and sets return code 4. Any negative SQLCODE prints 'Error accessing: TRANSACTION_TYPE table. SQLCODE:' with the edited code and sets return code 4. Any other positive SQLCODE prints nothing and leaves the return code unchanged. In every case processing continues with the next record. The update is applied even when the new description equals the stored one.",
       "kind": "derivation",
       "source": [
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 166, "end_line": 195, "paragraph": "10032-UPDATE-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 230, "end_line": 233, "paragraph": "9999-ABEND"}
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 166,
+          "end_line": 195,
+          "paragraph": "10032-UPDATE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 230,
+          "end_line": 233,
+          "paragraph": "9999-ABEND"
+        }
       ],
-      "data_items": ["INPUT-REC-NUMBER", "INPUT-REC-DESC", "SQLCODE", "WS-VAR-SQLCODE", "WS-RETURN-MSG", "RETURN-CODE", "TR_TYPE", "TR_DESCRIPTION"],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Whether an update that matches a row but changes nothing returns SQLCODE 0 (prints success) must be confirmed from a legacy run. 'No records found.' is written over the shared message area without clearing it and may be printed with leftovers of an earlier message (BR-COBTUPDT-011)."
+      "data_items": [
+        "INPUT-REC-NUMBER",
+        "INPUT-REC-DESC",
+        "SQLCODE",
+        "WS-VAR-SQLCODE",
+        "WS-RETURN-MSG",
+        "RETURN-CODE",
+        "TR_TYPE",
+        "TR_DESCRIPTION"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Whether an update that matches a row but changes nothing returns SQLCODE 0 (prints success) must be confirmed from a legacy run. 'No records found.' is written over the shared message area without clearing it and may be printed with leftovers of an earlier message (BR-COBTUPDT-011).",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COBTUPDT-009",
@@ -135,14 +336,38 @@
       "statement": "For a 'D' record the program deletes the row whose type code equals positions 2-3 (the description in positions 4-53 is ignored). SQLCODE 0 prints 'RECORD DELETED SUCCESSFULLY'. SQLCODE +100 (no row matched) prints 'No records found.' and sets return code 4. Any negative SQLCODE prints 'Error accessing: TRANSACTION_TYPE table. SQLCODE:' with the edited code and sets return code 4. Any other positive SQLCODE prints nothing and leaves the return code unchanged. Processing continues with the next record. The program does not check for dependent category rows itself; the category table references the type code with ON DELETE RESTRICT, so the database is expected to refuse deleting a type that still has categories, which leads to the error branch.",
       "kind": "derivation",
       "source": [
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 196, "end_line": 226, "paragraph": "10033-DELETE-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 230, "end_line": 233, "paragraph": "9999-ABEND"},
-        {"file": "app/app-transaction-type-db2/ddl/TRNTYCAT.ddl", "start_line": 1, "end_line": 7, "paragraph": "CREATE TABLE TRANSACTION_TYPE_CATEGORY"}
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 196,
+          "end_line": 226,
+          "paragraph": "10033-DELETE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 230,
+          "end_line": 233,
+          "paragraph": "9999-ABEND"
+        },
+        {
+          "file": "app/app-transaction-type-db2/ddl/TRNTYCAT.ddl",
+          "start_line": 1,
+          "end_line": 7,
+          "paragraph": "CREATE TABLE TRANSACTION_TYPE_CATEGORY"
+        }
       ],
-      "data_items": ["INPUT-REC-NUMBER", "SQLCODE", "WS-VAR-SQLCODE", "WS-RETURN-MSG", "RETURN-CODE", "TR_TYPE", "TRC_TYPE_CODE"],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Confirm with a legacy run which SQLCODE (and therefore which printed line) results from deleting a type that still has category rows; the target must reproduce it rather than pre-checking dependants."
+      "data_items": [
+        "INPUT-REC-NUMBER",
+        "SQLCODE",
+        "WS-VAR-SQLCODE",
+        "WS-RETURN-MSG",
+        "RETURN-CODE",
+        "TR_TYPE",
+        "TRC_TYPE_CODE"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Confirm with a legacy run which SQLCODE (and therefore which printed line) results from deleting a type that still has category rows; the target must reproduce it rather than pre-checking dependants.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COBTUPDT-010",
@@ -150,19 +375,64 @@
       "statement": "When a database statement fails (negative SQLCODE), the message printed is exactly 'Error accessing: TRANSACTION_TYPE table. SQLCODE:' (49 characters) immediately followed by the SQLCODE edited into a 5-character field with a floating minus sign and leading spaces, e.g. a code of -1 appears as '   -1' and a 3-digit negative code as ' -nnn', giving a 54-character message in the 80-character message area. Codes with more than 4 digits would lose their high-order digits. The edited code is captured immediately after each statement, before the result is evaluated.",
       "kind": "reporting",
       "source": [
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 60, "end_line": 65, "paragraph": "WORKING-STORAGE (WS-RETURN-MSG, WS-VAR-SQLCODE)"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 149, "end_line": 149, "paragraph": "10031-INSERT-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 154, "end_line": 162, "paragraph": "10031-INSERT-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 176, "end_line": 176, "paragraph": "10032-UPDATE-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 185, "end_line": 193, "paragraph": "10032-UPDATE-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 205, "end_line": 205, "paragraph": "10033-DELETE-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 216, "end_line": 224, "paragraph": "10033-DELETE-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 230, "end_line": 231, "paragraph": "9999-ABEND"}
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 60,
+          "end_line": 65,
+          "paragraph": "WORKING-STORAGE (WS-RETURN-MSG, WS-VAR-SQLCODE)"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 149,
+          "end_line": 149,
+          "paragraph": "10031-INSERT-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 154,
+          "end_line": 162,
+          "paragraph": "10031-INSERT-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 176,
+          "end_line": 176,
+          "paragraph": "10032-UPDATE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 185,
+          "end_line": 193,
+          "paragraph": "10032-UPDATE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 205,
+          "end_line": 205,
+          "paragraph": "10033-DELETE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 216,
+          "end_line": 224,
+          "paragraph": "10033-DELETE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 230,
+          "end_line": 231,
+          "paragraph": "9999-ABEND"
+        }
       ],
-      "data_items": ["SQLCODE", "WS-VAR-SQLCODE", "WS-RETURN-MSG"],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "The message names the table but not the action or the type code that failed; only the preceding 'PROCESSING' echo identifies the record. Keep the exact text for parity of SYSTSPRT output?"
+      "data_items": [
+        "SQLCODE",
+        "WS-VAR-SQLCODE",
+        "WS-RETURN-MSG"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "The message names the table but not the action or the type code that failed; only the preceding 'PROCESSING' echo identifies the record. Keep the exact text for parity of SYSTSPRT output?",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COBTUPDT-011",
@@ -170,19 +440,62 @@
       "statement": "All error messages ('ERROR: TYPE NOT VALID' = 21 characters, 'No records found.' = 17, database error = 54) are written into one 80-character message area that starts as spaces and is never cleared between records. Writing a message replaces only as many leading characters as the new message has, so a shorter message printed after a longer one shows the tail of the earlier one. Examples: 'No records found.' after a type error prints 'No records found.ALID'; 'No records found.' after a database error prints 'No records found.TRANSACTION_TYPE table. SQLCODE: -nnn'; 'ERROR: TYPE NOT VALID' after a database error prints 'ERROR: TYPE NOT VALIDSACTION_TYPE table. SQLCODE: -nnn'. The text printed for an error therefore depends on the errors earlier in the same run.",
       "kind": "reporting",
       "source": [
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 60, "end_line": 62, "paragraph": "WORKING-STORAGE (WS-RETURN-MSG)"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 123, "end_line": 127, "paragraph": "1003-TREAT-RECORD"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 155, "end_line": 161, "paragraph": "10031-INSERT-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 181, "end_line": 183, "paragraph": "10032-UPDATE-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 186, "end_line": 192, "paragraph": "10032-UPDATE-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 211, "end_line": 213, "paragraph": "10033-DELETE-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 217, "end_line": 223, "paragraph": "10033-DELETE-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 230, "end_line": 231, "paragraph": "9999-ABEND"}
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 60,
+          "end_line": 62,
+          "paragraph": "WORKING-STORAGE (WS-RETURN-MSG)"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 123,
+          "end_line": 127,
+          "paragraph": "1003-TREAT-RECORD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 155,
+          "end_line": 161,
+          "paragraph": "10031-INSERT-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 181,
+          "end_line": 183,
+          "paragraph": "10032-UPDATE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 186,
+          "end_line": 192,
+          "paragraph": "10032-UPDATE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 211,
+          "end_line": 213,
+          "paragraph": "10033-DELETE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 217,
+          "end_line": 223,
+          "paragraph": "10033-DELETE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 230,
+          "end_line": 231,
+          "paragraph": "9999-ABEND"
+        }
       ],
-      "data_items": ["WS-RETURN-MSG"],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Suspected defect (message area not cleared before each STRING). Parity preserves the garbled text in SYSTSPRT until a human approves clearing the area; should the parity comparison treat these lines as exact?"
+      "data_items": [
+        "WS-RETURN-MSG"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Suspected defect (message area not cleared before each STRING). Parity preserves the garbled text in SYSTSPRT until a human approves clearing the area; should the parity comparison treat these lines as exact?",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COBTUPDT-012",
@@ -190,22 +503,80 @@
       "statement": "The return code is set to 4 whenever a record is rejected or fails: unknown action code, update or delete with no matching row (+100), or a database error on add, update or delete. It is never set to any other value by the program and is never set back to 0, so one failed record anywhere in the file is meant to make the run end with return code 4 while all other records are still applied. A run with no failures leaves it at its starting value 0. Comment lines and the file-open check itself do not set it (an open failure does lead to it indirectly, through the blank records of BR-COBTUPDT-014).",
       "kind": "derivation",
       "source": [
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 230, "end_line": 233, "paragraph": "9999-ABEND"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 128, "end_line": 128, "paragraph": "1003-TREAT-RECORD"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 162, "end_line": 162, "paragraph": "10031-INSERT-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 184, "end_line": 184, "paragraph": "10032-UPDATE-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 193, "end_line": 193, "paragraph": "10032-UPDATE-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 214, "end_line": 214, "paragraph": "10033-DELETE-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 224, "end_line": 224, "paragraph": "10033-DELETE-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 137, "end_line": 148, "paragraph": "10031-INSERT-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 171, "end_line": 175, "paragraph": "10032-UPDATE-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 201, "end_line": 204, "paragraph": "10033-DELETE-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 97, "end_line": 99, "paragraph": "1001-READ-NEXT-RECORDS"}
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 230,
+          "end_line": 233,
+          "paragraph": "9999-ABEND"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 128,
+          "end_line": 128,
+          "paragraph": "1003-TREAT-RECORD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 162,
+          "end_line": 162,
+          "paragraph": "10031-INSERT-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 184,
+          "end_line": 184,
+          "paragraph": "10032-UPDATE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 193,
+          "end_line": 193,
+          "paragraph": "10032-UPDATE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 214,
+          "end_line": 214,
+          "paragraph": "10033-DELETE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 224,
+          "end_line": 224,
+          "paragraph": "10033-DELETE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 137,
+          "end_line": 148,
+          "paragraph": "10031-INSERT-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 171,
+          "end_line": 175,
+          "paragraph": "10032-UPDATE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 201,
+          "end_line": 204,
+          "paragraph": "10033-DELETE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 97,
+          "end_line": 99,
+          "paragraph": "1001-READ-NEXT-RECORDS"
+        }
       ],
-      "data_items": ["RETURN-CODE"],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Each later add/update/delete is an EXEC SQL statement that the Db2 precompiler turns into a CALL to the Db2 interface; it must be confirmed with a legacy run whether that CALL overwrites the return-code register (e.g. back to 0). If it does, the final return code is 4 only when the last failure happened at or after the last database statement (e.g. a failed record followed by a successful add would end with 0), which would make the 'any failure gives 4' intent unreliable. Also: the paragraph is named 'ABEND' but never abends, and how the program's return code becomes the IKJEFT01 step condition code under DSN RUN must be confirmed (see BR-COBTUPDT-017)."
+      "data_items": [
+        "RETURN-CODE"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Each later add/update/delete is an EXEC SQL statement that the Db2 precompiler turns into a CALL to the Db2 interface; it must be confirmed with a legacy run whether that CALL overwrites the return-code register (e.g. back to 0). If it does, the final return code is 4 only when the last failure happened at or after the last database statement (e.g. a failed record followed by a successful add would end with 0), which would make the 'any failure gives 4' intent unreliable. Also: the paragraph is named 'ABEND' but never abends, and how the program's return code becomes the IKJEFT01 step condition code under DSN RUN must be confirmed (see BR-COBTUPDT-017).",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COBTUPDT-013",
@@ -213,17 +584,51 @@
       "statement": "The program issues no COMMIT and no ROLLBACK. All inserts, updates and deletes of one run form a single unit of work that is ended by the DSN RUN environment when the program finishes. A failed record (return code 4) does not undo the changes made by earlier or later successful records, and nothing is committed part-way through the file.",
       "kind": "derivation",
       "source": [
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 91, "end_line": 99, "paragraph": "1001-READ-NEXT-RECORDS"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 137, "end_line": 148, "paragraph": "10031-INSERT-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 171, "end_line": 175, "paragraph": "10032-UPDATE-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 201, "end_line": 204, "paragraph": "10033-DELETE-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 230, "end_line": 233, "paragraph": "9999-ABEND"},
-        {"file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl", "start_line": 28, "end_line": 30, "paragraph": "STEP1 SYSTSIN"}
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 91,
+          "end_line": 99,
+          "paragraph": "1001-READ-NEXT-RECORDS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 137,
+          "end_line": 148,
+          "paragraph": "10031-INSERT-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 171,
+          "end_line": 175,
+          "paragraph": "10032-UPDATE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 201,
+          "end_line": 204,
+          "paragraph": "10033-DELETE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 230,
+          "end_line": 233,
+          "paragraph": "9999-ABEND"
+        },
+        {
+          "file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl",
+          "start_line": 28,
+          "end_line": 30,
+          "paragraph": "STEP1 SYSTSIN"
+        }
       ],
-      "data_items": ["TR_TYPE", "TR_DESCRIPTION"],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Nothing in the program or JCL states what DSN RUN does with the open unit of work at normal end (commit expected) versus abnormal end (rollback expected, e.g. if the job is cancelled during the read loop of BR-COBTUPDT-014/016); confirm on the legacy system. Is 'apply everything that succeeded, report the rest' the intended business behaviour, or should a failed record roll back the whole file?"
+      "data_items": [
+        "TR_TYPE",
+        "TR_DESCRIPTION"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Nothing in the program or JCL states what DSN RUN does with the open unit of work at normal end (commit expected) versus abnormal end (rollback expected, e.g. if the job is cancelled during the read loop of BR-COBTUPDT-014/016); confirm on the legacy system. Is 'apply everything that succeeded, report the rest' the intended business behaviour, or should a failed record roll back the whole file?",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COBTUPDT-014",
@@ -231,18 +636,59 @@
       "statement": "At start the program opens the input file. If the file status is exactly '00' it prints 'OPEN FILE OK'; any other status prints 'OPEN FILE NOT OK'. In both cases it carries on into the read loop: there is no stop, no return code and no skip. If the open failed, the reads cannot reach end-of-file (only the end-of-file condition stops the loop and the file status is not checked again), so each read leaves the working record at its initial spaces, the program prints 'PROCESSING   ' with 53 spaces, rejects the blank action code ('ERROR: TYPE NOT VALID', return code 4), and repeats without end.",
       "kind": "routing",
       "source": [
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 82, "end_line": 89, "paragraph": "0001-OPEN-FILES"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 67, "end_line": 69, "paragraph": "WORKING-STORAGE (WS-INF-STATUS)"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 91, "end_line": 96, "paragraph": "1001-READ-NEXT-RECORDS"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 100, "end_line": 107, "paragraph": "1002-READ-RECORDS"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 71, "end_line": 77, "paragraph": "WORKING-STORAGE (WS-INPUT-REC)"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 122, "end_line": 128, "paragraph": "1003-TREAT-RECORD"},
-        {"file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl", "start_line": 1, "end_line": 2, "paragraph": "JOB card (TIME=1440)"}
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 82,
+          "end_line": 89,
+          "paragraph": "0001-OPEN-FILES"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 67,
+          "end_line": 69,
+          "paragraph": "WORKING-STORAGE (WS-INF-STATUS)"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 91,
+          "end_line": 96,
+          "paragraph": "1001-READ-NEXT-RECORDS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 100,
+          "end_line": 107,
+          "paragraph": "1002-READ-RECORDS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 71,
+          "end_line": 77,
+          "paragraph": "WORKING-STORAGE (WS-INPUT-REC)"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 122,
+          "end_line": 128,
+          "paragraph": "1003-TREAT-RECORD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl",
+          "start_line": 1,
+          "end_line": 2,
+          "paragraph": "JOB card (TIME=1440)"
+        }
       ],
-      "data_items": ["WS-INF-STATUS", "LASTREC", "WS-INPUT-REC", "RETURN-CODE"],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Suspected defect: an open failure does not stop the job and (per COBOL file-status semantics, since a FILE STATUS clause is declared and no error handler exists) leads to an unbounded loop of 'ERROR: TYPE NOT VALID' lines until the job is cancelled or hits an output/time limit (the job card has TIME=1440). Confirm the actual legacy outcome (loop vs. runtime abend) by a test run. Parity cannot reproduce an infinite loop; what should the target do (stop with a non-zero return code?), as an approved change?"
+      "data_items": [
+        "WS-INF-STATUS",
+        "LASTREC",
+        "WS-INPUT-REC",
+        "RETURN-CODE"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Suspected defect: an open failure does not stop the job and (per COBOL file-status semantics, since a FILE STATUS clause is declared and no error handler exists) leads to an unbounded loop of 'ERROR: TYPE NOT VALID' lines until the job is cancelled or hits an output/time limit (the job card has TIME=1440). Confirm the actual legacy outcome (loop vs. runtime abend) by a test run. Parity cannot reproduce an infinite loop; what should the target do (stop with a non-zero return code?), as an approved change?",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COBTUPDT-015",
@@ -250,15 +696,40 @@
       "statement": "The program reads the input file from first to last record. After each successful read it prints 'PROCESSING   ' (the word PROCESSING followed by 3 spaces) immediately followed by the whole 53-byte record, then applies the record. At end of file it stops reading (no 'PROCESSING' line for the end condition), closes the file without checking the close status, and ends. An empty file produces only 'OPEN FILE OK', changes nothing and ends with return code 0. The open step runs first by falling straight into the read loop, and the run ends right after the loop (lines 97-99), so the printed lines always follow this order.",
       "kind": "routing",
       "source": [
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 57, "end_line": 59, "paragraph": "WORKING-STORAGE (LASTREC)"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 91, "end_line": 99, "paragraph": "1001-READ-NEXT-RECORDS"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 100, "end_line": 107, "paragraph": "1002-READ-RECORDS"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 234, "end_line": 236, "paragraph": "2001-CLOSE-STOP"}
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 57,
+          "end_line": 59,
+          "paragraph": "WORKING-STORAGE (LASTREC)"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 91,
+          "end_line": 99,
+          "paragraph": "1001-READ-NEXT-RECORDS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 100,
+          "end_line": 107,
+          "paragraph": "1002-READ-RECORDS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 234,
+          "end_line": 236,
+          "paragraph": "2001-CLOSE-STOP"
+        }
       ],
-      "data_items": ["LASTREC", "WS-INPUT-REC", "WS-INF-STATUS"],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": null
+      "data_items": [
+        "LASTREC",
+        "WS-INPUT-REC",
+        "WS-INF-STATUS"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": null,
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COBTUPDT-016",
@@ -266,14 +737,34 @@
       "statement": "After each read only the end-of-file condition is acted on; the file status is never checked. If a read fails for any other reason, the working record is not refreshed, so the previous record is echoed and applied again (e.g. an add repeated, which the primary key is then expected to refuse, giving the database error message and return code 4), and because end of file is never reached this repeats without end.",
       "kind": "routing",
       "source": [
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 100, "end_line": 107, "paragraph": "1002-READ-RECORDS"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 93, "end_line": 96, "paragraph": "1001-READ-NEXT-RECORDS"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 31, "end_line": 34, "paragraph": "FILE-CONTROL"}
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 100,
+          "end_line": 107,
+          "paragraph": "1002-READ-RECORDS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 93,
+          "end_line": 96,
+          "paragraph": "1001-READ-NEXT-RECORDS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 31,
+          "end_line": 34,
+          "paragraph": "FILE-CONTROL"
+        }
       ],
-      "data_items": ["WS-INF-STATUS", "LASTREC", "WS-INPUT-REC"],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Suspected defect, same family as BR-COBTUPDT-014: the reasoning relies on COBOL file-status semantics (READ ... INTO does not move data when the read fails) and should be confirmed by a test. What should the target do on an unreadable record?"
+      "data_items": [
+        "WS-INF-STATUS",
+        "LASTREC",
+        "WS-INPUT-REC"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Suspected defect, same family as BR-COBTUPDT-014: the reasoning relies on COBOL file-status semantics (READ ... INTO does not move data when the read fails) and should be confirmed by a test. What should the target do on an unreadable record?",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COBTUPDT-017",
@@ -281,13 +772,28 @@
       "statement": "The maintenance runs as a single step of job MNTTRDB2: the TSO batch program IKJEFT01 starts the DSN command processor for Db2 subsystem DAZ1, which runs program COBTUPDT with plan CARDDEMO. The input requests come from DD INPFILE (dataset INPFILE, shared). All program messages go to SYSTSPRT (sysout). The control input contains no END command after RUN.",
       "kind": "routing",
       "source": [
-        {"file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl", "start_line": 1, "end_line": 7, "paragraph": "JOB card and comments"},
-        {"file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl", "start_line": 21, "end_line": 30, "paragraph": "STEP1"}
+        {
+          "file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl",
+          "start_line": 1,
+          "end_line": 7,
+          "paragraph": "JOB card and comments"
+        },
+        {
+          "file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl",
+          "start_line": 21,
+          "end_line": 30,
+          "paragraph": "STEP1"
+        }
       ],
-      "data_items": ["INPFILE", "SYSTSPRT", "SYSTSIN"],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Confirm on the legacy system how the program's return code 4 shows in the step condition code under IKJEFT01/DSN, and whether the missing END after RUN affects the step result. Subsystem DAZ1, plan CARDDEMO, and the dataset names are environment settings that should become configuration in the target."
+      "data_items": [
+        "INPFILE",
+        "SYSTSPRT",
+        "SYSTSIN"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Confirm on the legacy system how the program's return code 4 shows in the step condition code under IKJEFT01/DSN, and whether the missing END after RUN affects the step result. Subsystem DAZ1, plan CARDDEMO, and the dataset names are environment settings that should become configuration in the target.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COBTUPDT-018",
@@ -295,19 +801,63 @@
       "statement": "The job's printed output is, in order: 'OPEN FILE OK' or 'OPEN FILE NOT OK'; then for each record 'PROCESSING   ' plus the 53-byte record, then one of 'ADDING RECORD', 'UPDATING RECORD', 'DELETING RECORD', 'IGNORING COMMENTED LINE' or the type error; then for add/update/delete one of 'RECORD INSERTED SUCCESSFULLY', 'RECORD UPDATED SUCCESSFULLY', 'RECORD DELETED SUCCESSFULLY', 'No records found.' or the database error message (or nothing, for a positive warning code). Error messages are printed as the full 80-character message area. No counts of records read, added, updated, deleted or rejected are produced.",
       "kind": "reporting",
       "source": [
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 84, "end_line": 88, "paragraph": "0001-OPEN-FILES"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 104, "end_line": 106, "paragraph": "1002-READ-RECORDS"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 110, "end_line": 129, "paragraph": "1003-TREAT-RECORD"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 151, "end_line": 163, "paragraph": "10031-INSERT-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 177, "end_line": 194, "paragraph": "10032-UPDATE-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 207, "end_line": 225, "paragraph": "10033-DELETE-DB"},
-        {"file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "start_line": 230, "end_line": 231, "paragraph": "9999-ABEND"},
-        {"file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl", "start_line": 26, "end_line": 26, "paragraph": "STEP1 SYSTSPRT DD"}
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 84,
+          "end_line": 88,
+          "paragraph": "0001-OPEN-FILES"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 104,
+          "end_line": 106,
+          "paragraph": "1002-READ-RECORDS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 110,
+          "end_line": 129,
+          "paragraph": "1003-TREAT-RECORD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 151,
+          "end_line": 163,
+          "paragraph": "10031-INSERT-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 177,
+          "end_line": 194,
+          "paragraph": "10032-UPDATE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 207,
+          "end_line": 225,
+          "paragraph": "10033-DELETE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 230,
+          "end_line": 231,
+          "paragraph": "9999-ABEND"
+        },
+        {
+          "file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl",
+          "start_line": 26,
+          "end_line": 26,
+          "paragraph": "STEP1 SYSTSPRT DD"
+        }
       ],
-      "data_items": ["WS-INPUT-REC", "WS-RETURN-MSG"],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "No control totals or audit counts exist for a table-maintenance batch; is that acceptable for audit, or should totals be added as an approved change (outside parity)?"
+      "data_items": [
+        "WS-INPUT-REC",
+        "WS-RETURN-MSG"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "No control totals or audit counts exist for a table-maintenance batch; is that acceptable for audit, or should totals be added as an approved change (outside parity)?",
+      "approved_at": "2026-12-18T16:19:17Z"
     }
   ]
 }

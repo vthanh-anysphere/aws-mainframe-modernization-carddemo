@@ -49,9 +49,10 @@
         "WS-CICS-RESP1-CD",
         "WS-CICS-RESP2-CD"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": null
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": null,
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COACCT01-002",
@@ -86,9 +87,10 @@
         "MQ-ERROR-PARA",
         "MQ-APPL-RETURN-MESSAGE"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Suspected defect: line 202 moves WS-CICS-RESP2-CD to itself, so WS-CICS-RESP2-CD-D keeps its initial zero and the secondary response code is never reported. The response code is also shown unsigned (sign lost on the move to PIC 9(08)). Should the new system reproduce the always-zero secondary code and the 'RETREIVE' spelling (CODATE01 spells it 'RETRIEVE')?"
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Suspected defect: line 202 moves WS-CICS-RESP2-CD to itself, so WS-CICS-RESP2-CD-D keeps its initial zero and the secondary response code is never reported. The response code is also shown unsigned (sign lost on the move to PIC 9(08)). Should the new system reproduce the always-zero secondary code and the 'RETREIVE' spelling (CODATE01 spells it 'RETRIEVE')?",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COACCT01-003",
@@ -146,14 +148,15 @@
         "MQ-QUEUE-REPLY",
         "SAVE-REPLY2Q"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Configuration candidate: the reply queue name 'CARD.DEMO.REPLY.ACCT' is hardcoded. Is ignoring the requester's reply-to queue intended? The legacy README (app/app-vsam-mq/README.md lines 50-55, 68-73) names 'CARDDEMO.REQUEST.QUEUE' and 'CARDDEMO.RESPONSE.QUEUE', which do not match the code; the code is what runs."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Configuration candidate: the reply queue name 'CARD.DEMO.REPLY.ACCT' is hardcoded. Is ignoring the requester's reply-to queue intended? The legacy README (app/app-vsam-mq/README.md lines 50-55, 68-73) names 'CARDDEMO.REQUEST.QUEUE' and 'CARDDEMO.RESPONSE.QUEUE', which do not match the code; the code is what runs.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COACCT01-004",
       "title": "Errors are reported on the fixed queue CARD.DEMO.ERROR",
-      "statement": "All error records produced by the service (trigger-read failure, queue open/read/write failures, unexpected account-file response, error-queue close failure) are written to the queue named 'CARD.DEMO.ERROR', which is hardcoded in the program. The error queue is opened first, before the trigger data is read.",
+      "statement": "Error records for these failures go to the hardcoded queue 'CARD.DEMO.ERROR': reading the trigger, opening the request or reply queue, reading a request, an unexpected account-file response, writing a reply, and closing the error queue. If opening the error queue fails, or a write to it fails, the error is only displayed. If closing the request or reply queue fails, nothing is reported. The error queue is opened first, before the trigger data is read.",
       "kind": "routing",
       "source": [
         {
@@ -185,9 +188,10 @@
         "ERROR-QUEUE-NAME",
         "ERROR-QUEUE-HANDLE"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Configuration candidate: the error queue name 'CARD.DEMO.ERROR' is hardcoded."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Configuration candidate: the error queue name 'CARD.DEMO.ERROR' is hardcoded.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COACCT01-005",
@@ -250,9 +254,10 @@
         "WS-ERR-QUEUE-STS",
         "MQ-ERR-DISPLAY"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "No explicit queue-manager connect is issued: opens use QMGR-HANDLE-CONN and get/put/close use MQ-HCONN, two different fields both initialised to 0 and never set. Confirm the CICS-MQ adapter connection is what makes this work and that the two handles are meant to be the same. Note the open-flag naming is crossed: a successful request-queue open sets REPLY-QUEUE-OPEN (line 245) and a reply-queue open sets RESP-QUEUE-OPEN (line 279); termination uses them consistently (BR-COACCT01-020)."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "No explicit queue-manager connect is issued: opens use QMGR-HANDLE-CONN and get/put/close use MQ-HCONN, two different fields both initialised to 0 and never set. Confirm the CICS-MQ adapter connection is what makes this work and that the two handles are meant to be the same. Note the open-flag naming is crossed: a successful request-queue open sets REPLY-QUEUE-OPEN (line 245) and a reply-queue open sets RESP-QUEUE-OPEN (line 279); termination uses them consistently (BR-COACCT01-020).",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COACCT01-006",
@@ -311,9 +316,10 @@
         "MQGMO-OPTIONS",
         "MQPMO-OPTIONS"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "The end-of-run outcome of any work not yet committed by an explicit SYNCPOINT (only possible on the error paths, BR-COACCT01-008, BR-COACCT01-015, BR-COACCT01-017, BR-COACCT01-019) is left to CICS task-end processing; the SME should confirm the intended outcome. The 'no more messages' test checks only the reason code MQRC-NO-MSG-AVAILABLE, regardless of the completion code."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "The end-of-run outcome of any work not yet committed by an explicit SYNCPOINT (only possible on the error paths, BR-COACCT01-008, BR-COACCT01-015, BR-COACCT01-017, BR-COACCT01-019) is left to CICS task-end processing; the SME should confirm the intended outcome. The 'no more messages' test checks only the reason code MQRC-NO-MSG-AVAILABLE, regardless of the completion code.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COACCT01-007",
@@ -338,9 +344,10 @@
         "MQGMO-WAITINTERVAL",
         "MQGMO-OPTIONS"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Configuration candidate: the 5,000 ms wait interval is hardcoded."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Configuration candidate: the 5,000 ms wait interval is hardcoded.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COACCT01-008",
@@ -364,9 +371,10 @@
         "MQ-APPL-RETURN-MESSAGE",
         "INPUT-QUEUE-NAME"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Any non-OK completion other than the no-message reason is treated as fatal, including warnings (for example a request longer than the 1,000-byte buffer). Confirm this is intended."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Any non-OK completion other than the no-message reason is treated as fatal, including warnings (for example a request longer than the 1,000-byte buffer). Confirm this is intended.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COACCT01-009",
@@ -432,9 +440,10 @@
         "WS-KEY",
         "WS-FILLER"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Suspected defect: the received data length (MQ-DATA-LENGTH) is ignored and MQ-BUFFER is not cleared before each read, so short requests can pick up bytes of the previous reply. Whether the queue manager overwrites the unused part of the buffer is not shown in the export; parity tests should cover a short request after a reply. Spec conflict: the legacy README (app/app-vsam-mq/README.md lines 115-120) describes the request as REQUEST-TYPE 'ACCT' (4) + REQUEST-ID (8) + ACCOUNT-NUMBER (11); the code reads function 'INQA' in bytes 1-4 and the account number in bytes 5-15 with no request id. The code is what runs."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Suspected defect: the received data length (MQ-DATA-LENGTH) is ignored and MQ-BUFFER is not cleared before each read, so short requests can pick up bytes of the previous reply. Whether the queue manager overwrites the unused part of the buffer is not shown in the export; parity tests should cover a short request after a reply. Spec conflict: the legacy README (app/app-vsam-mq/README.md lines 115-120) describes the request as REQUEST-TYPE 'ACCT' (4) + REQUEST-ID (8) + ACCOUNT-NUMBER (11); the code reads function 'INQA' in bytes 1-4 and the account number in bytes 5-15 with no request id. The code is what runs.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COACCT01-010",
@@ -466,9 +475,10 @@
         "WS-KEY",
         "REPLY-MESSAGE"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "The account number field is declared numeric (PIC 9(11)) but is filled from raw message bytes without a numeric check; behaviour of the 'greater than zero' test and of the later move for non-numeric input (spaces, letters) is compiler-dependent and must be pinned by parity tests. The missing space between the account number and 'FUNCTION : ' is preserved as-is; confirm requesters parse it."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "The account number field is declared numeric (PIC 9(11)) but is filled from raw message bytes without a numeric check; behaviour of the 'greater than zero' test and of the later move for non-numeric input (spaces, letters) is compiler-dependent and must be pinned by parity tests. The missing space between the account number and 'FUNCTION : ' is preserved as-is; confirm requesters parse it.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COACCT01-011",
@@ -511,9 +521,10 @@
         "WS-RESP-CD",
         "WS-REAS-CD"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Configuration candidate: the file name 'ACCTDAT' is hardcoded (LIT-ACCTFILENAME)."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Configuration candidate: the file name 'ACCTDAT' is hardcoded (LIT-ACCTFILENAME).",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COACCT01-012",
@@ -555,9 +566,10 @@
         "ACCT-GROUP-ID",
         "WS-ACCT-RESPONSE"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": null
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": null,
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COACCT01-013",
@@ -605,9 +617,10 @@
         "WS-ACCT-GROUP-ID",
         "REPLY-MESSAGE"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Amounts are sent as signed zoned decimal (PIC S9(10)V99 without SIGN SEPARATE): no decimal point and the sign overpunched in the last digit, so negative balances do not print as readable text. Confirm requesters decode this, and whether the new system must reproduce the byte-exact encoding. Spec conflict: the legacy README (app/app-vsam-mq/README.md lines 122-128) describes the response as RESPONSE-TYPE 'ACCT' + RESPONSE-ID + 300 bytes of ACCOUNT-DATA; the code sends this labelled 252-character text instead."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Amounts are sent as signed zoned decimal (PIC S9(10)V99 without SIGN SEPARATE): no decimal point and the sign overpunched in the last digit, so negative balances do not print as readable text. Confirm requesters decode this, and whether the new system must reproduce the byte-exact encoding. Spec conflict: the legacy README (app/app-vsam-mq/README.md lines 122-128) describes the response as RESPONSE-TYPE 'ACCT' + RESPONSE-ID + 300 bytes of ACCOUNT-DATA; the code sends this labelled 252-character text instead.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COACCT01-014",
@@ -633,9 +646,10 @@
         "WS-KEY",
         "REPLY-MESSAGE"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "The not-found reply uses the same 'INVALID REQUEST PARAMETERS' wording as a malformed request (BR-COACCT01-010), so requesters cannot tell 'no such account' from 'bad request' except by the missing 'FUNCTION : ' suffix. Confirm this is acceptable."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "The not-found reply uses the same 'INVALID REQUEST PARAMETERS' wording as a malformed request (BR-COACCT01-010), so requesters cannot tell 'no such account' from 'bad request' except by the missing 'FUNCTION : ' suffix. Confirm this is acceptable.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COACCT01-015",
@@ -671,9 +685,10 @@
         "MQ-APPL-RETURN-MESSAGE",
         "INPUT-QUEUE-NAME"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Suspected defects: (a) the error text is truncated to 'ERROR WHILE READING ACCTF'; (b) the response code (signed 9 digits) is stored in a 2-digit unsigned field and the secondary code in a 5-digit unsigned field, so only the low-order digits survive and signs are lost; (c) the queue-name field names the request queue, not the file. (d) The requester gets no reply, and the request was read under the unit of work and not explicitly committed or backed out before the run ends; whether the request is consumed or returned to the queue depends on CICS task-end processing. Confirm the intended business outcome."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Suspected defects: (a) the error text is truncated to 'ERROR WHILE READING ACCTF'; (b) the response code (signed 9 digits) is stored in a 2-digit unsigned field and the secondary code in a 5-digit unsigned field, so only the low-order digits survive and signs are lost; (c) the queue-name field names the request queue, not the file. (d) The requester gets no reply, and the request was read under the unit of work and not explicitly committed or backed out before the run ends; whether the request is consumed or returned to the queue depends on CICS task-end processing. Confirm the intended business outcome.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COACCT01-016",
@@ -717,9 +732,10 @@
         "MQ-BUFFER-LENGTH",
         "MQPMO-OPTIONS"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "The reply reuses the request's message id as its own message id and copies the request's correlation id (not its message id) into the correlation id; requesters that match replies on correlation id = request message id would not match. The rest of the descriptor is inherited from the request. Confirm the correlation contract the requesters rely on. Configuration candidate: the fixed 1,000-byte reply length."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "The reply reuses the request's message id as its own message id and copies the request's correlation id (not its message id) into the correlation id; requesters that match replies on correlation id = request message id would not match. The rest of the descriptor is inherited from the request. Confirm the correlation contract the requesters rely on. Configuration candidate: the fixed 1,000-byte reply length.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COACCT01-017",
@@ -741,9 +757,10 @@
         "MQ-APPL-QUEUE-NAME",
         "REPLY-QUEUE-NAME"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "The failed request was read under the unit of work and not explicitly committed or backed out before the run ends; confirm whether it should be re-delivered."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "The failed request was read under the unit of work and not explicitly committed or backed out before the run ends; confirm whether it should be re-delivered.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COACCT01-018",
@@ -786,9 +803,10 @@
         "MQ-BUFFER",
         "MQ-BUFFER-LENGTH"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Configuration candidate: the 1,000-byte buffer and message length are hardcoded. A request longer than 1,000 bytes ends the run via BR-COACCT01-008 if the read reports it as not OK."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Configuration candidate: the 1,000-byte buffer and message length are hardcoded. A request longer than 1,000 bytes ends the run via BR-COACCT01-008 if the read reports it as not OK.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COACCT01-019",
@@ -826,9 +844,10 @@
         "MQMD-MSGID",
         "MQMD-CORRELID"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Suspected defect: completion and reason codes (signed 9-digit binary) are stored in 2- and 5-digit unsigned fields, keeping only low-order digits and dropping signs. Error messages inherit stale message/correlation ids. The error record is written under the unit of work and the run then ends without an explicit commit; confirm it is meant to be delivered (CICS task-end processing decides)."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Suspected defect: completion and reason codes (signed 9-digit binary) are stored in 2- and 5-digit unsigned fields, keeping only low-order digits and dropping signs. Error messages inherit stale message/correlation ids. The error record is written under the unit of work and the run then ends without an explicit commit; confirm it is meant to be delivered (CICS task-end processing decides).",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COACCT01-020",
@@ -877,9 +896,10 @@
         "MQ-APPL-QUEUE-NAME",
         "MQ-APPL-RETURN-MESSAGE"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Suspected defects: (a) a close failure re-performs 8000-TERMINATION recursively while the open flags are still set, which can loop; (b) the reply-queue close failure records the request queue name (line 592); (c) request/reply close failures are never reported; (d) the error-queue close failure is reported on the queue that failed to close. Business decision needed on the intended shutdown error handling; parity should not depend on these paths."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Suspected defects: (a) a close failure re-performs 8000-TERMINATION recursively while the open flags are still set, which can loop; (b) the reply-queue close failure records the request queue name (line 592); (c) request/reply close failures are never reported; (d) the error-queue close failure is reported on the queue that failed to close. Business decision needed on the intended shutdown error handling; parity should not depend on these paths.",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COACCT01-021",
@@ -903,9 +923,10 @@
       "data_items": [
         "MQ-MSG-COUNT"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "Suspected defect: MQ-MSG-COUNT (PIC 9(09)) has no VALUE clause, so the ADD works on undefined storage (possible data exception) and the result is never used. Should the new system drop it, or keep a count (for example in logs)?"
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "Suspected defect: MQ-MSG-COUNT (PIC 9(09)) has no VALUE clause, so the ADD works on undefined storage (possible data exception) and the result is never used. Should the new system drop it, or keep a count (for example in logs)?",
+      "approved_at": "2026-12-18T16:19:17Z"
     },
     {
       "id": "BR-COACCT01-022",
@@ -936,9 +957,10 @@
         "ACCT-ACTIVE-STATUS",
         "WS-ACCT-ACTIVE-STATUS"
       ],
-      "status": "proposed",
-      "approved_by": null,
-      "open_question": "The valid values of ACCT-ACTIVE-STATUS are not defined in CVACT01Y (no 88-levels). Confirm that returning inactive accounts to MQ requesters is intended."
+      "status": "approved",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "open_question": "The valid values of ACCT-ACTIVE-STATUS are not defined in CVACT01Y (no 88-levels). Confirm that returning inactive accounts to MQ requesters is intended.",
+      "approved_at": "2026-12-18T16:19:17Z"
     }
   ]
 }
