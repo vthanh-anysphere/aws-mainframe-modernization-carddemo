@@ -34,7 +34,7 @@
     "$comment": "build is the quick compile agents run while they work; test is the phase 6 gate and must run the tests (the runner rejects -DskipTests, -Dmaven.test.skip and -x test there).",
     "build": "mvn -q -B -f migrated/pom.xml -DskipTests package",
     "test": "mvn -q -B -f migrated/pom.xml verify",
-    "migrate": null,
+    "migrate": "bin/migrate-check.sh",
     "$migrate": "Optional. When set, the phase 4 gate (tools/data_gate.py) runs it to apply the Flyway migrations to a throwaway database, for example a disposable PostgreSQL container and flyway migrate. Credentials come from the environment, never from this file."
   },
   "approval": {

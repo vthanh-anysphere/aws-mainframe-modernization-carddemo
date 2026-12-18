@@ -1,0 +1,89 @@
+{
+  "schema": "copybook-mapping/v1",
+  "copybook": "/agent/repos/aws-mainframe-modernization-carddemo/app/cpy/CVTRA01Y.cpy",
+  "table": "cvtra01y",
+  "record_length_bytes": 50,
+  "groups": [
+    {
+      "level": 1,
+      "name": "TRAN-CAT-BAL-RECORD",
+      "line": 4,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 5,
+      "name": "TRAN-CAT-KEY",
+      "line": 5,
+      "redefines": null,
+      "occurs": null
+    }
+  ],
+  "fields": [
+    {
+      "cobol_name": "TRANCAT-ACCT-ID",
+      "level": 10,
+      "picture": "9(11)",
+      "source_line": 6,
+      "byte_offset": 0,
+      "byte_length": 11,
+      "column": "trancat_acct_id",
+      "sql_type": "BIGINT",
+      "java_field": "trancatAcctId",
+      "java_type": "long",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "TRANCAT-TYPE-CD",
+      "level": 10,
+      "picture": "X(02)",
+      "source_line": 7,
+      "byte_offset": 11,
+      "byte_length": 2,
+      "column": "trancat_type_cd",
+      "sql_type": "CHAR(2)",
+      "java_field": "trancatTypeCd",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "TRANCAT-CD",
+      "level": 10,
+      "picture": "9(04)",
+      "source_line": 8,
+      "byte_offset": 13,
+      "byte_length": 4,
+      "column": "trancat_cd",
+      "sql_type": "INTEGER",
+      "java_field": "trancatCd",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "TRAN-CAT-BAL",
+      "level": 5,
+      "picture": "S9(09)V99",
+      "source_line": 9,
+      "byte_offset": 17,
+      "byte_length": 11,
+      "column": "tran_cat_bal",
+      "sql_type": "NUMERIC(11,2)",
+      "java_field": "tranCatBal",
+      "java_type": "java.math.BigDecimal",
+      "conversion": "implied decimal: scale 2; zoned decimal on legacy files; BigDecimal only, never float/double",
+      "notes": [],
+      "conditions": []
+    }
+  ],
+  "status": "DRAFT - requires data-owner review"
+}

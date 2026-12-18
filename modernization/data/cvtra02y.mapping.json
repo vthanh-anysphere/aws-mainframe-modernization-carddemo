@@ -1,0 +1,87 @@
+{
+  "schema": "copybook-mapping/v1",
+  "copybook": "/agent/repos/aws-mainframe-modernization-carddemo/app/cpy/CVTRA02Y.cpy",
+  "table": "cvtra02y",
+  "record_length_bytes": 50,
+  "groups": [
+    {
+      "level": 1,
+      "name": "DIS-GROUP-RECORD",
+      "line": 4,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 5,
+      "name": "DIS-GROUP-KEY",
+      "line": 5,
+      "redefines": null,
+      "occurs": null
+    }
+  ],
+  "fields": [
+    {
+      "cobol_name": "DIS-ACCT-GROUP-ID",
+      "level": 10,
+      "picture": "X(10)",
+      "source_line": 6,
+      "byte_offset": 0,
+      "byte_length": 10,
+      "column": "dis_acct_group_id",
+      "sql_type": "VARCHAR(10)",
+      "java_field": "disAcctGroupId",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "DIS-TRAN-TYPE-CD",
+      "level": 10,
+      "picture": "X(02)",
+      "source_line": 7,
+      "byte_offset": 10,
+      "byte_length": 2,
+      "column": "dis_tran_type_cd",
+      "sql_type": "CHAR(2)",
+      "java_field": "disTranTypeCd",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "DIS-TRAN-CAT-CD",
+      "level": 10,
+      "picture": "9(04)",
+      "source_line": 8,
+      "byte_offset": 12,
+      "byte_length": 4,
+      "column": "dis_tran_cat_cd",
+      "sql_type": "INTEGER",
+      "java_field": "disTranCatCd",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "DIS-INT-RATE",
+      "level": 5,
+      "picture": "S9(04)V99",
+      "source_line": 9,
+      "byte_offset": 16,
+      "byte_length": 6,
+      "column": "dis_int_rate",
+      "sql_type": "NUMERIC(6,2)",
+      "java_field": "disIntRate",
+      "java_type": "java.math.BigDecimal",
+      "conversion": "implied decimal: scale 2; zoned decimal on legacy files; BigDecimal only, never float/double",
+      "notes": [],
+      "conditions": []
+    }
+  ],
+  "status": "DRAFT - requires data-owner review"
+}

@@ -1,0 +1,326 @@
+{
+  "schema": "copybook-mapping/v1",
+  "copybook": "/agent/repos/aws-mainframe-modernization-carddemo/app/cpy/COCOM01Y.cpy",
+  "table": "cocom01y",
+  "record_length_bytes": 160,
+  "groups": [
+    {
+      "level": 1,
+      "name": "CARDDEMO-COMMAREA",
+      "line": 19,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 5,
+      "name": "CDEMO-GENERAL-INFO",
+      "line": 20,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 5,
+      "name": "CDEMO-CUSTOMER-INFO",
+      "line": 32,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 5,
+      "name": "CDEMO-ACCOUNT-INFO",
+      "line": 37,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 5,
+      "name": "CDEMO-CARD-INFO",
+      "line": 40,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 5,
+      "name": "CDEMO-MORE-INFO",
+      "line": 42,
+      "redefines": null,
+      "occurs": null
+    }
+  ],
+  "fields": [
+    {
+      "cobol_name": "CDEMO-FROM-TRANID",
+      "level": 10,
+      "picture": "X(04)",
+      "source_line": 21,
+      "byte_offset": 0,
+      "byte_length": 4,
+      "column": "cdemo_from_tranid",
+      "sql_type": "CHAR(4)",
+      "java_field": "cdemoFromTranid",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CDEMO-FROM-PROGRAM",
+      "level": 10,
+      "picture": "X(08)",
+      "source_line": 22,
+      "byte_offset": 4,
+      "byte_length": 8,
+      "column": "cdemo_from_program",
+      "sql_type": "CHAR(8)",
+      "java_field": "cdemoFromProgram",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CDEMO-TO-TRANID",
+      "level": 10,
+      "picture": "X(04)",
+      "source_line": 23,
+      "byte_offset": 12,
+      "byte_length": 4,
+      "column": "cdemo_to_tranid",
+      "sql_type": "CHAR(4)",
+      "java_field": "cdemoToTranid",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CDEMO-TO-PROGRAM",
+      "level": 10,
+      "picture": "X(08)",
+      "source_line": 24,
+      "byte_offset": 16,
+      "byte_length": 8,
+      "column": "cdemo_to_program",
+      "sql_type": "CHAR(8)",
+      "java_field": "cdemoToProgram",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CDEMO-USER-ID",
+      "level": 10,
+      "picture": "X(08)",
+      "source_line": 25,
+      "byte_offset": 24,
+      "byte_length": 8,
+      "column": "cdemo_user_id",
+      "sql_type": "CHAR(8)",
+      "java_field": "cdemoUserId",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CDEMO-USER-TYPE",
+      "level": 10,
+      "picture": "X(01)",
+      "source_line": 26,
+      "byte_offset": 32,
+      "byte_length": 1,
+      "column": "cdemo_user_type",
+      "sql_type": "CHAR(1)",
+      "java_field": "cdemoUserType",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [
+        "88-levels present: candidate CHECK constraint / Java enum"
+      ],
+      "conditions": [
+        {
+          "name": "CDEMO-USRTYP-ADMIN",
+          "values": "'A'",
+          "line": 27
+        },
+        {
+          "name": "CDEMO-USRTYP-USER",
+          "values": "'U'",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "cobol_name": "CDEMO-PGM-CONTEXT",
+      "level": 10,
+      "picture": "9(01)",
+      "source_line": 29,
+      "byte_offset": 33,
+      "byte_length": 1,
+      "column": "cdemo_pgm_context",
+      "sql_type": "INTEGER",
+      "java_field": "cdemoPgmContext",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible",
+        "88-levels present: candidate CHECK constraint / Java enum"
+      ],
+      "conditions": [
+        {
+          "name": "CDEMO-PGM-ENTER",
+          "values": "0",
+          "line": 30
+        },
+        {
+          "name": "CDEMO-PGM-REENTER",
+          "values": "1",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "cobol_name": "CDEMO-CUST-ID",
+      "level": 10,
+      "picture": "9(09)",
+      "source_line": 33,
+      "byte_offset": 34,
+      "byte_length": 9,
+      "column": "cdemo_cust_id",
+      "sql_type": "INTEGER",
+      "java_field": "cdemoCustId",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CDEMO-CUST-FNAME",
+      "level": 10,
+      "picture": "X(25)",
+      "source_line": 34,
+      "byte_offset": 43,
+      "byte_length": 25,
+      "column": "cdemo_cust_fname",
+      "sql_type": "VARCHAR(25)",
+      "java_field": "cdemoCustFname",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CDEMO-CUST-MNAME",
+      "level": 10,
+      "picture": "X(25)",
+      "source_line": 35,
+      "byte_offset": 68,
+      "byte_length": 25,
+      "column": "cdemo_cust_mname",
+      "sql_type": "VARCHAR(25)",
+      "java_field": "cdemoCustMname",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CDEMO-CUST-LNAME",
+      "level": 10,
+      "picture": "X(25)",
+      "source_line": 36,
+      "byte_offset": 93,
+      "byte_length": 25,
+      "column": "cdemo_cust_lname",
+      "sql_type": "VARCHAR(25)",
+      "java_field": "cdemoCustLname",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CDEMO-ACCT-ID",
+      "level": 10,
+      "picture": "9(11)",
+      "source_line": 38,
+      "byte_offset": 118,
+      "byte_length": 11,
+      "column": "cdemo_acct_id",
+      "sql_type": "BIGINT",
+      "java_field": "cdemoAcctId",
+      "java_type": "long",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CDEMO-ACCT-STATUS",
+      "level": 10,
+      "picture": "X(01)",
+      "source_line": 39,
+      "byte_offset": 129,
+      "byte_length": 1,
+      "column": "cdemo_acct_status",
+      "sql_type": "CHAR(1)",
+      "java_field": "cdemoAcctStatus",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CDEMO-CARD-NUM",
+      "level": 10,
+      "picture": "9(16)",
+      "source_line": 41,
+      "byte_offset": 130,
+      "byte_length": 16,
+      "column": "cdemo_card_num",
+      "sql_type": "BIGINT",
+      "java_field": "cdemoCardNum",
+      "java_type": "long",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CDEMO-LAST-MAP",
+      "level": 10,
+      "picture": "X(7)",
+      "source_line": 43,
+      "byte_offset": 146,
+      "byte_length": 7,
+      "column": "cdemo_last_map",
+      "sql_type": "CHAR(7)",
+      "java_field": "cdemoLastMap",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CDEMO-LAST-MAPSET",
+      "level": 10,
+      "picture": "X(7)",
+      "source_line": 44,
+      "byte_offset": 153,
+      "byte_length": 7,
+      "column": "cdemo_last_mapset",
+      "sql_type": "CHAR(7)",
+      "java_field": "cdemoLastMapset",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    }
+  ],
+  "status": "DRAFT - requires data-owner review"
+}

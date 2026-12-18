@@ -1,0 +1,63 @@
+{
+  "schema": "copybook-mapping/v1",
+  "copybook": "/agent/repos/aws-mainframe-modernization-carddemo/app/cpy/COTTL01Y.cpy",
+  "table": "cottl01y",
+  "record_length_bytes": 120,
+  "groups": [
+    {
+      "level": 1,
+      "name": "CCDA-SCREEN-TITLE",
+      "line": 17,
+      "redefines": null,
+      "occurs": null
+    }
+  ],
+  "fields": [
+    {
+      "cobol_name": "CCDA-TITLE01",
+      "level": 5,
+      "picture": "X(40)",
+      "source_line": 18,
+      "byte_offset": 0,
+      "byte_length": 40,
+      "column": "ccda_title01",
+      "sql_type": "VARCHAR(40)",
+      "java_field": "ccdaTitle01",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CCDA-TITLE02",
+      "level": 5,
+      "picture": "X(40)",
+      "source_line": 20,
+      "byte_offset": 40,
+      "byte_length": 40,
+      "column": "ccda_title02",
+      "sql_type": "VARCHAR(40)",
+      "java_field": "ccdaTitle02",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CCDA-THANK-YOU",
+      "level": 5,
+      "picture": "X(40)",
+      "source_line": 23,
+      "byte_offset": 80,
+      "byte_length": 40,
+      "column": "ccda_thank_you",
+      "sql_type": "VARCHAR(40)",
+      "java_field": "ccdaThankYou",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    }
+  ],
+  "status": "DRAFT - requires data-owner review"
+}

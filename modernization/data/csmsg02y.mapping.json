@@ -1,0 +1,78 @@
+{
+  "schema": "copybook-mapping/v1",
+  "copybook": "/agent/repos/aws-mainframe-modernization-carddemo/app/cpy/CSMSG02Y.cpy",
+  "table": "csmsg02y",
+  "record_length_bytes": 134,
+  "groups": [
+    {
+      "level": 1,
+      "name": "ABEND-DATA",
+      "line": 21,
+      "redefines": null,
+      "occurs": null
+    }
+  ],
+  "fields": [
+    {
+      "cobol_name": "ABEND-CODE",
+      "level": 5,
+      "picture": "X(4)",
+      "source_line": 22,
+      "byte_offset": 0,
+      "byte_length": 4,
+      "column": "abend_code",
+      "sql_type": "CHAR(4)",
+      "java_field": "abendCode",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "ABEND-CULPRIT",
+      "level": 5,
+      "picture": "X(8)",
+      "source_line": 24,
+      "byte_offset": 4,
+      "byte_length": 8,
+      "column": "abend_culprit",
+      "sql_type": "CHAR(8)",
+      "java_field": "abendCulprit",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "ABEND-REASON",
+      "level": 5,
+      "picture": "X(50)",
+      "source_line": 26,
+      "byte_offset": 12,
+      "byte_length": 50,
+      "column": "abend_reason",
+      "sql_type": "VARCHAR(50)",
+      "java_field": "abendReason",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "ABEND-MSG",
+      "level": 5,
+      "picture": "X(72)",
+      "source_line": 28,
+      "byte_offset": 62,
+      "byte_length": 72,
+      "column": "abend_msg",
+      "sql_type": "VARCHAR(72)",
+      "java_field": "abendMsg",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    }
+  ],
+  "status": "DRAFT - requires data-owner review"
+}
