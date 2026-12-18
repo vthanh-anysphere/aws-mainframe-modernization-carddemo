@@ -1,0 +1,8 @@
+{
+  "schema": "guardrail-scan/v1",
+  "scanned": [
+    "migrated"
+  ],
+  "base_ref": "main",
+  "findings": []
+}

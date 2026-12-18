@@ -106,9 +106,17 @@
           "outputs_hash": "cf516bde5e07abab"
         },
         "6-generate": {
-          "status": "in-progress",
-          "at": "2026-12-18T00:52:56.030Z",
+          "status": "passed",
+          "at": "2026-12-18T01:10:06.103Z",
           "runtime": "ide"
+        },
+        "7-verify": {
+          "status": "failed",
+          "at": "2026-12-18T01:11:23.635Z",
+          "runtime": "ide",
+          "gate_failures": [
+            "command failed (exit 1): python3 ../cobol-modernization-package/tools/parity_run.py --config modernize.config.json --out modernization/parity/poc --threshold 95 --cases 'poc-*' --programs 'COACCT01,COBTUPDT,CODATE01,COTRTLIC,COTRTUPC'"
+          ]
         }
       },
       "definition": {
