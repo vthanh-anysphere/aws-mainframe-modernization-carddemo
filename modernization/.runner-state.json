@@ -1,0 +1,16 @@
+{
+  "phases": {
+    "0-readiness": {
+      "status": "passed",
+      "at": "2026-12-18T00:23:01.054Z",
+      "runtime": "ide",
+      "outputs_hash": "1de477d7392365ea"
+    },
+    "1-inventory": {
+      "status": "passed",
+      "at": "2026-12-18T00:23:01.432Z",
+      "runtime": "ide",
+      "outputs_hash": "d37d7f5372c66e8c"
+    }
+  }
+}

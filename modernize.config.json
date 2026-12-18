@@ -21,7 +21,7 @@
     "database": "PostgreSQL 16",
     "schemaMigrations": "Flyway",
     "deployment": "Zero-trust cloud (GCP-style): private networking, workload identity, no service-account keys, secrets from a managed secret store, TLS everywhere",
-    "basePackage": "com.example.modernization"
+    "basePackage": "com.example.carddemo"
   },
   "parity": {
     "thresholdPct": 95,

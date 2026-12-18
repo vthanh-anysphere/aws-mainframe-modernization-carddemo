@@ -1,0 +1,77 @@
+{
+  "tools": [
+    {
+      "tool": "python3",
+      "found": true,
+      "required": true,
+      "why": "deterministic phase tools",
+      "version": "Python 3.12.3"
+    },
+    {
+      "tool": "git",
+      "found": true,
+      "required": true,
+      "why": "change tracking for every agent edit",
+      "version": "git version 2.43.0"
+    },
+    {
+      "tool": "java",
+      "found": true,
+      "required": false,
+      "why": "build and run the migrated service (JDK 21)",
+      "version": "openjdk 21.0.13.0.3 2026-10-24"
+    },
+    {
+      "tool": "mvn",
+      "found": true,
+      "required": false,
+      "why": "Maven build of the migrated service",
+      "version": "\u001b[1mApache Maven 3.8.7\u001b[m"
+    },
+    {
+      "tool": "cobc",
+      "found": true,
+      "required": false,
+      "why": "GnuCOBOL: re-run batch COBOL off-mainframe to produce golden files (optional if golden files come from the mainframe)",
+      "version": "cobc (GnuCOBOL) 4.0-early-dev.0"
+    },
+    {
+      "tool": "psql",
+      "found": true,
+      "required": false,
+      "why": "apply and smoke-test PostgreSQL migrations",
+      "version": "psql (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)"
+    },
+    {
+      "tool": "node",
+      "found": true,
+      "required": false,
+      "why": "the phase runner",
+      "version": "v22.24.0"
+    },
+    {
+      "tool": "agent",
+      "found": false,
+      "required": false,
+      "why": "Cursor CLI for --runtime cli (headless)",
+      "version": null
+    }
+  ],
+  "paths": {
+    "legacy": {
+      "path": "app",
+      "exists": true
+    },
+    "artifacts": {
+      "path": "modernization",
+      "exists": true
+    },
+    "migrated": {
+      "path": "migrated",
+      "exists": true
+    }
+  },
+  "env": {
+    "CURSOR_API_KEY": false
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "schema": "knowledge-sources/v1",
+  "notes": "References only. Credentials come from the environment (credentials_env names the variable). When a source and the legacy code disagree, the code is authoritative.",
+  "asked": true,
+  "none_reason": "Evaluation rule set by the repo owner: no external knowledge sources; the legacy code in app/ is the only source.",
+  "sources": []
+}
