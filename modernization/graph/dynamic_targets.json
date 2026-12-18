@@ -1,0 +1,41 @@
+{
+  "$comment": "Phase 2 resolutions of the dynamic XCTL targets listed in inventory.json -> xref.unresolved_dynamic_targets. Both are menu tables of FILLER VALUE literals redefined as an OCCURS array indexed by the option number.",
+  "schema": "dynamic-targets/v1",
+  "resolutions": [
+    {
+      "program": "COADM01C",
+      "data_name": "CDEMO-ADMIN-OPT-PGMNAME",
+      "kind": "navigation",
+      "targets": ["COUSR00C", "COUSR01C", "COUSR02C", "COUSR03C", "COTRTLIC", "COTRTUPC"],
+      "evidence": [
+        {"file": "app/cbl/COADM01C.cbl", "line": 146},
+        {"file": "app/cpy/COADM02Y.cpy", "line": 29},
+        {"file": "app/cpy/COADM02Y.cpy", "line": 34},
+        {"file": "app/cpy/COADM02Y.cpy", "line": 39},
+        {"file": "app/cpy/COADM02Y.cpy", "line": 44},
+        {"file": "app/cpy/COADM02Y.cpy", "line": 49},
+        {"file": "app/cpy/COADM02Y.cpy", "line": 53}
+      ]
+    },
+    {
+      "program": "COMEN01C",
+      "data_name": "CDEMO-MENU-OPT-PGMNAME",
+      "kind": "navigation",
+      "targets": ["COACTVWC", "COACTUPC", "COCRDLIC", "COCRDSLC", "COCRDUPC", "COTRN00C", "COTRN01C", "COTRN02C", "CORPT00C", "COBIL00C", "COPAUS0C"],
+      "evidence": [
+        {"file": "app/cbl/COMEN01C.cbl", "line": 185},
+        {"file": "app/cpy/COMEN02Y.cpy", "line": 28},
+        {"file": "app/cpy/COMEN02Y.cpy", "line": 34},
+        {"file": "app/cpy/COMEN02Y.cpy", "line": 40},
+        {"file": "app/cpy/COMEN02Y.cpy", "line": 46},
+        {"file": "app/cpy/COMEN02Y.cpy", "line": 52},
+        {"file": "app/cpy/COMEN02Y.cpy", "line": 58},
+        {"file": "app/cpy/COMEN02Y.cpy", "line": 64},
+        {"file": "app/cpy/COMEN02Y.cpy", "line": 71},
+        {"file": "app/cpy/COMEN02Y.cpy", "line": 77},
+        {"file": "app/cpy/COMEN02Y.cpy", "line": 83},
+        {"file": "app/cpy/COMEN02Y.cpy", "line": 89}
+      ]
+    }
+  ]
+}
