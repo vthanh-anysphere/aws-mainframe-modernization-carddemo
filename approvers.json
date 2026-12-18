@@ -9,7 +9,13 @@
         "2-graph"
       ],
       "delegated_by": "Vinny Thanh, repo owner",
-      "added_at": "2026-12-18"
+      "added_at": "2026-12-18",
+      "revoked_at": "2026-12-18T16:49:24.912Z",
+      "revoked_reason": "Round 6 run finished; delegate key shredded",
+      "revoked_by": "agent session (CURSOR_AGENT)",
+      "revoked_keep": [
+        "6cfe55193e66d90b"
+      ]
     },
     {
       "name": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
@@ -26,7 +32,20 @@
         "shared"
       ],
       "delegated_by": "Vinny Thanh, repo owner",
-      "added_at": "2026-12-18"
+      "added_at": "2026-12-18",
+      "revoked_at": "2026-12-18T16:49:24.950Z",
+      "revoked_reason": "Round 6 run finished; delegate key shredded",
+      "revoked_by": "agent session (CURSOR_AGENT)",
+      "revoked_keep": [
+        "6d1c6d4d949a4e77",
+        "908ec41ef40c618f",
+        "9ec7e1da67725acd",
+        "a00d93ee42748635",
+        "bba423547e965506",
+        "c3b99620258d1a22",
+        "f4c7472b412ef8e6",
+        "f8b9c6d5053efa91"
+      ]
     }
   ]
 }
