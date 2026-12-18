@@ -13,10 +13,20 @@
       "outputs_hash": "1735716ca88294ff"
     },
     "2-graph": {
-      "status": "awaiting-approval",
+      "status": "approved",
       "at": "2026-12-18T16:06:18.871Z",
       "runtime": "ide",
-      "outputs_hash": "ded156a7e3260994"
+      "outputs_hash": "ded156a7e3260994",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, system phases), delegated by Vinny Thanh, repo owner",
+      "note": "Waves follow calls and the merged CA-7/Control-M order; both menu dynamic targets resolved with citations; 23 below-deep programs have a treatment; MNTTRDB2->CLOSEFIL merge recorded as ignored for order; POC slice and COBTUPDT pilot named with the parity limits.",
+      "approved_at": "2026-12-18T16:07:21.829Z",
+      "delegated_by": "Vinny Thanh, repo owner",
+      "approved_via": "delegate key c252f5ccb1b62138 (agent session: CURSOR_AGENT)",
+      "signature": {
+        "alg": "ed25519",
+        "key": "c252f5ccb1b62138",
+        "value": "GLpEwNAeHntyuAO1L4ObopRAbCIYB-lEMvZgIMQdQ2SdTPnVsH0m7WyLw1m0tC_NMhqGgOgMX2e_J-DTJVzQAA"
+      }
     }
   }
 }

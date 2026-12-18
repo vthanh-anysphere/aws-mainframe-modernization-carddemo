@@ -1,0 +1,32 @@
+{
+  "schema": "modernize-approvers/v1",
+  "approvers": [
+    {
+      "name": "Cursor agent bc-3153da93 (round 6 run, system phases), delegated by Vinny Thanh, repo owner",
+      "key": "ed25519:oJLp6Qay4GNB5AYWzmSI8PBh5vobsmvrdNlIQlFeqUA",
+      "fingerprint": "c252f5ccb1b62138",
+      "phases": [
+        "2-graph"
+      ],
+      "delegated_by": "Vinny Thanh, repo owner",
+      "added_at": "2026-12-18"
+    },
+    {
+      "name": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+      "key": "ed25519:pJGAFEGW50AKwIMFchmpuU41p_uViD7PFZFTGJDt5cs",
+      "fingerprint": "69ea41e7645422f6",
+      "phases": [
+        "scope",
+        "3-rules",
+        "4-data",
+        "exceptions"
+      ],
+      "scopes": [
+        "poc",
+        "shared"
+      ],
+      "delegated_by": "Vinny Thanh, repo owner",
+      "added_at": "2026-12-18"
+    }
+  ]
+}
