@@ -1,4 +1,5 @@
 {
+  "schema": "runner-state/v2",
   "phases": {
     "0-readiness": {
       "status": "passed",
@@ -13,10 +14,60 @@
       "outputs_hash": "d37d7f5372c66e8c"
     },
     "2-graph": {
-      "status": "awaiting-approval",
+      "status": "approved",
       "at": "2026-12-18T00:23:36.399Z",
       "runtime": "ide",
-      "outputs_hash": "bf8088c1aef28fde"
+      "outputs_hash": "bf8088c1aef28fde",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "note": "Delegated approval authorized by Vinny Thanh for round 5 run only; graph gate passed",
+      "approved_at": "2026-12-18T00:24:49.296Z",
+      "delegated_by": "Vinny Thanh, repo owner",
+      "approved_via": "delegate key 3cdc52b42ad16b2b (agent session: CURSOR_AGENT)",
+      "signature": {
+        "alg": "ed25519",
+        "key": "3cdc52b42ad16b2b",
+        "value": "1ZBXHaoXZ2Rs1l9s34QiPS-Bi9s_vsdsv_Z7TSrAuntL8wG5A9nWEtugasrHFskwj3yu6t7wsNQKZGfVVRmyAA"
+      }
+    }
+  },
+  "scopes": {
+    "poc": {
+      "phases": {},
+      "definition": {
+        "status": "approved",
+        "at": "2026-12-18T00:24:59.259Z",
+        "runtime": "ide",
+        "closure_hash": "7337d51fa82e2c72",
+        "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+        "note": "Delegated, round 5 run only; scope gate passed",
+        "approved_at": "2026-12-18T00:25:04.334Z",
+        "delegated_by": "Vinny Thanh, repo owner",
+        "approved_via": "delegate key 3cdc52b42ad16b2b (agent session: CURSOR_AGENT)",
+        "signature": {
+          "alg": "ed25519",
+          "key": "3cdc52b42ad16b2b",
+          "value": "StJCB3wXlI1ihw2CzhbzZ2_5qgWRt8j_BsVEOXaI-Oe1tASPLcozk5WcrScK4aBslXA6ZITXyWEoPSSStPzuAw"
+        }
+      }
+    },
+    "shared": {
+      "phases": {},
+      "definition": {
+        "status": "approved",
+        "at": "2026-12-18T00:25:03.794Z",
+        "runtime": "ide",
+        "closure_hash": "c159b4ee092ff355",
+        "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+        "note": "Delegated, round 5 run only; scope gate passed",
+        "approved_at": "2026-12-18T00:25:04.062Z",
+        "delegated_by": "Vinny Thanh, repo owner",
+        "approved_via": "delegate key 3cdc52b42ad16b2b (agent session: CURSOR_AGENT)",
+        "signature": {
+          "alg": "ed25519",
+          "key": "3cdc52b42ad16b2b",
+          "value": "IbepVXwWGJiZS-ELThnEMqddVgwVUsCy3yNiECFADlIGCWfA9kPIUND05qImZX7l51__zZcUYQq5HyyEl6mNBw"
+        }
+      }
     }
   }
 }

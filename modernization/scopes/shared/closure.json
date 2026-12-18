@@ -1,0 +1,138 @@
+{
+  "schema": "migration-scope/v1",
+  "id": "shared",
+  "title": "Shared contracts",
+  "kind": "foundation",
+  "copybooks": {
+    "owned": [
+      {
+        "copybook": "CIPAUDTY",
+        "used_by_scopes": []
+      },
+      {
+        "copybook": "CIPAUSMY",
+        "used_by_scopes": []
+      },
+      {
+        "copybook": "COCOM01Y",
+        "used_by_scopes": [
+          "poc"
+        ]
+      },
+      {
+        "copybook": "COTTL01Y",
+        "used_by_scopes": [
+          "poc"
+        ]
+      },
+      {
+        "copybook": "CSDAT01Y",
+        "used_by_scopes": [
+          "poc"
+        ]
+      },
+      {
+        "copybook": "CSMSG01Y",
+        "used_by_scopes": [
+          "poc"
+        ]
+      },
+      {
+        "copybook": "CSMSG02Y",
+        "used_by_scopes": [
+          "poc"
+        ]
+      },
+      {
+        "copybook": "CSSETATY",
+        "used_by_scopes": [
+          "poc"
+        ]
+      },
+      {
+        "copybook": "CSSTRPFY",
+        "used_by_scopes": [
+          "poc"
+        ]
+      },
+      {
+        "copybook": "CSUSR01Y",
+        "used_by_scopes": [
+          "poc"
+        ]
+      },
+      {
+        "copybook": "CSUTLDWY",
+        "used_by_scopes": [
+          "poc"
+        ]
+      },
+      {
+        "copybook": "CVACT01Y",
+        "used_by_scopes": [
+          "poc"
+        ]
+      },
+      {
+        "copybook": "CVACT02Y",
+        "used_by_scopes": [
+          "poc"
+        ]
+      },
+      {
+        "copybook": "CVACT03Y",
+        "used_by_scopes": []
+      },
+      {
+        "copybook": "CVCRD01Y",
+        "used_by_scopes": [
+          "poc"
+        ]
+      },
+      {
+        "copybook": "CVCUS01Y",
+        "used_by_scopes": []
+      },
+      {
+        "copybook": "CVTRA05Y",
+        "used_by_scopes": []
+      },
+      {
+        "copybook": "DCLTRTYP",
+        "used_by_scopes": [
+          "poc"
+        ]
+      },
+      {
+        "copybook": "IMSFUNCS",
+        "used_by_scopes": []
+      },
+      {
+        "copybook": "PAUTBPCB",
+        "used_by_scopes": []
+      }
+    ],
+    "shared": []
+  },
+  "data_stores": [
+    {
+      "store": "DSN:AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+      "owner": "shared",
+      "used_by_scopes": [
+        "poc"
+      ]
+    }
+  ],
+  "programs": {
+    "owned": [],
+    "depends_on": []
+  },
+  "entry_points": {
+    "transactions": [],
+    "jobs": []
+  },
+  "boundary": [],
+  "loc": 0,
+  "waves": [],
+  "closure_hash": "c159b4ee092ff355"
+}
