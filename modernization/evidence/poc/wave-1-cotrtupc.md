@@ -1,0 +1,13 @@
+# Evidence: 6-generate, scope poc, wave-1 (COTRTUPC)
+
+Written before any code. The reviewer accepts the change on these artifacts, not on the diff.
+`tools/evidence_check.py` checks the declaration (phase 6 gate) and that every artifact exists (phase 7 gate, CI).
+
+| Kind | Artifact | What it must show |
+|---|---|---|
+| rule-traceability | modernization/rules/poc/TRACEABILITY.md | BR-COTRTUPC-001 to BR-COTRTUPC-046, each cited in main code and in a test |
+| parity-diff | modernization/parity/poc/report.md | no measured cases for this program: online programs are not measured (CICS/MQ), see modernization/parity/poc/HARNESS.md (case poc-cotrtupc-maintain, not measured: needs a CICS runtime with Db2 attach) |
+| statechart | modernization/statecharts/cotrtupc.md | the screen states kept in TTUP-CHANGE-ACTION between key presses (COTRTUPC.cbl:296-327) and every transition between them, generated from `TypeUpdateMachine.mermaid()` |
+| property-tests | migrated/src/test/java/com/carddemo/modernization/transactiontypeupdate/application/TypeUpdateStatefulPropertyTest.java | for any sequence of keys and typed values: every stored state change is a declared statechart transition; the table changes only on F5 in state N (save) or F4 in state 9 (delete); F3 always transfers with the caller recorded as COTRTUPC/CTTU and user type A; a key not accepted in the state keeps the stored state and shows 'Invalid key pressed' unless a reset applies (BR-COTRTUPC-008); the returned re-entry flag is always set; every saved description is exactly 50 characters (BR-COTRTUPC-024) |
+| property-tests | migrated/src/test/java/com/carddemo/modernization/transactiontypeupdate/domain/TypeUpdateEditsPropertyTest.java | the code edit accepts exactly the 2-character values that NUMVAL accepts and are not zero, and stores the unsigned whole part as 2 digits (BR-COTRTUPC-009/010); the description edit accepts exactly the values made of A-Z, a-z, 0-9 and spaces with at least one non-space (BR-COTRTUPC-019); every error-line text is at most 75 characters and the first message of a key press is never replaced (BR-COTRTUPC-038); the information line is centred at (40 - length) / 2 + 1 |
+| edge-case-summary | migrated/src/test/java/com/carddemo/modernization/transactiontypeupdate/application/TypeUpdateTransactionTest.java | scripted-store runs of every path: fresh start, caller arrival, rejected keys (the full key-by-state acceptance table is in domain/TypeUpdateMachineTest.java), lookup found / not found / read error, save update / insert / lock (-911) / update error / insert error, delete success / child rows (-532) / other error, unexpected-state abend, system abend; the reproduced defects of BR-COTRTUPC-003/010/013/015/016/020/023/024/026/027/032/034 |

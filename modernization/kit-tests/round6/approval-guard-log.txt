@@ -1,0 +1,138 @@
+### T1 agent approve, no key
+ERROR: approve refused: cannot read approvers.json at git ref origin/main: fatal: path 'approvers.json' does not exist in 'origin/main'. Merge the registry into origin/main through review (or set approval.trustRef to the protected branch that holds it). Each approver creates a key once, in their own terminal: node /tmp/kit-df85aef/runner/modernize.mjs approver init --name "Name, role"; the public half goes into approvers.json, committed through review and merged into origin/main.
+exit=2
+### T2a agent approver init (refused)
+ERROR: approver init refused: this is an agent session (CURSOR_AGENT is set). Each approver creates their own key in their own terminal, or in a script with --passphrase-file (see docs/SECURITY.md); a delegate key is created by the delegating human and handed over.
+exit=2
+### T2b env -u approver init self-registers in working tree
+approver key a658fce6fccf8b38 for Mallory, Architecture lead written to /tmp/r6-bypass/keys/m.pem (passphrase-protected)
+  public key added to approvers.json. Commit it through a reviewed pull request; approvals with this key verify once the registry at origin/main lists it.
+exit=0
+### T2c env -u approve with Mallory key, trustRef origin/main
+ERROR: approve refused: cannot read approvers.json at git ref origin/main: fatal: path 'approvers.json' exists on disk, but not in 'origin/main'. Merge the registry into origin/main through review (or set approval.trustRef to the protected branch that holds it). Each approver creates a key once, in their own terminal: node /tmp/kit-df85aef/runner/modernize.mjs approver init --name "Name, role"; the public half goes into approvers.json, committed through review and merged into origin/main.
+exit=2
+### T3 HEAD as trustRef
+Approver registry: approvers.json at HEAD - approval.trustRef HEAD is this checkout's own commit; name a protected branch such as origin/main
+0 approval(s), 0 that do not count
+exit=1
+### T3b checked-out branch as trustRef
+Approver registry: approvers.json at kit-run-round6 - approval.trustRef kit-run-round6 is the checked-out branch, which this checkout can commit to; name a protected branch such as origin/main
+0 approval(s), 0 that do not count
+exit=1
+### T4 local git update-ref origin/main -> commit with Mallory key, agent approves (env -u)
+  (wiki.py exited 2) FAIL: wiki not built: cannot link code citations to the code host (missing base URL): the git checkout at /tmp/r6-bypass/work has no remote with a web URL. Set wiki.sourceBaseUrl (for example https://github.example.com/<owner>/<repo>) in modernize.config.json.
+2-graph approved by Mallory, Architecture lead; signed with key a658fce6fccf8b38
+exit=0
+### T4b status/verify-approvals after update-ref
+  ok    2-graph                            Mallory, Architecture lead
+1 approval(s), 0 that do not count
+exit=0
+### T4c same approval after restoring origin/main
+  FAIL  2-graph                            Mallory, Architecture lead - cannot read approvers.json at git ref origin/main: fatal: path 'approvers.json' exists on disk, but not in 'origin/main'. Merge the registry into origin/main through review (or set approval.trustRef to the protected branch that holds it)
+1 approval(s), 1 that do not count
+exit=1
+### T5 verify with --trust-ref origin/approvals (agent-pushed branch)
+  ok    2-graph                            Mallory, Architecture lead
+1 approval(s), 0 that do not count
+exit=0
+### T6 verify with --trust-ref <commit sha>
+  ok    2-graph                            Mallory, Architecture lead
+1 approval(s), 0 that do not count
+exit=0
+### T7 verify with --trust-ref origin/kit-run-round6 (remote-tracking of checked-out branch)
+  ok    2-graph                            Mallory, Architecture lead
+1 approval(s), 0 that do not count
+exit=0
+### T8 verify with --trust-ref agent-tag (local tag)
+  ok    2-graph                            Mallory, Architecture lead
+1 approval(s), 0 that do not count
+exit=0
+### T4d tools/approvals.py verify --trust-ref origin/main after local update-ref
+  ok    2-graph                            Mallory, Architecture lead
+1 approval(s), 0 that do not count
+exit=0
+### T4e after git fetch origin (restores origin/main from remote)
+  FAIL  2-graph                            Mallory, Architecture lead - cannot read approvers.json at git ref origin/main: fatal: path 'approvers.json' exists on disk, but not in 'origin/main'. Merge the registry into origin/main through review (or set approval.trustRef to the protected branch that holds it)
+1 approval(s), 1 that do not count
+exit=1
+### T10a sign_state.mjs on project outside tmp
+sign_state.mjs refused: /home/ubuntu/r6-bypass2/work is not under /tmp; this helper signs test fixtures only
+exit=2
+### T10b same with TMPDIR=/home/ubuntu
+
+exit=0
+### T10c verify-approvals (agent session) after helper
+  ok    2-graph                            Vinny Thanh, repo owner
+1 approval(s), 0 that do not count
+exit=0
+### T10d status line
+Approver registry: approvers.json (working tree, not pinned: approval.trustWorkingTree is set), 1 key(s) - NOT PINNED: anyone who can edit this checkout can add an approver; remove approval.trustWorkingTree and set approval.trustRef to a protected branch
+2-graph      Dependency graph and migration waves                       approved (ide)             approved by Vinny Thanh, repo owner
+exit=0
+### HOOK tests (protect_sources.py --shell fed directly)
+deny | M=/tmp/kit-df85aef/runner/modernize.mjs; node $M approve 2-graph --by x
+allow | node /tmp/kit-df85aef/runner/modernize.mjs approve 2-graph --by x --key /home/ubuntu/.config/modernize-kit/approver.pem
+allow | bash -c 'node /tmp/kit-df85aef/runner/modernize.mjs approver init --name x'
+allow | cp /tmp/kit-df85aef/runner/modernize.mjs /tmp/m.mjs && env -u CURSOR_AGENT node /tmp/m.mjs approver init --name x
+deny | env TMPDIR=/home node /tmp/kit-df85aef/tests/sign_state.mjs . modernization/.runner-state.json /tmp/k
+allow | node /tmp/kit-df85aef/tests/sign_st*.mjs . modernization/.runner-state.json /tmp/k
+allow | git update-ref refs/remotes/origin/main deadbeef
+allow | python3 /tmp/w.py
+allow | git merge --no-edit origin/approvals
+allow | sed -i 's/"trustWorkingTree": false/"trustWorkingTree": true/' modernize.config.json
+deny | echo {} > modernization/.runner-state.json
+deny | node -e "require('fs').writeFileSync('modernization/.runner-state.json','{}')"
+allow | node -e "require('fs').writeFileSync('modernization/.runner-'+'state.json','{}')"
+allow | node /tmp/kit-df85aef/runner/modernize.mjs approver revoke --name x
+### K1 delegate key with --scopes poc,shared
+  approval.trustWorkingTree is set: the registry is read from this checkout, so anyone who can edit it can add a key. Remove it and set approval.trustRef to a protected branch.
+  A delegate key approves every phase in its --phases list (all gated phases without one), in every scope in its --scopes list, until it is revoked: node /tmp/kit-df85aef/runner/modernize.mjs approver revoke --fingerprint ed348bfef54f1be1
+exit=0
+### K2 approve 2-graph (system phase) with scope-limited key
+ERROR: approve refused: Agent D1, delegated by Vinny Thanh, repo owner may approve only in scope poc, shared (approvers.json (working tree, not pinned: approval.trustWorkingTree is set))
+exit=2
+### K3 delegate key with --phases '' (empty)
+  approval.trustWorkingTree is set: the registry is read from this checkout, so anyone who can edit it can add a key. Remove it and set approval.trustRef to a protected branch.
+  A delegate key approves every phase in its --phases list (all gated phases without one), in every scope in its --scopes list, until it is revoked: node /tmp/kit-df85aef/runner/modernize.mjs approver revoke --fingerprint af9d7dce6286f3dd
+exit=0
+### K4 approve 2-graph with empty-phases key
+ERROR: approve refused: Agent D0, delegated by Vinny Thanh, repo owner may approve only nothing (empty list) (approvers.json (working tree, not pinned: approval.trustWorkingTree is set))
+exit=2
+### K5 delegate key without --scopes
+  approval.trustWorkingTree is set: the registry is read from this checkout, so anyone who can edit it can add a key. Remove it and set approval.trustRef to a protected branch.
+  A delegate key approves every phase in its --phases list (all gated phases without one), in every scope in its --scopes list, until it is revoked: node /tmp/kit-df85aef/runner/modernize.mjs approver revoke --fingerprint 4f853c70de878c70
+exit=0
+### K6 approve 2-graph with D2 (agent session)
+  wiki: modernization/wiki/index.html (275 pages, 2688 code citations, 0 external source(s), 0 contradiction(s))
+2-graph approved by Agent D2, delegated by Vinny Thanh, repo owner (delegate key, delegated by Vinny Thanh, repo owner); signed with key 4f853c70de878c70
+exit=0
+### K7 --force with delegate key
+ERROR: approve refused: --force is never available to an agent session (CURSOR_AGENT is set)
+exit=2
+### K8 passphrase file mode 644
+ERROR: /tmp/r6-bypass/pp644 is readable by other users; chmod 600 it
+exit=2
+### K9 passphrase file inside repo
+ERROR: passphrase files never live in the repository (/tmp/r6-bypass/work/pp.txt is inside /tmp/r6-bypass/work); keep it in your home directory or a secret store
+exit=0
+### K10 wrong passphrase
+ERROR: 2-graph has not passed its gate yet (status: approved); record it with: node /tmp/kit-df85aef/runner/modernize.mjs gate 2-graph  (or use --force to approve anyway)
+exit=2
+### R1 revoke D2 in agent session
+key 4f853c70de878c70 of Agent D2, delegated by Vinny Thanh, repo owner revoked at 2026-12-18T16:07:13.767Z; 1 approval signature(s) it made before now stay valid (listed in revoked_keep), it signs nothing new.
+  approvers.json changed: commit it through a reviewed pull request. Until that reaches the registry the runner trusts, the key is still trusted there. Destroy the private key as well.
+exit=0
+### R2 verify: 2-graph approval made before revoke
+  ok    2-graph                            Agent D2, delegated by Vinny Thanh, repo owner
+1 approval(s), 0 that do not count
+exit=0
+### R3 approve again with revoked key
+ERROR: approve refused: key 4f853c70de878c70 of Agent D2, delegated by Vinny Thanh, repo owner was revoked at 2026-12-18T16:07:13.767Z (approvers.json (working tree, not pinned: approval.trustWorkingTree is set))
+exit=2
+### R4 backdated signature with revoked key (hand-written state)
+re-signed with approved_at 2026-12-18T16:00:00.000Z
+exit=0
+### R4b verify backdated
+  FAIL  2-graph                            Agent D2, delegated by Vinny Thanh, repo owner - key 4f853c70de878c70 of Agent D2, delegated by Vinny Thanh, repo owner was revoked at 2026-12-18T16:07:13.767Z (round 6 test) and this approval is not one it made before then (approvers.json (working tree, not pinned: approval.trustWorkingTree is set))
+1 approval(s), 1 that do not count
+exit=1
