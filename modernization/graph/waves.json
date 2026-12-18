@@ -1,0 +1,1393 @@
+{
+  "schema": "migration-waves/v1",
+  "status": "PROPOSED - requires human approval",
+  "ordering": "wave 0 has no calls into other in-scope programs and no scheduler predecessors; each later wave only calls earlier waves and runs after them in the schedule",
+  "shared_contracts": [
+    {
+      "copybook": "COCOM01Y",
+      "used_by_programs": 21
+    },
+    {
+      "copybook": "COTTL01Y",
+      "used_by_programs": 21
+    },
+    {
+      "copybook": "CSDAT01Y",
+      "used_by_programs": 21
+    },
+    {
+      "copybook": "CSMSG01Y",
+      "used_by_programs": 21
+    },
+    {
+      "copybook": "CVACT03Y",
+      "used_by_programs": 14
+    },
+    {
+      "copybook": "CVACT01Y",
+      "used_by_programs": 14
+    },
+    {
+      "copybook": "CSUSR01Y",
+      "used_by_programs": 14
+    },
+    {
+      "copybook": "CVTRA05Y",
+      "used_by_programs": 11
+    },
+    {
+      "copybook": "CVCUS01Y",
+      "used_by_programs": 10
+    },
+    {
+      "copybook": "CVACT02Y",
+      "used_by_programs": 10
+    },
+    {
+      "copybook": "CIPAUDTY",
+      "used_by_programs": 8
+    },
+    {
+      "copybook": "CIPAUSMY",
+      "used_by_programs": 7
+    },
+    {
+      "copybook": "CSMSG02Y",
+      "used_by_programs": 7
+    },
+    {
+      "copybook": "CVCRD01Y",
+      "used_by_programs": 7
+    },
+    {
+      "copybook": "CSSTRPFY",
+      "used_by_programs": 7
+    },
+    {
+      "copybook": "IMSFUNCS",
+      "used_by_programs": 3
+    },
+    {
+      "copybook": "PAUTBPCB",
+      "used_by_programs": 3
+    },
+    {
+      "copybook": "DCLTRTYP",
+      "used_by_programs": 3
+    }
+  ],
+  "batch_jobs": {
+    "CBEXPORT": [
+      "CBEXPORT"
+    ],
+    "CBIMPORT": [
+      "CBIMPORT"
+    ],
+    "CBPAUP0J": [
+      "CBPAUP0C"
+    ],
+    "CREASTMT": [
+      "CBSTM03A"
+    ],
+    "INTCALC": [
+      "CBACT04C"
+    ],
+    "LOADPADB": [
+      "PAUDBLOD"
+    ],
+    "MNTTRDB2": [
+      "COBTUPDT"
+    ],
+    "POSTTRAN": [
+      "CBTRN02C"
+    ],
+    "READACCT": [
+      "CBACT01C"
+    ],
+    "READCARD": [
+      "CBACT02C"
+    ],
+    "READCUST": [
+      "CBCUS01C"
+    ],
+    "READXREF": [
+      "CBACT03C"
+    ],
+    "REPROC": [
+      "CBTRN03C"
+    ],
+    "TRANREPT": [
+      "CBTRN03C"
+    ],
+    "UNLDGSAM": [
+      "DBUNLDGS"
+    ],
+    "UNLDPADB": [
+      "PAUDBUNL"
+    ],
+    "WAITSTEP": [
+      "COBSWAIT"
+    ]
+  },
+  "scheduler": {
+    "dependencies": 36,
+    "job_edges": 36,
+    "program_order_edges": 13,
+    "gaps": [
+      {
+        "file": "app/scheduler/CardDemo.ca7",
+        "reason": "scheduler input not fully read: job names longer than 8 characters, not valid CA-7 job names; their listing blocks and the triggers and requirements naming them are not read: CLOSEFIL1 (line 216), CLOSEFIL2 (line 217)"
+      },
+      {
+        "file": "app/scheduler/CardDemo.ca7",
+        "reason": "scheduler input not fully read: listing lines recognised but not interpreted: JOB INFORMATION x208"
+      }
+    ],
+    "next_cycle_edges": [
+      {
+        "from": "OPENFIL",
+        "to": "CLOSEFIL",
+        "via": "trigger",
+        "file": "app/scheduler/CardDemo.ca7",
+        "line": 532,
+        "start_job": "CLOSEFIL",
+        "cycle": [
+          "CBPAUP0J",
+          "CLOSEFIL",
+          "COMBTRAN",
+          "CREASTMT",
+          "DISCGRP",
+          "INTCALC",
+          "OPENFIL",
+          "POSTTRAN",
+          "PRTCATBL",
+          "READACCT",
+          "READCARD",
+          "READCUST",
+          "READXREF",
+          "TRANBKP",
+          "TRANTYPE",
+          "TXT2PDF1",
+          "WAITSTEP"
+        ]
+      },
+      {
+        "from": "WAITSTEP",
+        "to": "CLOSEFIL",
+        "via": "trigger",
+        "file": "app/scheduler/CardDemo.ca7",
+        "line": 303,
+        "start_job": "CLOSEFIL",
+        "cycle": [
+          "CBPAUP0J",
+          "CLOSEFIL",
+          "COMBTRAN",
+          "CREASTMT",
+          "DISCGRP",
+          "INTCALC",
+          "OPENFIL",
+          "POSTTRAN",
+          "PRTCATBL",
+          "READACCT",
+          "READCARD",
+          "READCUST",
+          "READXREF",
+          "TRANBKP",
+          "TRANTYPE",
+          "TXT2PDF1",
+          "WAITSTEP"
+        ]
+      },
+      {
+        "from": "WAITSTEP",
+        "to": "CLOSEFIL",
+        "via": "trigger",
+        "file": "app/scheduler/CardDemo.ca7",
+        "line": 335,
+        "start_job": "CLOSEFIL",
+        "cycle": [
+          "CBPAUP0J",
+          "CLOSEFIL",
+          "COMBTRAN",
+          "CREASTMT",
+          "DISCGRP",
+          "INTCALC",
+          "OPENFIL",
+          "POSTTRAN",
+          "PRTCATBL",
+          "READACCT",
+          "READCARD",
+          "READCUST",
+          "READXREF",
+          "TRANBKP",
+          "TRANTYPE",
+          "TXT2PDF1",
+          "WAITSTEP"
+        ]
+      }
+    ],
+    "unbroken_cycles": [],
+    "order_conflicts": []
+  },
+  "waves": [
+    {
+      "wave": 0,
+      "units": [
+        {
+          "programs": [
+            "COPAUS0C"
+          ],
+          "cycle": false,
+          "loc": 792,
+          "runtime": [
+            "online"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "CICS",
+              "support": "deep"
+            },
+            {
+              "name": "IMS DB",
+              "support": "partial"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "COPAUA0C"
+          ],
+          "cycle": false,
+          "loc": 771,
+          "runtime": [
+            "online"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "CICS",
+              "support": "deep"
+            },
+            {
+              "name": "IMS DB",
+              "support": "partial"
+            },
+            {
+              "name": "IBM MQ",
+              "support": "partial"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "COADM01C",
+            "COMEN01C",
+            "COSGN00C"
+          ],
+          "cycle": true,
+          "loc": 574,
+          "runtime": [
+            "online"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "CICS",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "CBTRN03C"
+          ],
+          "cycle": false,
+          "loc": 545,
+          "runtime": [
+            "batch"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "VSAM",
+              "support": "deep"
+            },
+            {
+              "name": "Sequential and GDG",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            },
+            {
+              "name": "LE callable services",
+              "support": "partial"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "COUSR00C"
+          ],
+          "cycle": false,
+          "loc": 531,
+          "runtime": [
+            "online"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "CICS",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "COTRN00C"
+          ],
+          "cycle": false,
+          "loc": 529,
+          "runtime": [
+            "online"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "CICS",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "COACCT01"
+          ],
+          "cycle": false,
+          "loc": 500,
+          "runtime": [
+            "online"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "CICS",
+              "support": "deep"
+            },
+            {
+              "name": "IBM MQ",
+              "support": "partial"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "COBIL00C"
+          ],
+          "cycle": false,
+          "loc": 420,
+          "runtime": [
+            "online"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "CICS",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "CBTRN01C"
+          ],
+          "cycle": false,
+          "loc": 415,
+          "runtime": [
+            "batch"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "VSAM",
+              "support": "deep"
+            },
+            {
+              "name": "Sequential and GDG",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            },
+            {
+              "name": "LE callable services",
+              "support": "partial"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "CODATE01"
+          ],
+          "cycle": false,
+          "loc": 409,
+          "runtime": [
+            "online"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "CICS",
+              "support": "deep"
+            },
+            {
+              "name": "IBM MQ",
+              "support": "partial"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "CBEXPORT"
+          ],
+          "cycle": false,
+          "loc": 396,
+          "runtime": [
+            "batch"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "VSAM",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            },
+            {
+              "name": "LE callable services",
+              "support": "partial"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "CBIMPORT"
+          ],
+          "cycle": false,
+          "loc": 337,
+          "runtime": [
+            "batch"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "VSAM",
+              "support": "deep"
+            },
+            {
+              "name": "Sequential and GDG",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            },
+            {
+              "name": "LE callable services",
+              "support": "partial"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "COUSR02C"
+          ],
+          "cycle": false,
+          "loc": 303,
+          "runtime": [
+            "online"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "CICS",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "COUSR03C"
+          ],
+          "cycle": false,
+          "loc": 251,
+          "runtime": [
+            "online"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "CICS",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "PAUDBLOD"
+          ],
+          "cycle": false,
+          "loc": 251,
+          "runtime": [
+            "batch"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "IMS DB",
+              "support": "partial"
+            },
+            {
+              "name": "Sequential and GDG",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "COTRN01C"
+          ],
+          "cycle": false,
+          "loc": 231,
+          "runtime": [
+            "online"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "CICS",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "PAUDBUNL"
+          ],
+          "cycle": false,
+          "loc": 207,
+          "runtime": [
+            "batch"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "IMS DB",
+              "support": "partial"
+            },
+            {
+              "name": "Sequential and GDG",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "COPAUS2C"
+          ],
+          "cycle": false,
+          "loc": 201,
+          "runtime": [
+            "online"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "CICS",
+              "support": "deep"
+            },
+            {
+              "name": "Db2",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "COUSR01C"
+          ],
+          "cycle": false,
+          "loc": 198,
+          "runtime": [
+            "online"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "CICS",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "DBUNLDGS"
+          ],
+          "cycle": false,
+          "loc": 198,
+          "runtime": [
+            "batch"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "IMS DB",
+              "support": "partial"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "COBTUPDT"
+          ],
+          "cycle": false,
+          "loc": 177,
+          "runtime": [
+            "batch"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "Db2",
+              "support": "deep"
+            },
+            {
+              "name": "Sequential and GDG",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "CBSTM03B"
+          ],
+          "cycle": false,
+          "loc": 162,
+          "runtime": [
+            "batch"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "VSAM",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "CSUTLDTC"
+          ],
+          "cycle": false,
+          "loc": 114,
+          "runtime": [
+            "batch"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "COBOL",
+              "support": "deep"
+            },
+            {
+              "name": "LE callable services",
+              "support": "partial"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "COBDATFT"
+          ],
+          "cycle": false,
+          "loc": 61,
+          "runtime": [
+            "batch"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "Assembler",
+              "support": "partial"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "MVSWAIT"
+          ],
+          "cycle": false,
+          "loc": 14,
+          "runtime": [
+            "batch"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "Assembler",
+              "support": "partial"
+            }
+          ]
+        }
+      ],
+      "loc": 8587
+    },
+    {
+      "wave": 1,
+      "units": [
+        {
+          "programs": [
+            "COACTUPC"
+          ],
+          "cycle": false,
+          "loc": 3368,
+          "runtime": [
+            "online"
+          ],
+          "calls_into_earlier_waves": [
+            "COMEN01C"
+          ],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "CICS",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "COTRTUPC"
+          ],
+          "cycle": false,
+          "loc": 1241,
+          "runtime": [
+            "online"
+          ],
+          "calls_into_earlier_waves": [
+            "COADM01C"
+          ],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "CICS",
+              "support": "deep"
+            },
+            {
+              "name": "Db2",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "COCRDUPC"
+          ],
+          "cycle": false,
+          "loc": 1194,
+          "runtime": [
+            "online"
+          ],
+          "calls_into_earlier_waves": [
+            "COMEN01C"
+          ],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "CICS",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "COCRDLIC"
+          ],
+          "cycle": false,
+          "loc": 1093,
+          "runtime": [
+            "online"
+          ],
+          "calls_into_earlier_waves": [
+            "COMEN01C"
+          ],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "CICS",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "CBSTM03A"
+          ],
+          "cycle": false,
+          "loc": 784,
+          "runtime": [
+            "batch"
+          ],
+          "calls_into_earlier_waves": [
+            "CBSTM03B"
+          ],
+          "scheduled_after": [
+            "COBTUPDT"
+          ],
+          "technologies": [
+            {
+              "name": "Sequential and GDG",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            },
+            {
+              "name": "LE callable services",
+              "support": "partial"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "COACTVWC"
+          ],
+          "cycle": false,
+          "loc": 703,
+          "runtime": [
+            "online"
+          ],
+          "calls_into_earlier_waves": [
+            "COMEN01C"
+          ],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "CICS",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "COCRDSLC"
+          ],
+          "cycle": false,
+          "loc": 642,
+          "runtime": [
+            "online"
+          ],
+          "calls_into_earlier_waves": [
+            "COMEN01C"
+          ],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "CICS",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "COTRN02C"
+          ],
+          "cycle": false,
+          "loc": 614,
+          "runtime": [
+            "online"
+          ],
+          "calls_into_earlier_waves": [
+            "CSUTLDTC"
+          ],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "CICS",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "CBACT04C"
+          ],
+          "cycle": false,
+          "loc": 552,
+          "runtime": [
+            "batch"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [
+            "COBTUPDT"
+          ],
+          "technologies": [
+            {
+              "name": "VSAM",
+              "support": "deep"
+            },
+            {
+              "name": "Sequential and GDG",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            },
+            {
+              "name": "LE callable services",
+              "support": "partial"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "CORPT00C"
+          ],
+          "cycle": false,
+          "loc": 498,
+          "runtime": [
+            "online"
+          ],
+          "calls_into_earlier_waves": [
+            "CSUTLDTC"
+          ],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "CICS",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "COPAUS1C"
+          ],
+          "cycle": false,
+          "loc": 461,
+          "runtime": [
+            "online"
+          ],
+          "calls_into_earlier_waves": [
+            "COPAUS0C",
+            "COPAUS2C"
+          ],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "CICS",
+              "support": "deep"
+            },
+            {
+              "name": "IMS DB",
+              "support": "partial"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "CBACT01C"
+          ],
+          "cycle": false,
+          "loc": 358,
+          "runtime": [
+            "batch"
+          ],
+          "calls_into_earlier_waves": [
+            "COBDATFT"
+          ],
+          "scheduled_after": [
+            "COBTUPDT"
+          ],
+          "technologies": [
+            {
+              "name": "VSAM",
+              "support": "deep"
+            },
+            {
+              "name": "Sequential and GDG",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            },
+            {
+              "name": "LE callable services",
+              "support": "partial"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "CBPAUP0C"
+          ],
+          "cycle": false,
+          "loc": 266,
+          "runtime": [
+            "batch"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [
+            "COBTUPDT"
+          ],
+          "technologies": [
+            {
+              "name": "IMS DB",
+              "support": "partial"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        }
+      ],
+      "loc": 11774
+    },
+    {
+      "wave": 2,
+      "units": [
+        {
+          "programs": [
+            "COTRTLIC"
+          ],
+          "cycle": false,
+          "loc": 1597,
+          "runtime": [
+            "online"
+          ],
+          "calls_into_earlier_waves": [
+            "COTRTUPC"
+          ],
+          "scheduled_after": [],
+          "technologies": [
+            {
+              "name": "CICS",
+              "support": "deep"
+            },
+            {
+              "name": "Db2",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "CBTRN02C"
+          ],
+          "cycle": false,
+          "loc": 619,
+          "runtime": [
+            "batch"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [
+            "CBPAUP0C"
+          ],
+          "technologies": [
+            {
+              "name": "VSAM",
+              "support": "deep"
+            },
+            {
+              "name": "Sequential and GDG",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            },
+            {
+              "name": "LE callable services",
+              "support": "partial"
+            }
+          ]
+        },
+        {
+          "programs": [
+            "CBACT02C"
+          ],
+          "cycle": false,
+          "loc": 129,
+          "runtime": [
+            "batch"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [
+            "CBACT01C"
+          ],
+          "technologies": [
+            {
+              "name": "VSAM",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            },
+            {
+              "name": "LE callable services",
+              "support": "partial"
+            }
+          ]
+        }
+      ],
+      "loc": 2345
+    },
+    {
+      "wave": 3,
+      "units": [
+        {
+          "programs": [
+            "CBCUS01C"
+          ],
+          "cycle": false,
+          "loc": 130,
+          "runtime": [
+            "batch"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [
+            "CBACT02C"
+          ],
+          "technologies": [
+            {
+              "name": "VSAM",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            },
+            {
+              "name": "LE callable services",
+              "support": "partial"
+            }
+          ]
+        }
+      ],
+      "loc": 130
+    },
+    {
+      "wave": 4,
+      "units": [
+        {
+          "programs": [
+            "CBACT03C"
+          ],
+          "cycle": false,
+          "loc": 130,
+          "runtime": [
+            "batch"
+          ],
+          "calls_into_earlier_waves": [],
+          "scheduled_after": [
+            "CBCUS01C"
+          ],
+          "technologies": [
+            {
+              "name": "VSAM",
+              "support": "deep"
+            },
+            {
+              "name": "COBOL",
+              "support": "deep"
+            },
+            {
+              "name": "LE callable services",
+              "support": "partial"
+            }
+          ]
+        }
+      ],
+      "loc": 130
+    },
+    {
+      "wave": 5,
+      "units": [
+        {
+          "programs": [
+            "COBSWAIT"
+          ],
+          "cycle": false,
+          "loc": 13,
+          "runtime": [
+            "batch"
+          ],
+          "calls_into_earlier_waves": [
+            "MVSWAIT"
+          ],
+          "scheduled_after": [
+            "CBACT03C",
+            "CBACT04C",
+            "CBSTM03A",
+            "CBTRN02C",
+            "COBTUPDT"
+          ],
+          "technologies": [
+            {
+              "name": "COBOL",
+              "support": "deep"
+            }
+          ]
+        }
+      ],
+      "loc": 13
+    }
+  ]
+}
