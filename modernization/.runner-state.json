@@ -48,6 +48,22 @@
             "key": "3cdc52b42ad16b2b",
             "value": "CAd6SmqoiPK-U2pwJFIv0JEvNsvHZwr8wwn8fGibePKe863Obez9jk0f7I11URSI8EKbqat615B6-LpoILdpAw"
           }
+        },
+        "4-data": {
+          "status": "approved",
+          "at": "2026-12-18T00:32:01.082Z",
+          "runtime": "ide",
+          "outputs_hash": "3dec7a8b7bf323e6",
+          "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+          "note": "Delegated, round 5 run only; data gate passed, migrations applied to throwaway PostgreSQL 16",
+          "approved_at": "2026-12-18T00:32:03.733Z",
+          "delegated_by": "Vinny Thanh, repo owner",
+          "approved_via": "delegate key 3cdc52b42ad16b2b (agent session: CURSOR_AGENT)",
+          "signature": {
+            "alg": "ed25519",
+            "key": "3cdc52b42ad16b2b",
+            "value": "gS2W2aY1sxVe9yfnEFqTWaKQdDvdWcvBuuo87NPiqfG04iBWY8YCpgykC1-zukTDeenInFB3Z0m4cnaKAvzkBQ"
+          }
         }
       },
       "definition": {
