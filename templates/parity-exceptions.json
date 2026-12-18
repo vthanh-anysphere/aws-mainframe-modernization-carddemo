@@ -1,0 +1,12 @@
+{
+  "$comment": "Phase 7 exceptions (tools/parity_exceptions.py). One entry per case that cannot reach parity here, or per program no case can name; each needs a reason and an owner. The gate applies this file only while a named human's signed approval covers its exact bytes: modernize.mjs approve exceptions [--scope <id>] --by \"Name, role\". Any edit needs a fresh approval.",
+  "schema": "parity-exceptions/v1",
+  "exceptions": [
+    {
+      "case": "<case folder under the golden path>",
+      "reason": "<why it cannot be measured or pass here, with the evidence path>",
+      "owner": "<Name, role>",
+      "follow_up": "<what closes it: a mainframe capture, a recorded session, ...>"
+    }
+  ]
+}

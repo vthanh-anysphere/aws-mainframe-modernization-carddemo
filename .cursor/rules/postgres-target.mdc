@@ -1,0 +1,16 @@
+---
+description: Mapping mainframe data semantics onto PostgreSQL
+globs: "**/db/migration/*.sql,modernization/data/**"
+alwaysApply: false
+---
+
+# PostgreSQL target
+
+`tools/data_gate.py` checks Flyway names and versions, floating-point and `MONEY` columns, and unresolved review notes. The semantics it cannot check:
+
+- Types from the PIC: `NUMERIC(p,s)` with the implied decimals (`V`) as scale; `COMP` by digit count; unsigned fields get `CHECK (>= 0)` unless negatives are proven possible.
+- Keys: the VSAM record key, Db2 PK or IMS key field is the primary key; IMS parent keys are foreign keys; file order becomes an explicit ordinal column.
+- 88-levels are `CHECK` constraints; `OCCURS` is a child table; `REDEFINES` is a discriminator or separate tables, decision documented.
+- Two-digit years stay as stored until the business approves a window (that window is a business rule).
+- Every table has a reconciliation check (count, sum, hash) in `DATA_MAPPING.md`.
+- Never edit an applied migration.

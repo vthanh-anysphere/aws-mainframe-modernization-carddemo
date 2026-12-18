@@ -6,3 +6,9 @@ batch-app/markers/*
 /.idea/
 .DS_Store
 **/.DS_Store
+
+# >>> modernization kit: build and parity-run output, and per-machine symlinks (recreated by bash .cursor/modernization-kit/setup.sh)
+/migrated/target/
+/migrated/build/
+/migrated-out/
+# <<< modernization kit

@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN" "https://checkstyle.org/dtds/configuration_1_3.dtd">
+<!--
+  Production code (src/main/java). Every check is an error and there is no SuppressionFilter,
+  SuppressWarningsHolder or SuppressWithPlainTextCommentFilter: a violation is fixed, never silenced.
+-->
+<module name="Checker">
+  <property name="severity" value="error"/>
+  <property name="charset" value="UTF-8"/>
+
+  <!-- Suppression markers of any tool. Agents copy them, so none may exist. -->
+  <module name="RegexpSingleline">
+    <property name="id" value="NoWarningSuppressions"/>
+    <property name="format" value="@(java\.lang\.)?SuppressWarnings\b|@SuppressFBWarnings\b|CHECKSTYLE\s*:?\s*OFF|NOSONAR|NOPMD|//\s*noinspection|@Generated\b"/>
+    <property name="message" value="Warning suppressions are not allowed. Fix the code, or fix the shared primitive or reference slice it copied."/>
+    <property name="fileExtensions" value="java"/>
+  </module>
+
+  <module name="TreeWalker">
+    <!-- COBOL decimals are exact. Money and every PIC with a V use BigDecimal (platform.cobol.Money). -->
+    <module name="RegexpSinglelineJava">
+      <property name="id" value="NoFloatingPoint"/>
+      <property name="format" value="\b(double|float|Double|Float)\b"/>
+      <property name="ignoreComments" value="true"/>
+      <property name="message" value="Floating point is not allowed in migrated code. Use BigDecimal through platform.cobol.Money and PicNumber."/>
+    </module>
+    <module name="RegexpSinglelineJava">
+      <property name="id" value="NoFloatingPointLiteral"/>
+      <property name="format" value="(?&lt;![\w.&quot;])\d+(\.\d+)?[dDfF]\b"/>
+      <property name="ignoreComments" value="true"/>
+      <property name="message" value="Floating-point literal. Use new BigDecimal(&quot;...&quot;) or a PicNumber."/>
+    </module>
+    <module name="SuppressWarnings">
+      <property name="format" value=".*"/>
+    </module>
+    <module name="AvoidStarImport"/>
+    <module name="UnusedImports"/>
+    <module name="RedundantImport"/>
+    <module name="EqualsHashCode"/>
+    <module name="MissingSwitchDefault"/>
+    <module name="FallThrough"/>
+    <module name="EmptyCatchBlock"/>
+    <module name="IllegalCatch"/>
+    <module name="ModifiedControlVariable"/>
+    <module name="StringLiteralEquality"/>
+  </module>
+</module>

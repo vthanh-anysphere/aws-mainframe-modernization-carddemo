@@ -1,0 +1,57 @@
+{
+  "$comment": "Copy to modernize.config.json at the root of the repository being modernized and edit. Every value here is an opinionated default; all are configurable.",
+  "project": "carddemo",
+  "paths": {
+    "legacy": "app",
+    "artifacts": "modernization",
+    "migrated": "migrated",
+    "knowledgeSources": "knowledge-sources.json"
+  },
+  "wiki": {
+    "$comment": "Code citations link to the original file on GitHub / GitHub Enterprise, pinned to a commit: <sourceBaseUrl>/blob/<sourceRef>/<sourceRoot>/<path>#L<n>. By default all three come from the git checkout holding paths.legacy (remote origin, HEAD, the tree's place in the repo). Set them when that checkout has no usable remote or the legacy tree is not a git checkout; the wiki build fails rather than linking anywhere else.",
+    "sourceBaseUrl": null,
+    "sourceRef": null,
+    "sourceRoot": null
+  },
+  "target": {
+    "language": "Java 21",
+    "framework": "Spring Boot 3",
+    "frameworkIsDefaultNotRequirement": true,
+    "build": "Maven",
+    "database": "PostgreSQL 16",
+    "schemaMigrations": "Flyway",
+    "deployment": "Zero-trust cloud (GCP-style): private networking, workload identity, no service-account keys, secrets from a managed secret store, TLS everywhere",
+    "basePackage": "com.carddemo.modernization"
+  },
+  "parity": {
+    "thresholdPct": 95,
+    "goldenCommand": "bin/run-legacy.sh",
+    "actualCommand": "bin/run-migrated.sh",
+    "goldenPath": "golden",
+    "actualPath": "migrated-out"
+  },
+  "commands": {
+    "$comment": "build is the quick compile agents run while they work; test is the phase 6 gate and must run the tests (the runner rejects -DskipTests, -Dmaven.test.skip and -x test there).",
+    "build": "mvn -q -B -f migrated/pom.xml -DskipTests package",
+    "test": "mvn -q -B -f migrated/pom.xml verify",
+    "migrate": null,
+    "$migrate": "Optional. When set, the phase 4 gate (tools/data_gate.py) runs it to apply the Flyway migrations to a throwaway database, for example a disposable PostgreSQL container and flyway migrate. Credentials come from the environment, never from this file."
+  },
+  "approval": {
+    "$comment": "Phase approvals are Ed25519 signatures. Each approver runs `modernize.mjs approver init --name \"Name, role\"` once (docs/SECURITY.md); the public key goes into the registry, which changes only through a reviewed pull request (protect it with CODEOWNERS). The registry is read from trustRef, a protected branch (default origin/main), so a key added in a checkout, by a person, an agent or a test helper, does not count until it is merged there. HEAD and the checked-out branch are refused. trustWorkingTree: true reads the registry from the working tree instead; use it only for a solo local trial, never where an agent works. CI runs `modernize.mjs verify-approvals --trust-ref <protected branch>` or `python3 tools/approvals.py verify --trust-ref <ref>`.",
+    "registry": "approvers.json",
+    "trustRef": "origin/main",
+    "trustWorkingTree": false
+  },
+  "agent": {
+    "model": "composer-2.5",
+    "concurrency": 4,
+    "maxAttempts": 2
+  },
+  "cloud": {
+    "repo": null,
+    "startingRef": "main",
+    "pool": null,
+    "autoCreatePR": true
+  }
+}

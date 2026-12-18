@@ -1,0 +1,80 @@
+# CI for a project being modernized with the kit. Copy to .github/workflows/modernization-ci.yml.
+# Every job is a hard gate; none has continue-on-error, and no check has a suppression or baseline.
+# Paths follow modernize.config.example.json; change them with your config.
+name: modernization-ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  guardrails:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Legacy tree and golden outputs unchanged; no suppressions or floating point in migrated code
+        # A human-approved change to legacy/ or golden/ carries the label legacy-change-approved (restrict who can set it).
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ] && ! ${{ contains(github.event.pull_request.labels.*.name, 'legacy-change-approved') }}; then
+            python3 tools/guardrail_scan.py --config modernize.config.json --base-ref "origin/${{ github.base_ref }}" --json modernization/ci/guardrails.json
+          else
+            python3 tools/guardrail_scan.py --config modernize.config.json --json modernization/ci/guardrails.json
+          fi
+      - name: Target memory intact (primitives, reference slices, architecture rules, build checks)
+        run: python3 tools/seed_target.py check --config modernize.config.json
+      - name: Every business rule traced to legacy source, main code and a test
+        run: python3 tools/trace_check.py --catalog modernization/rules --legacy legacy --code migrated --matrix modernization/rules/TRACEABILITY.md --require-approved
+      - name: The pull request declares its evidence
+        if: github.event_name == 'pull_request'
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s\n' "$PR_BODY" > "$RUNNER_TEMP/pr-body.md"
+          python3 tools/evidence_check.py "$RUNNER_TEMP/pr-body.md"
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Compile with -Werror, Checkstyle, ArchUnit, unit and property tests, SpotBugs
+        run: mvn -B -f migrated/pom.xml verify
+
+  parity:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Run the migrated code on the golden inputs; write report and diffs
+        run: python3 tools/parity_run.py --config modernize.config.json
+      - name: Declared evidence exists
+        if: github.event_name == 'pull_request'
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s\n' "$PR_BODY" > "$RUNNER_TEMP/pr-body.md"
+          python3 tools/evidence_check.py "$RUNNER_TEMP/pr-body.md" --require-artifacts
+      - name: Keep the parity evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: parity-evidence
+          path: |
+            modernization/parity/report.md
+            modernization/parity/report.json
+            modernization/parity/diffs/

@@ -1,0 +1,22 @@
+{
+  "schema": "knowledge-claims/v1",
+  "notes": "Claims read from the sources in knowledge-sources.json, each checked against the legacy code. The code is authoritative. Code citations are physical file:line in the legacy tree.",
+  "sources_reviewed": [
+    { "source": "KS-01", "note": "<what was read: files, pages, sections, ticket ids>" }
+  ],
+  "claims": [
+    {
+      "id": "KC-001",
+      "source": "KS-01",
+      "locator": "<path:line for a file source; URL with anchor or page and section otherwise>",
+      "quote": "<short quote from the source>",
+      "subject": "program:<PROGRAM>",
+      "statement": "<the claim in plain words>",
+      "check": { "property": "runtime", "value": "batch" },
+      "verdict": "agrees | contradicts | unverified",
+      "code": ["<legacy file>:<line>"],
+      "code_behaviour": "<for contradicts: what the code actually does>",
+      "note": "<for unverified: why the code cannot settle it>"
+    }
+  ]
+}

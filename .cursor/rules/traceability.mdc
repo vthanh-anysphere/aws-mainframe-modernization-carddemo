@@ -1,0 +1,13 @@
+---
+description: Business-rule catalog and traceability conventions
+globs: "modernization/rules/**,migrated/src/**"
+alwaysApply: false
+---
+
+# Traceability
+
+`tools/trace_check.py --code` is the gate (phase 7 and CI): every approved rule is cited in the legacy source, carries its id in `src/main` (`@BusinessRule("BR-...")`) and appears in a test.
+
+- Rule ids (`BR-<PROGRAM>-<NNN>`) are permanent: never renumber or reuse one.
+- Agents create rules as `proposed`. Only a named human sets `approved` and `approved_by`, except under an explicit phase 3 delegation with a delegate key: then `approved_by` is that key's registered name (`<agent>, delegated by <Name>`), and `trace_check.py` checks it against the approver registry.
+- A rule that looks like a defect stays a rule, reproduced, with `open_question` set.

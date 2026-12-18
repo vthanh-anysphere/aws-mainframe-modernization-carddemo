@@ -1,0 +1,27 @@
+{
+  "schema": "knowledge-sources/v1",
+  "notes": "References only. Credentials come from the environment (credentials_env names the variable). When a source and the legacy code disagree, the code is authoritative. Write with tools/knowledge.py add / init --none; asked becomes true once the user has answered.",
+  "asked": false,
+  "none_reason": null,
+  "sources": [
+    {
+      "id": "KS-01",
+      "title": "<document, space or ticket set>",
+      "kind": "docs | wiki | runbook | sme-notes | ticket | other",
+      "location": { "type": "path", "path": "<path relative to the project root>" },
+      "informs": ["programs", "batch"],
+      "purpose": "<what the user wants this source to inform, in their words>",
+      "credentials_env": null,
+      "owner_role": "<role that owns the source, not a person's name>"
+    },
+    {
+      "id": "KS-02",
+      "title": "<wiki space read through MCP>",
+      "kind": "wiki",
+      "location": { "type": "mcp", "server": "<MCP server name in the IDE>", "ref": "<space key, page id or query>" },
+      "informs": ["data", "interfaces"],
+      "purpose": "<what it should inform>",
+      "credentials_env": "<ENV_VAR_NAME or null>"
+    }
+  ]
+}
