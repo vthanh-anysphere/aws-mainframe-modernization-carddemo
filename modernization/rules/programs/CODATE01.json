@@ -1,0 +1,503 @@
+{
+  "schema": "business-rule-catalog/v1",
+  "system": "CardDemo",
+  "notes": "Line numbers are physical 1-based file lines. Agents create rules as proposed; only a named SME sets approved/approved_by. CODATE01 is a CICS program started by transaction CDRD (app/app-vsam-mq/csd/CRDDEMOM.csd:9-13,27-28) through an IBM MQ trigger. It shares its MQ request/reply skeleton with COACCT01. The IBM MQ copybooks CMQV, CMQGMOV, CMQMDV, CMQODV, CMQPMOV and CMQTML (CODATE01.cbl:70-90) are not in the export, so MQ constant values, option values and reason codes are not stated here. Character positions are 1-based within the 1000-byte message body.",
+  "rules": [
+    {
+      "id": "BR-CODATE01-001",
+      "title": "Date service queues",
+      "statement": "The date service runs as transaction CDRD when a trigger arrives. It reads requests from the queue named in the trigger message, always sends replies to the fixed queue CARD.DEMO.REPLY.DATE and sends error records to the fixed queue CARD.DEMO.ERROR. Queues are opened in this order: error queue first, then the trigger is read, then the request queue (shared input), then the reply queue. The reply-to queue named by the requester is saved but never used, so every reply goes to CARD.DEMO.REPLY.DATE.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/csd/CRDDEMOM.csd",
+          "start_line": 9,
+          "end_line": 13,
+          "paragraph": "DEFINE PROGRAM(CODATE01)"
+        },
+        {
+          "file": "app/app-vsam-mq/csd/CRDDEMOM.csd",
+          "start_line": 27,
+          "end_line": 28,
+          "paragraph": "DEFINE TRANSACTION(CDRD)"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 92,
+          "end_line": 96,
+          "paragraph": "QUEUE-INFO"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 136,
+          "end_line": 147,
+          "paragraph": "1000-CONTROL"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 161,
+          "end_line": 162,
+          "paragraph": "1000-CONTROL"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 175,
+          "end_line": 182,
+          "paragraph": "2300-OPEN-INPUT-QUEUE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 209,
+          "end_line": 212,
+          "paragraph": "2400-OPEN-OUTPUT-QUEUE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 243,
+          "end_line": 248,
+          "paragraph": "2100-OPEN-ERROR-QUEUE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 315,
+          "end_line": 320,
+          "paragraph": "3000-GET-REQUEST"
+        }
+      ],
+      "data_items": [
+        "MQTM-QNAME",
+        "INPUT-QUEUE-NAME",
+        "REPLY-QUEUE-NAME",
+        "ERROR-QUEUE-NAME",
+        "MQMD-REPLYTOQ",
+        "SAVE-REPLY2Q"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "open_question": "Queue names CARD.DEMO.REPLY.DATE and CARD.DEMO.ERROR are hardcoded and are configuration candidates. The requester's reply-to queue is captured into SAVE-REPLY2Q (line 320) but never used. Confirm that replies must go to the fixed queue. The CSD describes the program as 'LIST CARDS' (CRDDEMOM.csd:10), which does not match what it does. No MQ connect call is made: MQOPEN uses QMGR-HANDLE-CONN and the other calls use MQ-HCONN, both left at 0 (lines 44, 104). Whether that is valid depends on the CICS-MQ adapter, which is not in the export.",
+      "decision_note": "Approved as current legacy behaviour, preserved for parity; open question stays for the real SME."
+    },
+    {
+      "id": "BR-CODATE01-002",
+      "title": "Trigger message cannot be read",
+      "statement": "If the trigger message cannot be retrieved, the service writes an error record to CARD.DEMO.ERROR whose source field is 'CICS RETRIEVE' and whose message text is 'RESP: ' followed by the 8-digit response code, the 8-digit secondary response code and 'END' (25 characters, no separators between the numbers), then stops. Because of a coding slip, the secondary response code is never copied into the text, so it always shows as 00000000.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 26,
+          "end_line": 30,
+          "paragraph": "WS-CICS-RESP-CDS"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 140,
+          "end_line": 145,
+          "paragraph": "1000-CONTROL"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 148,
+          "end_line": 159,
+          "paragraph": "1000-CONTROL"
+        }
+      ],
+      "data_items": [
+        "WS-CICS-RESP1-CD",
+        "WS-CICS-RESP2-CD",
+        "WS-CICS-RESP1-CD-D",
+        "WS-CICS-RESP2-CD-D",
+        "MQ-ERROR-PARA",
+        "MQ-APPL-RETURN-MESSAGE"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "open_question": "Defect: line 151 moves WS-CICS-RESP2-CD to itself instead of to WS-CICS-RESP2-CD-D, so the secondary code in the error text is always 00000000. Keep for parity or correct? The response code is moved from a signed binary field to an unsigned 8-digit field, so any sign is lost.",
+      "decision_note": "Approved as current legacy behaviour, preserved for parity; open question stays for the real SME."
+    },
+    {
+      "id": "BR-CODATE01-003",
+      "title": "Queue open failures stop the service",
+      "statement": "If the error queue CARD.DEMO.ERROR cannot be opened, the service only displays the error record (program display output; it is not sent to any queue), with message 'ERR MQOPEN ERR' and the error queue name, and stops. If the request queue cannot be opened, it sends an error record with message 'INP MQOPEN ERR' and the request queue name to the error queue and stops. If the reply queue cannot be opened, it sends an error record with message 'OUT MQOPEN ERR' and the queue name CARD.DEMO.REPLY.DATE to the error queue and stops. Each error record carries the MQ completion and reason codes.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 182,
+          "end_line": 202,
+          "paragraph": "2300-OPEN-INPUT-QUEUE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 223,
+          "end_line": 236,
+          "paragraph": "2400-OPEN-OUTPUT-QUEUE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 258,
+          "end_line": 271,
+          "paragraph": "2100-OPEN-ERROR-QUEUE"
+        }
+      ],
+      "data_items": [
+        "MQ-CONDITION-CODE",
+        "MQ-REASON-CODE",
+        "MQ-APPL-RETURN-MESSAGE",
+        "MQ-APPL-QUEUE-NAME",
+        "INPUT-QUEUE-HANDLE",
+        "OUTPUT-QUEUE-HANDLE",
+        "ERROR-QUEUE-HANDLE"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "open_question": "Which completion code counts as success (MQCC-OK) and the open option values come from the MQ copybooks, which are not in the export. A successful request-queue open sets the flag named REPLY-QUEUE-OPEN (line 194) and a successful reply-queue open sets RESP-QUEUE-OPEN (line 228). The names are swapped, but termination uses them consistently (lines 444-449).",
+      "decision_note": "Approved as current legacy behaviour, preserved for parity; open question stays for the real SME."
+    },
+    {
+      "id": "BR-CODATE01-004",
+      "title": "Any request message gets a date reply",
+      "statement": "The content of the request message is not examined: every message received on the request queue (up to 1000 characters, any content, including an empty one) produces one date/time reply. There is no function code, no validation and no rejection reply.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 106,
+          "end_line": 120,
+          "paragraph": "REQUEST-MSG-COPY / WS-VARIABLES"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 312,
+          "end_line": 324,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 339,
+          "end_line": 361,
+          "paragraph": "4000-PROCESS-REQUEST-REPLY"
+        }
+      ],
+      "data_items": [
+        "REQUEST-MESSAGE",
+        "REQUEST-MSG-COPY",
+        "WS-FUNC",
+        "WS-KEY",
+        "LIT-ACCTFILENAME"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "open_question": "The request is copied into a function-code/account-number layout (lines 109-112, 322) and an ACCTDAT file name is declared (lines 114-116), but neither is used. They look like leftovers from COACCT01. Confirm that the date service must answer any message, including malformed or empty ones, and that the unused fields can be dropped.",
+      "decision_note": "Approved as current legacy behaviour, preserved for parity; open question stays for the real SME."
+    },
+    {
+      "id": "BR-CODATE01-005",
+      "title": "Current date and time format",
+      "statement": "For each request the service takes the current date and time from CICS at the moment of processing. It formats the date as MM-DD-YYYY (2-digit month, 2-digit day, 4-digit year, separated by '-'; 10 characters) and the time as 8 characters made of hours, minutes and seconds with the default time separator between them.",
+      "kind": "derivation",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 35,
+          "end_line": 38,
+          "paragraph": "WS-DATE-TIME"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 341,
+          "end_line": 353,
+          "paragraph": "4000-PROCESS-REQUEST-REPLY"
+        }
+      ],
+      "data_items": [
+        "WS-ABS-TIME",
+        "WS-MMDDYYYY",
+        "WS-TIME"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "open_question": "The time separator is not coded (TIMESEP with no value, line 352), so the character used is the CICS default, and whether the hours are 24-hour or 12-hour and which time zone applies are not stated in the code. Confirm the expected form (for example HH:MM:SS, local time). The ASKTIME and FORMATTIME calls have no response-code checks, so a failure there is left to default CICS error handling (not stated in the code).",
+      "decision_note": "Approved as current legacy behaviour, preserved for parity; open question stays for the real SME."
+    },
+    {
+      "id": "BR-CODATE01-006",
+      "title": "Date reply layout",
+      "statement": "The date reply is 46 characters followed by spaces up to 1000 characters: 1-14 'SYSTEM DATE : ', 15-24 date MM-DD-YYYY, 25-38 'SYSTEM TIME : ', 39-46 time (8 characters). There is no space or separator between the date and the 'SYSTEM TIME : ' label.",
+      "kind": "reporting",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 37,
+          "end_line": 38,
+          "paragraph": "WS-DATE-TIME"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 107,
+          "end_line": 107,
+          "paragraph": "REPLY-MESSAGE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 340,
+          "end_line": 340,
+          "paragraph": "4000-PROCESS-REQUEST-REPLY"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 355,
+          "end_line": 361,
+          "paragraph": "4000-PROCESS-REQUEST-REPLY"
+        }
+      ],
+      "data_items": [
+        "REPLY-MESSAGE",
+        "WS-MMDDYYYY",
+        "WS-TIME"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "open_question": null
+    },
+    {
+      "id": "BR-CODATE01-007",
+      "title": "Reply message delivery and correlation",
+      "statement": "Every date reply is sent to CARD.DEMO.REPLY.DATE as a 1000-character text message, padded with spaces. It carries the message id and correlation id of the request it answers, uses the queue manager's character set and is sent inside the current unit of work. If the reply cannot be sent, an error record with message 'MQPUT ERR' and queue name CARD.DEMO.REPLY.DATE goes to CARD.DEMO.ERROR and the service stops.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 313,
+          "end_line": 314,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 319,
+          "end_line": 321,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 366,
+          "end_line": 403,
+          "paragraph": "4100-PUT-REPLY"
+        }
+      ],
+      "data_items": [
+        "REPLY-MESSAGE",
+        "MQ-BUFFER",
+        "MQ-BUFFER-LENGTH",
+        "SAVE-MSGID",
+        "SAVE-CORELID",
+        "MQMD-MSGID",
+        "MQMD-CORRELID",
+        "MQMD-FORMAT",
+        "MQMD-CODEDCHARSETID",
+        "MQPMO-OPTIONS"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "open_question": "The reply reuses the request's message descriptor with only message id, correlation id, format and character set changed, so other descriptor fields from the request carry over. The effect depends on MQ copybooks not in the export. Echoing the request's message id as the reply's message id is unusual. Confirm how requesters correlate replies.",
+      "decision_note": "Approved as current legacy behaviour, preserved for parity; open question stays for the real SME."
+    },
+    {
+      "id": "BR-CODATE01-008",
+      "title": "Error record layout and error-queue failure",
+      "statement": "Every error record sent to CARD.DEMO.ERROR is a 1000-character text message whose first 113 characters are: 1-25 source label (set only for a trigger-read failure, otherwise blank), 26-27 spaces, 28-52 error message text, 53-54 spaces, 55-56 MQ completion code (2 digits), 57-58 spaces, 59-63 reason code (5 digits), 64-65 spaces, 66-113 queue name (48 characters). The rest is spaces. It is sent inside the current unit of work with the queue manager's character set. If the error record itself cannot be sent, the record with message 'MQPUT ERR' and queue name CARD.DEMO.ERROR is only displayed (program display output) and the service stops.",
+      "kind": "reporting",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 58,
+          "end_line": 67,
+          "paragraph": "MQ-ERR-DISPLAY"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 108,
+          "end_line": 108,
+          "paragraph": "ERROR-MESSAGE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 134,
+          "end_line": 134,
+          "paragraph": "1000-CONTROL"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 405,
+          "end_line": 441,
+          "paragraph": "9000-ERROR"
+        }
+      ],
+      "data_items": [
+        "MQ-ERR-DISPLAY",
+        "MQ-ERROR-PARA",
+        "MQ-APPL-RETURN-MESSAGE",
+        "MQ-APPL-CONDITION-CODE",
+        "MQ-APPL-REASON-CODE",
+        "MQ-APPL-QUEUE-NAME",
+        "ERROR-MESSAGE",
+        "MQ-BUFFER"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "open_question": "The error record's message id and correlation id are not set, so they are whatever the descriptor last held. Codes are written unsigned into 2- and 5-digit fields, so signs and high-order digits are lost. Whether 5 digits always hold an MQ reason code depends on MQ values not in the export.",
+      "decision_note": "Approved as current legacy behaviour, preserved for parity; open question stays for the real SME."
+    },
+    {
+      "id": "BR-CODATE01-009",
+      "title": "Request loop, 5-second wait and stop conditions",
+      "statement": "The service reads requests one at a time, waiting up to 5000 milliseconds (5 seconds) for each. It keeps processing until a wait ends with no message available, then closes its queues and ends normally. Any other failure to read a request sends an error record with message 'INP MQGET ERR:' and the request queue name to CARD.DEMO.ERROR and stops the service. A processed-message counter is incremented after each request but is never reported.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 13,
+          "end_line": 14,
+          "paragraph": "WS-MQ-MSG-FLAG"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 54,
+          "end_line": 54,
+          "paragraph": "MQ-MSG-COUNT"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 163,
+          "end_line": 167,
+          "paragraph": "1000-CONTROL"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 283,
+          "end_line": 299,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 312,
+          "end_line": 312,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 323,
+          "end_line": 336,
+          "paragraph": "3000-GET-REQUEST"
+        }
+      ],
+      "data_items": [
+        "MQGMO-WAITINTERVAL",
+        "MQGMO-OPTIONS",
+        "NO-MORE-MSGS",
+        "MQ-REASON-CODE",
+        "MQ-MSG-COUNT",
+        "MQ-APPL-RETURN-MESSAGE"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "open_question": "The 5000 ms wait is hardcoded and is a configuration candidate. The 'no message available' reason code value comes from CMQV, which is not in the export. MQ-MSG-COUNT (PIC 9(09), line 54) has no initial value and is never displayed. Adding 1 to uninitialised storage may give a data exception, depending on runtime options. What happens to a message longer than 1000 bytes depends on MQ get options and reason codes that are not in the export.",
+      "decision_note": "Approved as current legacy behaviour, preserved for parity; open question stays for the real SME."
+    },
+    {
+      "id": "BR-CODATE01-010",
+      "title": "Commit after each request",
+      "statement": "Reading a request, sending its reply and sending error records all happen inside a unit of work. The service commits (syncpoint) after each request has been handled and before it reads the next one. No explicit commit is issued after the last request, and no explicit rollback is issued on any error path: the service just ends the task.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 274,
+          "end_line": 280,
+          "paragraph": "4000-MAIN-PROCESS"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 296,
+          "end_line": 299,
+          "paragraph": "3000-GET-REQUEST"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 379,
+          "end_line": 381,
+          "paragraph": "4100-PUT-REPLY"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 416,
+          "end_line": 418,
+          "paragraph": "9000-ERROR"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 453,
+          "end_line": 454,
+          "paragraph": "8000-TERMINATION"
+        },
+        {
+          "file": "app/app-vsam-mq/csd/CRDDEMOM.csd",
+          "start_line": 33,
+          "end_line": 33,
+          "paragraph": "DEFINE TRANSACTION(CDRD)"
+        }
+      ],
+      "data_items": [
+        "MQGMO-OPTIONS",
+        "MQPMO-OPTIONS"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "open_question": "Whether the last request and the error record written just before a stop are committed or backed out depends on CICS end-of-task behaviour and the transaction definition (ACTION(BACKOUT), CRDDEMOM.csd:33), not on this program. If they are backed out, the error record is lost and the request goes back on the queue. The SME must state the intended outcome for reply put failure and get failure.",
+      "decision_note": "Approved as current legacy behaviour, preserved for parity; open question stays for the real SME."
+    },
+    {
+      "id": "BR-CODATE01-011",
+      "title": "Queue close at shutdown and close-failure handling",
+      "statement": "At shutdown the service closes the request queue, then the reply queue, then the error queue (each only if it was opened) and ends the task. If closing the request or reply queue fails, the failure is not reported anywhere and shutdown is restarted from the beginning. If closing the error queue fails, it tries to send an error record with message 'MQCLOSE ERR' and the error queue name to the queue it just failed to close, then restarts shutdown.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 442,
+          "end_line": 454,
+          "paragraph": "8000-TERMINATION"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 456,
+          "end_line": 477,
+          "paragraph": "5000-CLOSE-INPUT-QUEUE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 478,
+          "end_line": 499,
+          "paragraph": "5100-CLOSE-OUTPUT-QUEUE"
+        },
+        {
+          "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+          "start_line": 501,
+          "end_line": 523,
+          "paragraph": "5200-CLOSE-ERROR-QUEUE"
+        }
+      ],
+      "data_items": [
+        "REPLY-QUEUE-OPEN",
+        "RESP-QUEUE-OPEN",
+        "ERR-QUEUE-OPEN",
+        "MQ-APPL-RETURN-MESSAGE",
+        "MQ-APPL-QUEUE-NAME"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "open_question": "Defects: (1) a reply-queue close failure records the request queue name instead of the reply queue name (line 496); (2) request- and reply-queue close failures set 'MQCLOSE ERR' but never send or display it; (3) shutdown calls itself again on a close failure without clearing the 'open' flags, so a persistent close failure may loop or recurse without limit (recursive PERFORM is undefined in COBOL); (4) an error-queue close failure is reported to the error queue itself. Describe-only. The SME must decide the intended behaviour.",
+      "decision_note": "Approved as current legacy behaviour, preserved for parity; open question stays for the real SME."
+    }
+  ]
+}

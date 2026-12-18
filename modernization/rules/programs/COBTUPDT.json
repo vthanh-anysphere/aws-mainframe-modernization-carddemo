@@ -1,0 +1,333 @@
+{
+  "schema": "business-rule-catalog/v1",
+  "system": "CardDemo",
+  "notes": "Line numbers are physical 1-based file lines. Agents create rules as proposed; only a named SME sets approved/approved_by. Program run by job MNTTRDB2 (IKJEFT01, DSN RUN PROGRAM(COBTUPDT) PLAN(CARDDEMO), app/app-transaction-type-db2/jcl/MNTTRDB2.jcl:30).",
+  "rules": [
+    {
+      "id": "BR-COBTUPDT-001",
+      "title": "Maintenance request record layout",
+      "statement": "Each input record is 53 characters: position 1 is the action code, positions 2-3 the 2-character transaction type code, positions 4-53 the 50-character description. Every record read is echoed to the job log as 'PROCESSING   ' followed by the 53 characters.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 39,
+          "end_line": 46,
+          "paragraph": "FD TR-RECORD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 71,
+          "end_line": 77,
+          "paragraph": "WS-INPUT-REC"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 100,
+          "end_line": 107,
+          "paragraph": "1002-READ-RECORDS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl",
+          "start_line": 8,
+          "end_line": 18,
+          "paragraph": "job comments"
+        }
+      ],
+      "data_items": [
+        "INPUT-REC-TYPE",
+        "INPUT-REC-NUMBER",
+        "INPUT-REC-DESC",
+        "WS-INPUT-REC"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "open_question": null
+    },
+    {
+      "id": "BR-COBTUPDT-002",
+      "title": "Action code routes the request",
+      "statement": "Action 'A' adds a transaction type, 'U' updates its description, 'D' deletes it, and '*' marks a comment line that is skipped with the log line 'IGNORING COMMENTED LINE'. Each of A/U/D first logs 'ADDING RECORD', 'UPDATING RECORD' or 'DELETING RECORD'.",
+      "kind": "routing",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 109,
+          "end_line": 121,
+          "paragraph": "1003-TREAT-RECORD"
+        }
+      ],
+      "data_items": [
+        "INPUT-REC-TYPE"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "open_question": null
+    },
+    {
+      "id": "BR-COBTUPDT-003",
+      "title": "Unknown action code is reported and the run continues",
+      "statement": "Any other action code (including a space or lower-case letter) logs 'ERROR: TYPE NOT VALID', sets the job return code to 4, and processing continues with the next record; the table is not touched for that record.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 122,
+          "end_line": 129,
+          "paragraph": "1003-TREAT-RECORD"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 230,
+          "end_line": 233,
+          "paragraph": "9999-ABEND"
+        }
+      ],
+      "data_items": [
+        "INPUT-REC-TYPE",
+        "WS-RETURN-MSG",
+        "RETURN-CODE"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "open_question": "The paragraph is named 9999-ABEND but does not abend: it only sets RETURN-CODE 4 and returns, so later records are still applied. Preserved; confirm with the SME that 'continue after error' is intended.",
+      "decision_note": "Approved as current legacy behaviour, preserved for parity; open question stays for the real SME."
+    },
+    {
+      "id": "BR-COBTUPDT-004",
+      "title": "Add a transaction type",
+      "statement": "For action 'A' a row is inserted into TRANSACTION_TYPE with type = positions 2-3 and description = positions 4-53 exactly as given (all 50 characters, trailing spaces included). On success the log says 'RECORD INSERTED SUCCESSFULLY'.",
+      "kind": "derivation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 132,
+          "end_line": 153,
+          "paragraph": "10031-INSERT-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/ddl/TRNTYPE.ddl",
+          "start_line": 1,
+          "end_line": 4,
+          "paragraph": "CREATE TABLE"
+        }
+      ],
+      "data_items": [
+        "INPUT-REC-NUMBER",
+        "INPUT-REC-DESC",
+        "TRANSACTION_TYPE.TR_TYPE",
+        "TRANSACTION_TYPE.TR_DESCRIPTION"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "open_question": "The description host variable is PIC X(50), not a VARCHAR group, so Db2 stores 50 characters including trailing spaces in the VARCHAR(50) column. Preserved: the migrated code must not trim.",
+      "decision_note": "Approved as current legacy behaviour, preserved for parity; open question stays for the real SME."
+    },
+    {
+      "id": "BR-COBTUPDT-005",
+      "title": "Update a transaction type description",
+      "statement": "For action 'U' the description of the row whose type equals positions 2-3 is replaced by positions 4-53 (50 characters, untrimmed). On success the log says 'RECORD UPDATED SUCCESSFULLY'. If no row has that type, the log says 'No records found.' and the return code becomes 4; the run continues.",
+      "kind": "derivation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 167,
+          "end_line": 183,
+          "paragraph": "10032-UPDATE-DB"
+        }
+      ],
+      "data_items": [
+        "INPUT-REC-NUMBER",
+        "INPUT-REC-DESC",
+        "TRANSACTION_TYPE.TR_DESCRIPTION",
+        "SQLCODE",
+        "RETURN-CODE"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "open_question": null
+    },
+    {
+      "id": "BR-COBTUPDT-006",
+      "title": "Delete a transaction type",
+      "statement": "For action 'D' the row whose type equals positions 2-3 is deleted; the description in positions 4-53 is ignored. On success the log says 'RECORD DELETED SUCCESSFULLY'. If no row has that type, the log says 'No records found.' and the return code becomes 4; the run continues.",
+      "kind": "derivation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 195,
+          "end_line": 214,
+          "paragraph": "10033-DELETE-DB"
+        }
+      ],
+      "data_items": [
+        "INPUT-REC-NUMBER",
+        "TRANSACTION_TYPE.TR_TYPE",
+        "SQLCODE",
+        "RETURN-CODE"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "open_question": "A delete of a type still referenced by TRANSACTION_TYPE_CATEGORY (foreign key in app/app-transaction-type-db2/ddl/TRNTYCAT.ddl) fails with a negative SQLCODE and is reported by BR-COBTUPDT-007; confirm the expected outcome with the SME.",
+      "decision_note": "Approved as current legacy behaviour, preserved for parity; open question stays for the real SME."
+    },
+    {
+      "id": "BR-COBTUPDT-007",
+      "title": "Database error is reported with its SQLCODE and the run continues",
+      "statement": "When an insert, update or delete returns a negative SQLCODE (for example a duplicate type on add), the log shows 'Error accessing: TRANSACTION_TYPE table. SQLCODE:' followed by the SQLCODE edited as 5 characters with a leading minus (e.g. ' -803'), the return code becomes 4, and processing continues with the next record. Positive SQLCODEs other than +100 (warnings) are not reported.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 149,
+          "end_line": 163,
+          "paragraph": "10031-INSERT-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 184,
+          "end_line": 193,
+          "paragraph": "10032-UPDATE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 216,
+          "end_line": 225,
+          "paragraph": "10033-DELETE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 64,
+          "end_line": 65,
+          "paragraph": "WS-MISC-VARS"
+        }
+      ],
+      "data_items": [
+        "SQLCODE",
+        "WS-VAR-SQLCODE",
+        "WS-RETURN-MSG",
+        "RETURN-CODE"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "open_question": "SQLCODE values are product-specific (Db2 -803 duplicate, -532 FK). The golden run uses Open-COBOL-ESQL on PostgreSQL, which returns different codes; parity on this text is measured only where codes agree.",
+      "decision_note": "Approved as current legacy behaviour, preserved for parity; open question stays for the real SME."
+    },
+    {
+      "id": "BR-COBTUPDT-008",
+      "title": "Error message text keeps remnants of earlier, longer messages",
+      "statement": "The 80-character message area is never cleared. Each error message overwrites it from position 1 only as far as the new text reaches, so a shorter message (e.g. 'No records found.', 17 characters) is followed in the log by the tail of the longest earlier message in the same run, and trailing spaces up to 80 characters are displayed.",
+      "kind": "reporting",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 60,
+          "end_line": 62,
+          "paragraph": "WORKING-VARIABLES"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 180,
+          "end_line": 182,
+          "paragraph": "10032-UPDATE-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 230,
+          "end_line": 231,
+          "paragraph": "9999-ABEND"
+        }
+      ],
+      "data_items": [
+        "WS-RETURN-MSG"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "open_question": "Defect preserved for parity (STRING without INITIALIZE). Confirm with the SME whether log text is part of the contract; if not, parity can normalise it with a named approver.",
+      "decision_note": "Approved as current legacy behaviour, preserved for parity; open question stays for the real SME."
+    },
+    {
+      "id": "BR-COBTUPDT-009",
+      "title": "Transaction type code is not validated",
+      "statement": "Positions 2-3 are used as the type code without checking that they are numeric or non-blank, although the job documentation says they are numeric; any two characters are inserted, updated or deleted as given.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 145,
+          "end_line": 146,
+          "paragraph": "10031-INSERT-DB"
+        },
+        {
+          "file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl",
+          "start_line": 16,
+          "end_line": 16,
+          "paragraph": "job comments"
+        }
+      ],
+      "data_items": [
+        "INPUT-REC-NUMBER"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "open_question": "Code and documentation disagree (code wins). Preserved: the migrated job accepts any two characters.",
+      "decision_note": "Approved as current legacy behaviour, preserved for parity; open question stays for the real SME."
+    },
+    {
+      "id": "BR-COBTUPDT-010",
+      "title": "Input file that fails to open is reported but not stopped",
+      "statement": "The job logs 'OPEN FILE OK' when the input opens with status 00, otherwise 'OPEN FILE NOT OK', and in both cases goes on to read the file. Read errors other than end of file are not checked. At end of file the input is closed and the run ends; the return code is 0 unless an error set it to 4.",
+      "kind": "validation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 82,
+          "end_line": 99,
+          "paragraph": "0001-OPEN-FILES"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 234,
+          "end_line": 236,
+          "paragraph": "2001-CLOSE-STOP"
+        }
+      ],
+      "data_items": [
+        "WS-INF-STATUS",
+        "LASTREC",
+        "RETURN-CODE"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "open_question": "After a failed open the behaviour depends on the runtime (on z/OS an unhandled read error abends; GnuCOBOL may stop with a runtime error). Not measured; the migrated job fails fast on open errors only if the SME approves a change.",
+      "decision_note": "Approved as current legacy behaviour, preserved for parity; open question stays for the real SME."
+    },
+    {
+      "id": "BR-COBTUPDT-011",
+      "title": "All changes of a run are committed together at normal end",
+      "statement": "The program issues no COMMIT or ROLLBACK; every successful insert, update and delete of the run is committed when the program ends normally under DSN RUN, including runs that ended with return code 4. Failed statements change nothing.",
+      "kind": "derivation",
+      "source": [
+        {
+          "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+          "start_line": 91,
+          "end_line": 99,
+          "paragraph": "1001-READ-NEXT-RECORDS"
+        },
+        {
+          "file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl",
+          "start_line": 28,
+          "end_line": 30,
+          "paragraph": "SYSTSIN"
+        }
+      ],
+      "data_items": [
+        "TRANSACTION_TYPE"
+      ],
+      "status": "approved",
+      "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+      "open_question": "Implicit commit at thread termination is DSN behaviour, not visible in the code. Under PostgreSQL a failed statement aborts the whole transaction unless savepoints are used, so the golden emulator differs here (known from rounds 3-4).",
+      "decision_note": "Approved as current legacy behaviour, preserved for parity; open question stays for the real SME."
+    }
+  ]
+}

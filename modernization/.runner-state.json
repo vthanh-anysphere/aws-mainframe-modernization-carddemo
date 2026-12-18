@@ -32,7 +32,24 @@
   },
   "scopes": {
     "poc": {
-      "phases": {},
+      "phases": {
+        "3-rules": {
+          "status": "approved",
+          "at": "2026-12-18T00:30:53.668Z",
+          "runtime": "ide",
+          "outputs_hash": "b6d89d254e4cfc67",
+          "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+          "note": "Delegated, round 5 run only. 125 rules; 10 spot-checked against source; defects approved as current behaviour",
+          "approved_at": "2026-12-18T00:30:54.089Z",
+          "delegated_by": "Vinny Thanh, repo owner",
+          "approved_via": "delegate key 3cdc52b42ad16b2b (agent session: CURSOR_AGENT)",
+          "signature": {
+            "alg": "ed25519",
+            "key": "3cdc52b42ad16b2b",
+            "value": "CAd6SmqoiPK-U2pwJFIv0JEvNsvHZwr8wwn8fGibePKe863Obez9jk0f7I11URSI8EKbqat615B6-LpoILdpAw"
+          }
+        }
+      },
       "definition": {
         "status": "approved",
         "at": "2026-12-18T00:24:59.259Z",
