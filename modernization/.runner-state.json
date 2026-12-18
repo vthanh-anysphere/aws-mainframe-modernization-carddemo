@@ -34,38 +34,86 @@
     "poc": {
       "phases": {
         "3-rules": {
-          "status": "approved",
-          "at": "2026-12-18T16:19:20.065Z",
+          "at": "2026-12-18T16:40:57.819Z",
           "runtime": "ide",
-          "outputs_hash": "9caa6e93476bc989",
+          "history": [
+            {
+              "event": "approval-cleared",
+              "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+              "approved_at": "2026-12-18T16:19:20.506Z",
+              "note": "Round 6 delegated SME decision: 137 rules approved after rule-auditor pass (9 statements fixed, 5 SQLCA open questions added)",
+              "delegated_by": "Vinny Thanh, repo owner",
+              "approved_via": "delegate key 69ea41e7645422f6 (agent session: CURSOR_AGENT)",
+              "signature": {
+                "alg": "ed25519",
+                "key": "69ea41e7645422f6",
+                "value": "ARTDLO3YxJpfeHuCKrmRp0csjScrLCXqfhbwxZfQf40YiUZtyy0cu2XlRkjCtfDJBwsVKRodwoJjuL8z4A4-CQ"
+              },
+              "cleared_at": "2026-12-18T16:40:51.514Z",
+              "runtime": "runner",
+              "reason": "outputs changed since approval (9caa6e93476bc989 -> d6eac5fa6fe548f6)"
+            },
+            {
+              "event": "stale",
+              "previous_status": "approved",
+              "at": "2026-12-18T16:40:51.514Z",
+              "reason": "outputs changed since approval (9caa6e93476bc989 -> d6eac5fa6fe548f6)"
+            }
+          ],
+          "status": "approved",
+          "outputs_hash": "906644f2f2804939",
           "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
-          "note": "Round 6 delegated SME decision: 137 rules approved after rule-auditor pass (9 statements fixed, 5 SQLCA open questions added)",
-          "approved_at": "2026-12-18T16:19:20.506Z",
+          "note": "Round 6 staleness cascade: BR-COTRTUPC-035 and BR-COTRTLIC-020 corrected from generation findings, re-decided by the delegate",
+          "approved_at": "2026-12-18T16:40:58.318Z",
           "delegated_by": "Vinny Thanh, repo owner",
           "approved_via": "delegate key 69ea41e7645422f6 (agent session: CURSOR_AGENT)",
           "signature": {
             "alg": "ed25519",
             "key": "69ea41e7645422f6",
-            "value": "ARTDLO3YxJpfeHuCKrmRp0csjScrLCXqfhbwxZfQf40YiUZtyy0cu2XlRkjCtfDJBwsVKRodwoJjuL8z4A4-CQ"
+            "value": "n2j6Sim-nMrS3HOOeRMI_cZ8gREDHNeFhc_eWuXqeb8fz5uRbuNR5G3ps3dTzy-hEdifXqc4nojVuSUemL07BA"
           }
         },
         "4-data": {
-          "status": "approved",
-          "at": "2026-12-18T16:19:27.055Z",
+          "at": "2026-12-18T16:41:29.043Z",
           "runtime": "ide",
+          "history": [
+            {
+              "event": "approval-cleared",
+              "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+              "approved_at": "2026-12-18T16:19:27.379Z",
+              "note": "Round 6 delegated data-owner decision (poc)",
+              "delegated_by": "Vinny Thanh, repo owner",
+              "approved_via": "delegate key 69ea41e7645422f6 (agent session: CURSOR_AGENT)",
+              "signature": {
+                "alg": "ed25519",
+                "key": "69ea41e7645422f6",
+                "value": "B4VXm7Mup62bUOJ8wxw4O07UiXUH1ucRwiXL6oCFobIduvLZw7wVnKLon5A7xBbCquAcVA4G4GnBvLDuIJymDw"
+              },
+              "cleared_at": "2026-12-18T16:41:09.978Z",
+              "runtime": "runner",
+              "reason": "3-rules outputs changed since approval (9caa6e93476bc989 -> 906644f2f2804939); this phase was built on the earlier 3-rules"
+            },
+            {
+              "event": "stale",
+              "previous_status": "approved",
+              "at": "2026-12-18T16:41:09.978Z",
+              "reason": "3-rules outputs changed since approval (9caa6e93476bc989 -> 906644f2f2804939); this phase was built on the earlier 3-rules"
+            }
+          ],
+          "status": "approved",
           "outputs_hash": "9e3a30bfe037afb1",
           "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
-          "note": "Round 6 delegated data-owner decision (poc)",
-          "approved_at": "2026-12-18T16:19:27.379Z",
+          "note": "Round 6 staleness cascade: mapping unchanged, re-approved on the corrected 3-rules",
+          "approved_at": "2026-12-18T16:41:32.619Z",
           "delegated_by": "Vinny Thanh, repo owner",
           "approved_via": "delegate key 69ea41e7645422f6 (agent session: CURSOR_AGENT)",
           "upstream": {
-            "3-rules": "9caa6e93476bc989"
+            "3-rules": "906644f2f2804939"
           },
           "signature": {
             "alg": "ed25519",
             "key": "69ea41e7645422f6",
-            "value": "B4VXm7Mup62bUOJ8wxw4O07UiXUH1ucRwiXL6oCFobIduvLZw7wVnKLon5A7xBbCquAcVA4G4GnBvLDuIJymDw"
+            "value": "09_H2jhvcCi96IEwMWAccf2juaV-W7IvxZC6_krvu2wPOODSL7NyqPdCN0lGTdAdf-NgI5eS8l8NYsoTXlLTAQ"
           }
         },
         "5-harness": {
@@ -76,10 +124,10 @@
         },
         "6-generate": {
           "status": "passed",
-          "at": "2026-12-18T16:39:19.711Z",
+          "at": "2026-12-18T16:41:52.282Z",
           "runtime": "ide",
           "upstream": {
-            "3-rules": "9caa6e93476bc989",
+            "3-rules": "906644f2f2804939",
             "4-data": "9e3a30bfe037afb1",
             "5-harness": "16733aebd975d545"
           }

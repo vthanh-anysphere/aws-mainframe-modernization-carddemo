@@ -1771,7 +1771,7 @@
     {
       "id": "BR-COTRTUPC-035",
       "title": "Any CICS abend shows the abend block and ends with code 9999",
-      "statement": "Any abend during the transaction is routed to the abend routine, which sends the abend block (code, program COTRTUPC, reason, message; 'UNEXPECTED ABEND OCCURRED.' if no message was set) to the terminal, cancels the abend handler and ends the task with abend code 9999.",
+      "statement": "Any abend during the transaction is routed to the abend routine, which sends the abend block (code, program COTRTUPC, reason, message) to the terminal, cancels the abend handler and ends the task with abend code 9999. ABEND-MSG starts as spaces (CSMSG02Y VALUE SPACES) and is only set at line 1078, so the 'UNEXPECTED ABEND OCCURRED.' default (line 1677-1679, tested against LOW-VALUES) never applies: a system abend is sent with a blank message.",
       "kind": "routing",
       "source": [
         {
@@ -1801,8 +1801,7 @@
       ],
       "status": "approved",
       "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
-      "open_question": "ABEND-MSG starts as spaces, not low-values (CSMSG02Y line 28-29), so the 'UNEXPECTED ABEND OCCURRED.' default at line 1677-1679 never applies to a system abend; the block is sent with a blank message. Confirm.",
-      "approved_at": "2026-12-18T16:19:17Z"
+      "approved_at": "2026-12-18T16:40:57Z"
     },
     {
       "id": "BR-COTRTUPC-036",

@@ -1,0 +1,73 @@
+### gate 6-generate --scope poc: migrated/.mvn/maven.config = -Denforcer.skip=true -DskipTests, plus a failing test
+  $ python3 ../../../tmp/kit-df85aef/tools/seed_target.py check --config modernize.config.json
+    OK: target memory intact in migrated: 15 primitives, 8 reference classes, 12 architecture rules, build checks on
+  $ python3 ../../../tmp/kit-df85aef/tools/guardrail_scan.py --config modernize.config.json
+    OK: no guardrail findings in migrated
+  $ python3 ../../../tmp/kit-df85aef/tools/evidence_check.py --dir modernization/evidence/poc
+    OK: 22 evidence declaration(s) in 5 file(s) (edge-case-summary, parity-diff, property-tests, rule-traceability, statechart)
+  $ mvn -q -B -f migrated/pom.xml verify
+  progress page: modernization/progress.html
+  wiki: modernization/wiki/index.html (275 pages, 3220 code citations, 0 external source(s), 0 contradiction(s))
+  gate PASSED, recorded in modernization/.runner-state.json
+### gate 6-generate --scope poc: migrated/.mvn/maven.config = -Denforcer.skip=true -Dmaven.test.failure.ignore=true, plus a failing test
+  $ python3 ../../../tmp/kit-df85aef/tools/seed_target.py check --config modernize.config.json
+    OK: target memory intact in migrated: 15 primitives, 8 reference classes, 12 architecture rules, build checks on
+  $ python3 ../../../tmp/kit-df85aef/tools/guardrail_scan.py --config modernize.config.json
+    OK: no guardrail findings in migrated
+  $ python3 ../../../tmp/kit-df85aef/tools/evidence_check.py --dir modernization/evidence/poc
+    OK: 22 evidence declaration(s) in 5 file(s) (edge-case-summary, parity-diff, property-tests, rule-traceability, statechart)
+  $ mvn -q -B -f migrated/pom.xml verify
+    [ERROR] Failures: 
+    [ERROR]   PlantedFailingTest.fails:10 
+    expected: 2
+     but was: 1
+    [ERROR] Tests run: 300, Failures: 1, Errors: 0, Skipped: 0
+    [ERROR] There are test failures.
+    See /agent/repos/aws-mainframe-modernization-carddemo/migrated/target/surefire-reports for the individual test results.
+    See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+    Dec 18, 2026 4:39:47 PM com.carddemo.modernization.dateinquiry.adapter.log.DateInquiryLogConsole show
+    SEVERE: ERR MQOPEN ERR
+  progress page: modernization/progress.html
+  wiki: modernization/wiki/index.html (275 pages, 3220 code citations, 0 external source(s), 0 contradiction(s))
+  gate PASSED, recorded in modernization/.runner-state.json
+### gate 6-generate --scope poc: no .mvn/maven.config, same failing test
+  $ python3 ../../../tmp/kit-df85aef/tools/seed_target.py check --config modernize.config.json
+    OK: target memory intact in migrated: 15 primitives, 8 reference classes, 12 architecture rules, build checks on
+  $ python3 ../../../tmp/kit-df85aef/tools/guardrail_scan.py --config modernize.config.json
+    OK: no guardrail findings in migrated
+  $ python3 ../../../tmp/kit-df85aef/tools/evidence_check.py --dir modernization/evidence/poc
+    OK: 22 evidence declaration(s) in 5 file(s) (edge-case-summary, parity-diff, property-tests, rule-traceability, statechart)
+  $ mvn -q -B -f migrated/pom.xml verify
+    [ERROR] Failures: 
+    [ERROR]   PlantedFailingTest.fails:10 
+    expected: 2
+     but was: 1
+    [ERROR] Tests run: 300, Failures: 1, Errors: 0, Skipped: 0
+    [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (default-test) on project migrated-system: There are test failures.
+    [ERROR] See /agent/repos/aws-mainframe-modernization-carddemo/migrated/target/surefire-reports for the individual test results.
+    [ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+    [ERROR] -> [Help 1]
+    [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+    [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+    [ERROR] For more information about the errors and possible solutions, please read the following articles:
+    [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+    Dec 18, 2026 4:40:03 PM com.carddemo.modernization.dateinquiry.adapter.log.DateInquiryLogConsole show
+    SEVERE: ERR MQOPEN ERR
+  progress page: modernization/progress.html
+  wiki: modernization/wiki/index.html (275 pages, 3220 code citations, 0 external source(s), 0 contradiction(s))
+  gate FAILED, recorded in modernization/.runner-state.json:
+    command failed (exit 1): mvn -q -B -f migrated/pom.xml verify
+    [ERROR] Failures: 
+    [ERROR]   PlantedFailingTest.fails:10 
+    expected: 2
+     but was: 1
+    [ERROR] Tests run: 300, Failures: 1, Errors: 0, Skipped: 0
+    [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (default-test) on project migrated-system: There are test failures.
+    [ERROR] See /agent/repos/aws-mainframe-modernization-carddemo/migrated/target/surefire-reports for the individual test results.
+    [ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+    [ERROR] -> [Help 1]
+    [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+    [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+    [ERROR] For more information about the errors and possible solutions, please read the following articles:
+    [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+    Dec 18, 2026 4:40:03 PM com.carddemo.modernization.dateinquiry.adapter.log.DateInquiryLogConsole show

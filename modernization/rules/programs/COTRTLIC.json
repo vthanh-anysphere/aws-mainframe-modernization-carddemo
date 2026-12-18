@@ -1175,7 +1175,7 @@
     {
       "id": "BR-COTRTLIC-020",
       "title": "Page up (PF7) and first-page handling",
-      "statement": "On page 1, PF7 shows 'No previous pages to display' and re-reads the current page from its first key; action codes are kept. On a later page, PF7 lowers the page number by 1 and clears action codes. It reads up to 7 types with a code lower than the current page's first code, from the highest down, filling rows 7 to 1. The lowest code read becomes the new first key, the old first key becomes the next page's start key, and a next page is assumed to exist. The backward read treats 'no more rows' like any other database error. If fewer than 7 earlier types exist (for example, rows deleted meanwhile), the error line shows 'Error on fetch Cursor C-TR-TYPE-BACKWARD SQLCODE: 100' plus database text, and the top rows stay empty. If PF7 is pressed in the same interaction as a filter change, the page number has just been reset to 0. The screen is then not treated as page 1, and the backward read runs from a blank key, which finds nothing and reports that same error.",
+      "statement": "On page 1, PF7 shows 'No previous pages to display' and re-reads the current page from its first key; action codes are kept. On a later page, PF7 lowers the page number by 1 and clears action codes. It reads up to 7 types with a code lower than the current page's first code, from the highest down, filling rows 7 to 1. The lowest code read becomes the new first key, the old first key becomes the next page's start key, and a next page is assumed to exist. The backward read treats 'no more rows' like any other database error. If fewer than 7 earlier types exist (for example, rows deleted meanwhile), the error line shows 'Error on fetch Cursor C-TR-TYPE-BACKWARD SQLCODE: 100' plus database text, and the top rows stay empty. If PF7 is pressed in the same interaction as a filter change, the page number has just been reset to 0. The screen is then not treated as page 1, and the backward read runs from a blank key, which finds nothing and reports that same error. Paging back successfully onto page 1 (PF7 from page 2: the SUBTRACT at line 784 makes the page number 1 before the message EVALUATE at lines 1532-1535) also shows 'No previous pages to display' on the error line, although the earlier page was read.",
       "kind": "routing",
       "source": [
         {
@@ -1225,6 +1225,12 @@
           "start_line": 403,
           "end_line": 404,
           "paragraph": "WS-CA-PAGING-VARIABLES"
+        },
+        {
+          "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+          "start_line": 1532,
+          "end_line": 1535,
+          "paragraph": "2000-SETUP-SCREEN (message selection)"
         }
       ],
       "data_items": [
@@ -1241,7 +1247,7 @@
       "status": "approved",
       "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
       "open_question": "Suspected defects: (1) the end-of-data case on the backward read has no branch of its own (only 0 and OTHER at lines 1762/1777), so a short previous page is reported as a database error. (2) PF7 combined with a filter change subtracts 1 from a page number of 0 in an unsigned one-digit counter (line 784). (3) A failed cursor open (line 1997) is not checked before fetching. Preserve for parity?",
-      "approved_at": "2026-12-18T16:19:17Z"
+      "approved_at": "2026-12-18T16:40:57Z"
     },
     {
       "id": "BR-COTRTLIC-021",
