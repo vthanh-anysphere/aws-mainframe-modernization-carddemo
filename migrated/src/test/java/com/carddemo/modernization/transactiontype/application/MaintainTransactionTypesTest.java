@@ -7,6 +7,7 @@ import com.carddemo.modernization.transactiontype.domain.SqlOutcome;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.TreeMap;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 /** Expected lines are the legacy SYSTSPRT of the golden cases named on each test (golden/&lt;case&gt;/SYSTSPRT.txt). */
@@ -78,6 +79,7 @@ class MaintainTransactionTypesTest {
     }
 
     @Test
+    @DisplayName("BR-COBTUPDT-007, BR-COBTUPDT-015")
     void add_echoes_the_record_and_reports_the_insert_BR_COBTUPDT_007_015() {
         // golden/poc-cobtupdt-add, first record
         InMemoryStore store = new InMemoryStore();
@@ -91,6 +93,7 @@ class MaintainTransactionTypesTest {
     }
 
     @Test
+    @DisplayName("BR-COBTUPDT-004, BR-COBTUPDT-012, BR-COBTUPDT-013")
     void invalid_action_sets_return_code_4_and_keeps_going_BR_COBTUPDT_004_012_013() {
         // golden/poc-cobtupdt-invalid-action-last
         InMemoryStore store = new InMemoryStore();
@@ -104,6 +107,7 @@ class MaintainTransactionTypesTest {
     }
 
     @Test
+    @DisplayName("BR-COBTUPDT-002, BR-COBTUPDT-004")
     void lower_case_and_blank_actions_are_not_actions_BR_COBTUPDT_002_004() {
         // golden/poc-cobtupdt-lowercase-action and poc-cobtupdt-blank-action
         MaintenanceRun lower = useCase.run(List.of(rec("a", "13", "LOWER CASE ADD")), new InMemoryStore());
@@ -114,6 +118,7 @@ class MaintainTransactionTypesTest {
     }
 
     @Test
+    @DisplayName("BR-COBTUPDT-003")
     void comments_touch_nothing_BR_COBTUPDT_003() {
         // golden/poc-cobtupdt-comments
         Scripted store = new Scripted();
@@ -124,12 +129,14 @@ class MaintainTransactionTypesTest {
     }
 
     @Test
+    @DisplayName("BR-COBTUPDT-018")
     void empty_input_reports_only_the_open_BR_COBTUPDT_018() {
         // golden/poc-cobtupdt-empty-input
         assertThat(useCase.run(List.of(), new Scripted()).systsprt()).containsExactly("OPEN FILE OK");
     }
 
     @Test
+    @DisplayName("BR-COBTUPDT-005, BR-COBTUPDT-006")
     void fields_are_used_as_read_BR_COBTUPDT_005_006() {
         // golden/poc-cobtupdt-unvalidated-fields
         InMemoryStore store = new InMemoryStore();
@@ -141,6 +148,7 @@ class MaintainTransactionTypesTest {
     }
 
     @Test
+    @DisplayName("BR-COBTUPDT-008, BR-COBTUPDT-009")
     void update_and_delete_not_found_report_no_records_BR_COBTUPDT_008_009() {
         // SQLCODE +100 handling, COBTUPDT.cbl:180-184 and 210-214 (not measured in parity: OQ-5 probes)
         MaintenanceRun run = useCase.run(List.of(rec("U", "55", "NO SUCH TYPE"), rec("D", "55", "")),
@@ -152,6 +160,7 @@ class MaintainTransactionTypesTest {
     }
 
     @Test
+    @DisplayName("BR-COBTUPDT-010, BR-COBTUPDT-011")
     void errors_show_the_edited_sqlcode_and_leave_earlier_text_BR_COBTUPDT_010_011() {
         // -803: the duplicate-key SQLCODE named in app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:203
         MaintenanceRun run = useCase.run(List.of(rec("A", "01", "DUPLICATE"), rec("U", "55", "NO SUCH TYPE")),
@@ -163,6 +172,7 @@ class MaintainTransactionTypesTest {
     }
 
     @Test
+    @DisplayName("BR-COBTUPDT-012")
     void a_later_success_does_not_reset_the_return_code_BR_COBTUPDT_012() {
         MaintenanceRun run = useCase.run(List.of(rec("X", "01", "BAD"), rec("A", "17", "AFTER BAD")), new InMemoryStore());
 

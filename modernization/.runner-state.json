@@ -124,8 +124,19 @@
         },
         "6-generate": {
           "status": "passed",
-          "at": "2026-12-18T16:41:52.282Z",
+          "at": "2026-12-18T16:48:27.759Z",
           "runtime": "ide",
+          "upstream": {
+            "3-rules": "906644f2f2804939",
+            "4-data": "9e3a30bfe037afb1",
+            "5-harness": "16733aebd975d545"
+          }
+        },
+        "7-verify": {
+          "status": "passed",
+          "at": "2026-12-18T16:47:59.502Z",
+          "runtime": "ide",
+          "outputs_hash": "f967bd4ffb57841a",
           "upstream": {
             "3-rules": "906644f2f2804939",
             "4-data": "9e3a30bfe037afb1",
@@ -148,6 +159,20 @@
           "key": "69ea41e7645422f6",
           "value": "pEi49MML2i4sxoaEa8u9MkIsJpx0XsDLD_6oPrIqPw2BUjoI5B1Z9gXRmz3xdbQqNBI0l02FnZZDMUObP3CeDQ"
         }
+      },
+      "exceptions": {
+        "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner",
+        "note": "Round 6: 11 cases the harness cannot measure here (HARNESS.md probe table; CICS/MQ online cases)",
+        "approved_at": "2026-12-18T16:45:41.179Z",
+        "delegated_by": "Vinny Thanh, repo owner",
+        "approved_via": "delegate key 69ea41e7645422f6 (agent session: CURSOR_AGENT)",
+        "outputs_hash": "0428484081cb2f5b",
+        "signature": {
+          "alg": "ed25519",
+          "key": "69ea41e7645422f6",
+          "value": "NNsdCT771M5fpRF3WDZz4Avz95wLLUV7OgIJQrS1ElKqyWPTrNLW2TuKUW4tvUFBNm_iD9Q7No2mqqhcZ2bbAQ"
+        },
+        "file": "modernization/parity/poc/exceptions.json"
       }
     },
     "shared": {

@@ -1,0 +1,857 @@
+{
+  "summary": {
+    "cases": 21,
+    "cases_measured": 10,
+    "cases_not_measured": 11,
+    "cases_passing": 10,
+    "functional_parity_pct": 47.62,
+    "measured_parity_pct": 100.0,
+    "record_parity_pct": 100.0,
+    "threshold_pct": 95.0,
+    "normalisations_config": null,
+    "normalisations_applied": [],
+    "meets_threshold": true,
+    "exceptions": {
+      "file": "modernization/parity/poc/exceptions.json",
+      "approved_by": "Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner (delegated by Vinny Thanh, repo owner)",
+      "excepted": 11,
+      "parity_without_excepted_pct": 100.0,
+      "unused": []
+    },
+    "meets_threshold_without_exceptions": false,
+    "programs": {
+      "total": 5,
+      "measured": 1,
+      "passing": 1,
+      "not_measured": [
+        "COACCT01",
+        "CODATE01",
+        "COTRTLIC",
+        "COTRTUPC"
+      ]
+    },
+    "rules": {
+      "approved": 137,
+      "exercised": 14,
+      "passing": 14,
+      "not_exercised": [
+        "BR-COACCT01-001",
+        "BR-COACCT01-002",
+        "BR-COACCT01-003",
+        "BR-COACCT01-004",
+        "BR-COACCT01-005",
+        "BR-COACCT01-006",
+        "BR-COACCT01-007",
+        "BR-COACCT01-008",
+        "BR-COACCT01-009",
+        "BR-COACCT01-010",
+        "BR-COACCT01-011",
+        "BR-COACCT01-012",
+        "BR-COACCT01-013",
+        "BR-COACCT01-014",
+        "BR-COACCT01-015",
+        "BR-COACCT01-016",
+        "BR-COACCT01-017",
+        "BR-COACCT01-018",
+        "BR-COACCT01-019",
+        "BR-COACCT01-020",
+        "BR-COACCT01-021",
+        "BR-COACCT01-022",
+        "BR-COBTUPDT-010",
+        "BR-COBTUPDT-011",
+        "BR-COBTUPDT-014",
+        "BR-COBTUPDT-016",
+        "BR-CODATE01-001",
+        "BR-CODATE01-002",
+        "BR-CODATE01-003",
+        "BR-CODATE01-004",
+        "BR-CODATE01-005",
+        "BR-CODATE01-006",
+        "BR-CODATE01-007",
+        "BR-CODATE01-008",
+        "BR-CODATE01-009",
+        "BR-CODATE01-010",
+        "BR-CODATE01-011",
+        "BR-CODATE01-012",
+        "BR-CODATE01-013",
+        "BR-CODATE01-014",
+        "BR-CODATE01-015",
+        "BR-CODATE01-016",
+        "BR-CODATE01-017",
+        "BR-COTRTLIC-001",
+        "BR-COTRTLIC-002",
+        "BR-COTRTLIC-003",
+        "BR-COTRTLIC-004",
+        "BR-COTRTLIC-005",
+        "BR-COTRTLIC-006",
+        "BR-COTRTLIC-007",
+        "BR-COTRTLIC-008",
+        "BR-COTRTLIC-009",
+        "BR-COTRTLIC-010",
+        "BR-COTRTLIC-011",
+        "BR-COTRTLIC-012",
+        "BR-COTRTLIC-013",
+        "BR-COTRTLIC-014",
+        "BR-COTRTLIC-015",
+        "BR-COTRTLIC-016",
+        "BR-COTRTLIC-017",
+        "BR-COTRTLIC-018",
+        "BR-COTRTLIC-019",
+        "BR-COTRTLIC-020",
+        "BR-COTRTLIC-021",
+        "BR-COTRTLIC-022",
+        "BR-COTRTLIC-023",
+        "BR-COTRTLIC-024",
+        "BR-COTRTLIC-025",
+        "BR-COTRTLIC-026",
+        "BR-COTRTLIC-027",
+        "BR-COTRTLIC-028",
+        "BR-COTRTLIC-029",
+        "BR-COTRTLIC-030",
+        "BR-COTRTLIC-031",
+        "BR-COTRTLIC-032",
+        "BR-COTRTLIC-033",
+        "BR-COTRTLIC-034",
+        "BR-COTRTUPC-001",
+        "BR-COTRTUPC-002",
+        "BR-COTRTUPC-003",
+        "BR-COTRTUPC-004",
+        "BR-COTRTUPC-005",
+        "BR-COTRTUPC-006",
+        "BR-COTRTUPC-007",
+        "BR-COTRTUPC-008",
+        "BR-COTRTUPC-009",
+        "BR-COTRTUPC-010",
+        "BR-COTRTUPC-011",
+        "BR-COTRTUPC-012",
+        "BR-COTRTUPC-013",
+        "BR-COTRTUPC-014",
+        "BR-COTRTUPC-015",
+        "BR-COTRTUPC-016",
+        "BR-COTRTUPC-017",
+        "BR-COTRTUPC-018",
+        "BR-COTRTUPC-019",
+        "BR-COTRTUPC-020",
+        "BR-COTRTUPC-021",
+        "BR-COTRTUPC-022",
+        "BR-COTRTUPC-023",
+        "BR-COTRTUPC-024",
+        "BR-COTRTUPC-025",
+        "BR-COTRTUPC-026",
+        "BR-COTRTUPC-027",
+        "BR-COTRTUPC-028",
+        "BR-COTRTUPC-029",
+        "BR-COTRTUPC-030",
+        "BR-COTRTUPC-031",
+        "BR-COTRTUPC-032",
+        "BR-COTRTUPC-033",
+        "BR-COTRTUPC-034",
+        "BR-COTRTUPC-035",
+        "BR-COTRTUPC-036",
+        "BR-COTRTUPC-037",
+        "BR-COTRTUPC-038",
+        "BR-COTRTUPC-039",
+        "BR-COTRTUPC-040",
+        "BR-COTRTUPC-041",
+        "BR-COTRTUPC-042",
+        "BR-COTRTUPC-043",
+        "BR-COTRTUPC-044",
+        "BR-COTRTUPC-045",
+        "BR-COTRTUPC-046"
+      ]
+    }
+  },
+  "results": [
+    {
+      "case": "poc-coacct01-account-inquiry",
+      "measured": false,
+      "programs": [
+        "COACCT01"
+      ],
+      "rules": [
+        "BR-COACCT01-001",
+        "BR-COACCT01-002",
+        "BR-COACCT01-003",
+        "BR-COACCT01-004",
+        "BR-COACCT01-005",
+        "BR-COACCT01-006",
+        "BR-COACCT01-007",
+        "BR-COACCT01-008",
+        "BR-COACCT01-009",
+        "BR-COACCT01-010",
+        "BR-COACCT01-011",
+        "BR-COACCT01-012",
+        "BR-COACCT01-013",
+        "BR-COACCT01-014",
+        "BR-COACCT01-015",
+        "BR-COACCT01-016",
+        "BR-COACCT01-017",
+        "BR-COACCT01-018",
+        "BR-COACCT01-019",
+        "BR-COACCT01-020",
+        "BR-COACCT01-021",
+        "BR-COACCT01-022"
+      ],
+      "pass": false,
+      "reason": "needs a CICS runtime and IBM MQ (MQGET/MQPUT on the request/reply queues); neither is available in this run",
+      "files": [],
+      "excepted": {
+        "reason": "needs a CICS runtime and IBM MQ (MQGET/MQPUT on the request/reply queues); neither is available in this run (evidence: modernization/parity/poc/HARNESS.md; golden/poc-coacct01-account-inquiry/inputs/case.json)",
+        "owner": "Vinny Thanh, repo owner",
+        "follow_up": "a recorded CICS/MQ session on the mainframe test region, replayed through the migrated facade"
+      }
+    },
+    {
+      "case": "poc-cobtupdt-add",
+      "measured": true,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-001",
+        "BR-COBTUPDT-002",
+        "BR-COBTUPDT-006",
+        "BR-COBTUPDT-007",
+        "BR-COBTUPDT-015",
+        "BR-COBTUPDT-017",
+        "BR-COBTUPDT-018"
+      ],
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN-CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSTSPRT.txt",
+          "status": "identical",
+          "records": 10,
+          "matching": 10,
+          "first_diff": null
+        },
+        {
+          "file": "TRANSACTION_TYPE.txt",
+          "status": "identical",
+          "records": 10,
+          "matching": 10,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-cobtupdt-add-then-delete",
+      "measured": true,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-002",
+        "BR-COBTUPDT-007",
+        "BR-COBTUPDT-009",
+        "BR-COBTUPDT-015"
+      ],
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN-CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSTSPRT.txt",
+          "status": "identical",
+          "records": 7,
+          "matching": 7,
+          "first_diff": null
+        },
+        {
+          "file": "TRANSACTION_TYPE.txt",
+          "status": "identical",
+          "records": 7,
+          "matching": 7,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-cobtupdt-blank-action",
+      "measured": true,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-004",
+        "BR-COBTUPDT-012"
+      ],
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN-CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSTSPRT.txt",
+          "status": "identical",
+          "records": 3,
+          "matching": 3,
+          "first_diff": null
+        },
+        {
+          "file": "TRANSACTION_TYPE.txt",
+          "status": "identical",
+          "records": 7,
+          "matching": 7,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-cobtupdt-comments",
+      "measured": true,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-002",
+        "BR-COBTUPDT-003",
+        "BR-COBTUPDT-015"
+      ],
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN-CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSTSPRT.txt",
+          "status": "identical",
+          "records": 5,
+          "matching": 5,
+          "first_diff": null
+        },
+        {
+          "file": "TRANSACTION_TYPE.txt",
+          "status": "identical",
+          "records": 7,
+          "matching": 7,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-cobtupdt-delete-not-found",
+      "measured": false,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-009",
+        "BR-COBTUPDT-011",
+        "BR-COBTUPDT-012"
+      ],
+      "pass": false,
+      "reason": "Open-COBOL-ESQL 1.4 against PostgreSQL 16 is the only Db2 stand-in here and diverges from Db2 on this path (probe in modernization/parity/poc/HARNESS.md): a searched DELETE that matches no row returns SQLCODE 0 under ocesql, where Db2 returns +100",
+      "files": [],
+      "excepted": {
+        "reason": "Open-COBOL-ESQL 1.4 against PostgreSQL 16 is the only Db2 stand-in here and diverges from Db2 on this path (probe in modernization/parity/poc/HARNESS.md): a searched DELETE that matches no row returns SQLCODE 0 under ocesql, where Db2 returns +100 (evidence: modernization/parity/poc/HARNESS.md; golden/poc-cobtupdt-delete-not-found/inputs/case.json)",
+        "owner": "Vinny Thanh, repo owner",
+        "follow_up": "a capture of this input on the mainframe Db2 subsystem (SYSTSPRT, RC and TRANSACTION_TYPE unload)"
+      }
+    },
+    {
+      "case": "poc-cobtupdt-delete-with-categories",
+      "measured": false,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-009",
+        "BR-COBTUPDT-010",
+        "BR-COBTUPDT-013"
+      ],
+      "pass": false,
+      "reason": "Open-COBOL-ESQL 1.4 against PostgreSQL 16 is the only Db2 stand-in here and diverges from Db2 on this path (probe in modernization/parity/poc/HARNESS.md): the ON DELETE RESTRICT violation gives SQLCODE -400 (Db2: -532) and aborts the transaction",
+      "files": [],
+      "excepted": {
+        "reason": "Open-COBOL-ESQL 1.4 against PostgreSQL 16 is the only Db2 stand-in here and diverges from Db2 on this path (probe in modernization/parity/poc/HARNESS.md): the ON DELETE RESTRICT violation gives SQLCODE -400 (Db2: -532) and aborts the transaction (evidence: modernization/parity/poc/HARNESS.md; golden/poc-cobtupdt-delete-with-categories/inputs/case.json)",
+        "owner": "Vinny Thanh, repo owner",
+        "follow_up": "a capture of this input on the mainframe Db2 subsystem (SYSTSPRT, RC and TRANSACTION_TYPE unload)"
+      }
+    },
+    {
+      "case": "poc-cobtupdt-duplicate-add",
+      "measured": false,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-007",
+        "BR-COBTUPDT-010",
+        "BR-COBTUPDT-011",
+        "BR-COBTUPDT-013"
+      ],
+      "pass": false,
+      "reason": "Open-COBOL-ESQL 1.4 against PostgreSQL 16 is the only Db2 stand-in here and diverges from Db2 on this path (probe in modernization/parity/poc/HARNESS.md): a duplicate key gives SQLCODE -403 (Db2: -803), PostgreSQL then aborts the transaction so the next statement fails with -400 and nothing is committed; Db2 keeps the later insert",
+      "files": [],
+      "excepted": {
+        "reason": "Open-COBOL-ESQL 1.4 against PostgreSQL 16 is the only Db2 stand-in here and diverges from Db2 on this path (probe in modernization/parity/poc/HARNESS.md): a duplicate key gives SQLCODE -403 (Db2: -803), PostgreSQL then aborts the transaction so the next statement fails with -400 and nothing is committed; Db2 keeps the later insert (evidence: modernization/parity/poc/HARNESS.md; golden/poc-cobtupdt-duplicate-add/inputs/case.json)",
+        "owner": "Vinny Thanh, repo owner",
+        "follow_up": "a capture of this input on the mainframe Db2 subsystem (SYSTSPRT, RC and TRANSACTION_TYPE unload)"
+      }
+    },
+    {
+      "case": "poc-cobtupdt-empty-input",
+      "measured": true,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-015",
+        "BR-COBTUPDT-018"
+      ],
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN-CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSTSPRT.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "TRANSACTION_TYPE.txt",
+          "status": "identical",
+          "records": 7,
+          "matching": 7,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-cobtupdt-invalid-action-last",
+      "measured": true,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-004",
+        "BR-COBTUPDT-012",
+        "BR-COBTUPDT-013"
+      ],
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN-CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSTSPRT.txt",
+          "status": "identical",
+          "records": 8,
+          "matching": 8,
+          "first_diff": null
+        },
+        {
+          "file": "TRANSACTION_TYPE.txt",
+          "status": "identical",
+          "records": 8,
+          "matching": 8,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-cobtupdt-lowercase-action",
+      "measured": true,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-004",
+        "BR-COBTUPDT-012"
+      ],
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN-CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSTSPRT.txt",
+          "status": "identical",
+          "records": 3,
+          "matching": 3,
+          "first_diff": null
+        },
+        {
+          "file": "TRANSACTION_TYPE.txt",
+          "status": "identical",
+          "records": 7,
+          "matching": 7,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-cobtupdt-mixed",
+      "measured": true,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-002",
+        "BR-COBTUPDT-003",
+        "BR-COBTUPDT-007",
+        "BR-COBTUPDT-008",
+        "BR-COBTUPDT-009",
+        "BR-COBTUPDT-015"
+      ],
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN-CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSTSPRT.txt",
+          "status": "identical",
+          "records": 18,
+          "matching": 18,
+          "first_diff": null
+        },
+        {
+          "file": "TRANSACTION_TYPE.txt",
+          "status": "identical",
+          "records": 8,
+          "matching": 8,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-cobtupdt-open-failure",
+      "measured": false,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-014"
+      ],
+      "pass": false,
+      "reason": "input dataset missing: the program reports OPEN FILE NOT OK and then READs an unopened file (BR-COBTUPDT-014, possible endless loop); not run so the harness can't hang",
+      "files": [],
+      "excepted": {
+        "reason": "input dataset missing: the program reports OPEN FILE NOT OK and then READs an unopened file (BR-COBTUPDT-014, possible endless loop); not run so the harness can't hang (evidence: modernization/parity/poc/HARNESS.md; golden/poc-cobtupdt-open-failure/inputs/case.json)",
+        "owner": "Vinny Thanh, repo owner",
+        "follow_up": "a capture of this input on the mainframe Db2 subsystem (SYSTSPRT, RC and TRANSACTION_TYPE unload)"
+      }
+    },
+    {
+      "case": "poc-cobtupdt-rc-after-error",
+      "measured": false,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-004",
+        "BR-COBTUPDT-012"
+      ],
+      "pass": false,
+      "reason": "Open-COBOL-ESQL 1.4 against PostgreSQL 16 is the only Db2 stand-in here and diverges from Db2 on this path (probe in modernization/parity/poc/HARNESS.md): each ocesql runtime CALL sets RETURN-CODE, so a later successful statement turns return code 4 back into 0; what Db2's DSNHLI call does to RETURN-CODE is not known here (OQ-5-3)",
+      "files": [],
+      "excepted": {
+        "reason": "Open-COBOL-ESQL 1.4 against PostgreSQL 16 is the only Db2 stand-in here and diverges from Db2 on this path (probe in modernization/parity/poc/HARNESS.md): each ocesql runtime CALL sets RETURN-CODE, so a later successful statement turns return code 4 back into 0; what Db2's DSNHLI call does to RETURN-CODE is not known here (OQ-5-3) (evidence: modernization/parity/poc/HARNESS.md; golden/poc-cobtupdt-rc-after-error/inputs/case.json)",
+        "owner": "Vinny Thanh, repo owner",
+        "follow_up": "a capture of this input on the mainframe Db2 subsystem (SYSTSPRT, RC and TRANSACTION_TYPE unload)"
+      }
+    },
+    {
+      "case": "poc-cobtupdt-read-error",
+      "measured": false,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-016"
+      ],
+      "pass": false,
+      "reason": "a non-EOF read error (for example a wrong-length record on z/OS) cannot be produced faithfully with GnuCOBOL sequential files",
+      "files": [],
+      "excepted": {
+        "reason": "a non-EOF read error (for example a wrong-length record on z/OS) cannot be produced faithfully with GnuCOBOL sequential files (evidence: modernization/parity/poc/HARNESS.md; golden/poc-cobtupdt-read-error/inputs/case.json)",
+        "owner": "Vinny Thanh, repo owner",
+        "follow_up": "a capture of this input on the mainframe Db2 subsystem (SYSTSPRT, RC and TRANSACTION_TYPE unload)"
+      }
+    },
+    {
+      "case": "poc-cobtupdt-unvalidated-fields",
+      "measured": true,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-005",
+        "BR-COBTUPDT-006",
+        "BR-COBTUPDT-007",
+        "BR-COBTUPDT-008"
+      ],
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN-CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSTSPRT.txt",
+          "status": "identical",
+          "records": 10,
+          "matching": 10,
+          "first_diff": null
+        },
+        {
+          "file": "TRANSACTION_TYPE.txt",
+          "status": "identical",
+          "records": 9,
+          "matching": 9,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-cobtupdt-update",
+      "measured": true,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-001",
+        "BR-COBTUPDT-002",
+        "BR-COBTUPDT-006",
+        "BR-COBTUPDT-008",
+        "BR-COBTUPDT-015"
+      ],
+      "pass": true,
+      "files": [
+        {
+          "file": "RETURN-CODE.txt",
+          "status": "identical",
+          "records": 1,
+          "matching": 1,
+          "first_diff": null
+        },
+        {
+          "file": "SYSTSPRT.txt",
+          "status": "identical",
+          "records": 7,
+          "matching": 7,
+          "first_diff": null
+        },
+        {
+          "file": "TRANSACTION_TYPE.txt",
+          "status": "identical",
+          "records": 7,
+          "matching": 7,
+          "first_diff": null
+        }
+      ]
+    },
+    {
+      "case": "poc-cobtupdt-update-not-found",
+      "measured": false,
+      "programs": [
+        "COBTUPDT"
+      ],
+      "rules": [
+        "BR-COBTUPDT-008",
+        "BR-COBTUPDT-011",
+        "BR-COBTUPDT-012"
+      ],
+      "pass": false,
+      "reason": "Open-COBOL-ESQL 1.4 against PostgreSQL 16 is the only Db2 stand-in here and diverges from Db2 on this path (probe in modernization/parity/poc/HARNESS.md): a searched UPDATE that matches no row returns SQLCODE 0 under ocesql, where Db2 returns +100 ('No records found.', return code 4)",
+      "files": [],
+      "excepted": {
+        "reason": "Open-COBOL-ESQL 1.4 against PostgreSQL 16 is the only Db2 stand-in here and diverges from Db2 on this path (probe in modernization/parity/poc/HARNESS.md): a searched UPDATE that matches no row returns SQLCODE 0 under ocesql, where Db2 returns +100 ('No records found.', return code 4) (evidence: modernization/parity/poc/HARNESS.md; golden/poc-cobtupdt-update-not-found/inputs/case.json)",
+        "owner": "Vinny Thanh, repo owner",
+        "follow_up": "a capture of this input on the mainframe Db2 subsystem (SYSTSPRT, RC and TRANSACTION_TYPE unload)"
+      }
+    },
+    {
+      "case": "poc-codate01-date-inquiry",
+      "measured": false,
+      "programs": [
+        "CODATE01"
+      ],
+      "rules": [
+        "BR-CODATE01-001",
+        "BR-CODATE01-002",
+        "BR-CODATE01-003",
+        "BR-CODATE01-004",
+        "BR-CODATE01-005",
+        "BR-CODATE01-006",
+        "BR-CODATE01-007",
+        "BR-CODATE01-008",
+        "BR-CODATE01-009",
+        "BR-CODATE01-010",
+        "BR-CODATE01-011",
+        "BR-CODATE01-012",
+        "BR-CODATE01-013",
+        "BR-CODATE01-014",
+        "BR-CODATE01-015",
+        "BR-CODATE01-016",
+        "BR-CODATE01-017"
+      ],
+      "pass": false,
+      "reason": "needs a CICS runtime and IBM MQ (MQGET/MQPUT on the request/reply queues); neither is available in this run",
+      "files": [],
+      "excepted": {
+        "reason": "needs a CICS runtime and IBM MQ (MQGET/MQPUT on the request/reply queues); neither is available in this run (evidence: modernization/parity/poc/HARNESS.md; golden/poc-codate01-date-inquiry/inputs/case.json)",
+        "owner": "Vinny Thanh, repo owner",
+        "follow_up": "a recorded CICS/MQ session on the mainframe test region, replayed through the migrated facade"
+      }
+    },
+    {
+      "case": "poc-cotrtlic-list-page",
+      "measured": false,
+      "programs": [
+        "COTRTLIC"
+      ],
+      "rules": [
+        "BR-COTRTLIC-001",
+        "BR-COTRTLIC-002",
+        "BR-COTRTLIC-003",
+        "BR-COTRTLIC-004",
+        "BR-COTRTLIC-005",
+        "BR-COTRTLIC-006",
+        "BR-COTRTLIC-007",
+        "BR-COTRTLIC-008",
+        "BR-COTRTLIC-009",
+        "BR-COTRTLIC-010",
+        "BR-COTRTLIC-011",
+        "BR-COTRTLIC-012",
+        "BR-COTRTLIC-013",
+        "BR-COTRTLIC-014",
+        "BR-COTRTLIC-015",
+        "BR-COTRTLIC-016",
+        "BR-COTRTLIC-017",
+        "BR-COTRTLIC-018",
+        "BR-COTRTLIC-019",
+        "BR-COTRTLIC-020",
+        "BR-COTRTLIC-021",
+        "BR-COTRTLIC-022",
+        "BR-COTRTLIC-023",
+        "BR-COTRTLIC-024",
+        "BR-COTRTLIC-025",
+        "BR-COTRTLIC-026",
+        "BR-COTRTLIC-027",
+        "BR-COTRTLIC-028",
+        "BR-COTRTLIC-029",
+        "BR-COTRTLIC-030",
+        "BR-COTRTLIC-031",
+        "BR-COTRTLIC-032",
+        "BR-COTRTLIC-033",
+        "BR-COTRTLIC-034"
+      ],
+      "pass": false,
+      "reason": "needs a CICS runtime with Db2 attach; none is available off-mainframe in this run",
+      "files": [],
+      "excepted": {
+        "reason": "needs a CICS runtime with Db2 attach; none is available off-mainframe in this run (evidence: modernization/parity/poc/HARNESS.md; golden/poc-cotrtlic-list-page/inputs/case.json)",
+        "owner": "Vinny Thanh, repo owner",
+        "follow_up": "a recorded CICS/MQ session on the mainframe test region, replayed through the migrated facade"
+      }
+    },
+    {
+      "case": "poc-cotrtupc-maintain",
+      "measured": false,
+      "programs": [
+        "COTRTUPC"
+      ],
+      "rules": [
+        "BR-COTRTUPC-001",
+        "BR-COTRTUPC-002",
+        "BR-COTRTUPC-003",
+        "BR-COTRTUPC-004",
+        "BR-COTRTUPC-005",
+        "BR-COTRTUPC-006",
+        "BR-COTRTUPC-007",
+        "BR-COTRTUPC-008",
+        "BR-COTRTUPC-009",
+        "BR-COTRTUPC-010",
+        "BR-COTRTUPC-011",
+        "BR-COTRTUPC-012",
+        "BR-COTRTUPC-013",
+        "BR-COTRTUPC-014",
+        "BR-COTRTUPC-015",
+        "BR-COTRTUPC-016",
+        "BR-COTRTUPC-017",
+        "BR-COTRTUPC-018",
+        "BR-COTRTUPC-019",
+        "BR-COTRTUPC-020",
+        "BR-COTRTUPC-021",
+        "BR-COTRTUPC-022",
+        "BR-COTRTUPC-023",
+        "BR-COTRTUPC-024",
+        "BR-COTRTUPC-025",
+        "BR-COTRTUPC-026",
+        "BR-COTRTUPC-027",
+        "BR-COTRTUPC-028",
+        "BR-COTRTUPC-029",
+        "BR-COTRTUPC-030",
+        "BR-COTRTUPC-031",
+        "BR-COTRTUPC-032",
+        "BR-COTRTUPC-033",
+        "BR-COTRTUPC-034",
+        "BR-COTRTUPC-035",
+        "BR-COTRTUPC-036",
+        "BR-COTRTUPC-037",
+        "BR-COTRTUPC-038",
+        "BR-COTRTUPC-039",
+        "BR-COTRTUPC-040",
+        "BR-COTRTUPC-041",
+        "BR-COTRTUPC-042",
+        "BR-COTRTUPC-043",
+        "BR-COTRTUPC-044",
+        "BR-COTRTUPC-045",
+        "BR-COTRTUPC-046"
+      ],
+      "pass": false,
+      "reason": "needs a CICS runtime with Db2 attach; none is available off-mainframe in this run",
+      "files": [],
+      "excepted": {
+        "reason": "needs a CICS runtime with Db2 attach; none is available off-mainframe in this run (evidence: modernization/parity/poc/HARNESS.md; golden/poc-cotrtupc-maintain/inputs/case.json)",
+        "owner": "Vinny Thanh, repo owner",
+        "follow_up": "a recorded CICS/MQ session on the mainframe test region, replayed through the migrated facade"
+      }
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 package com.carddemo.modernization.transactiontype.adapter.batch;
 
+import com.carddemo.modernization.platform.cobol.BusinessRule;
 import com.carddemo.modernization.platform.cobol.FixedRecord;
 import com.carddemo.modernization.platform.cobol.RecordFiles;
 import com.carddemo.modernization.platform.cobol.RecordLayout;
@@ -44,7 +45,13 @@ public final class TransactionTypeMaintenanceJob implements ApplicationRunner, E
         this.db = db;
     }
 
+    /**
+     * The job step (BR-COBTUPDT-017) opens INPFILE and reads it to the end. An unreadable file writes the legacy
+     * message and stops (BR-COBTUPDT-014, deviation OQ-6-2); a file that is not whole 53-byte records stops the job
+     * instead of re-applying the previous record (BR-COBTUPDT-016, deviation OQ-6-4).
+     */
     @Override
+    @BusinessRule({"BR-COBTUPDT-014", "BR-COBTUPDT-016", "BR-COBTUPDT-017"})
     public void run(ApplicationArguments args) {
         List<String> jobs = args.getOptionValues("job");
         if (jobs == null || !jobs.contains(NAME)) {

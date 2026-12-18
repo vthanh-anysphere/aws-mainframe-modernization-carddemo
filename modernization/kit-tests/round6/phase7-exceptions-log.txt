@@ -1,0 +1,56 @@
+### gate 7-verify --scope poc: no exceptions file (COBTUPDT rule ids not yet cited in tests)
+=== gate 7-verify: Parity verification and traceability coverage - scope poc ===
+    **Functional parity: 47.62%** (10/21 cases, 11 not measured) - threshold 95.0% - BELOW THRESHOLD
+    Measured parity: 100.0% (10/10 measured cases). Not-measured cases count as not passing in functional parity.
+    Record parity (informational): 100.0% (159/159 records)
+      "errors": 20,
+    ERROR  BR-COBTUPDT-001: approved but no test references it in src/test
+    ERROR  BR-COBTUPDT-002: approved but no test references it in src/test
+    ERROR  BR-COBTUPDT-003: approved but no test references it in src/test
+    ERROR  BR-COBTUPDT-004: approved but no test references it in src/test
+    ERROR  BR-COBTUPDT-005: approved but no test references it in src/test
+    ERROR  BR-COBTUPDT-006: approved but no test references it in src/test
+    ERROR  BR-COBTUPDT-007: approved but no test references it in src/test
+
+### gate 7-verify --scope poc: exceptions.json present, not approved
+=== gate 7-verify: Parity verification and traceability coverage - scope poc ===
+    **Functional parity: 47.62%** (10/21 cases, 11 not measured) - threshold 95.0% - BELOW THRESHOLD
+    Measured parity: 100.0% (10/10 measured cases). Not-measured cases count as not passing in functional parity.
+    Record parity (informational): 100.0% (159/159 records)
+      "errors": 0,
+    OK: 22 evidence declaration(s) in 5 file(s) (edge-case-summary, parity-diff, property-tests, rule-traceability, statechart); every artifact exists
+  gate FAILED, recorded in modernization/.runner-state.json:
+    command failed (exit 1): python3 ../../../tmp/kit-df85aef/tools/parity_run.py --config modernize.config.json --out modernization/parity/poc --threshold 95 --cases 'poc-*' --programs 'COACCT01,COBTUPDT,CODATE01,COTRTLIC,COTRTUPC' --scope poc
+  Fix the first failure, then run again: node /tmp/kit-df85aef/runner/modernize.mjs gate 7-verify --scope poc
+
+### gate 7-verify --scope poc: exceptions.json approved with the scope delegate key
+=== gate 7-verify: Parity verification and traceability coverage - scope poc ===
+    **Functional parity: 47.62%** (10/21 cases, 11 not measured) - threshold 95.0% - BELOW THRESHOLD
+    **With approved exceptions: 100.0%** (10/10 cases; 11 excepted in `modernization/parity/poc/exceptions.json`, approved by Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner (delegated by Vinny Thanh, repo owner)) - MEETS THRESHOLD ON APPROVED EXCE
+    Measured parity: 100.0% (10/10 measured cases). Not-measured cases count as not passing in functional parity.
+    Record parity (informational): 100.0% (159/159 records)
+      "errors": 0,
+    OK: 22 evidence declaration(s) in 5 file(s) (edge-case-summary, parity-diff, property-tests, rule-traceability, statechart); every artifact exists
+  gate PASSED, recorded in modernization/.runner-state.json
+
+### gate 7-verify --scope poc: exceptions.json edited after approval (poc-cobtupdt-mixed added)
+=== gate 7-verify: Parity verification and traceability coverage - scope poc ===
+    **Functional parity: 47.62%** (10/21 cases, 11 not measured) - threshold 95.0% - BELOW THRESHOLD
+    Measured parity: 100.0% (10/10 measured cases). Not-measured cases count as not passing in functional parity.
+    Record parity (informational): 100.0% (159/159 records)
+      "errors": 0,
+    OK: 22 evidence declaration(s) in 5 file(s) (edge-case-summary, parity-diff, property-tests, rule-traceability, statechart); every artifact exists
+  gate FAILED, recorded in modernization/.runner-state.json:
+    command failed (exit 1): python3 ../../../tmp/kit-df85aef/tools/parity_run.py --config modernize.config.json --out modernization/parity/poc --threshold 95 --cases 'poc-*' --programs 'COACCT01,COBTUPDT,CODATE01,COTRTLIC,COTRTUPC' --scope poc
+  Fix the first failure, then run again: node /tmp/kit-df85aef/runner/modernize.mjs gate 7-verify --scope poc
+
+### gate 7-verify --scope poc: approved bytes restored
+=== gate 7-verify: Parity verification and traceability coverage - scope poc ===
+    **Functional parity: 47.62%** (10/21 cases, 11 not measured) - threshold 95.0% - BELOW THRESHOLD
+    **With approved exceptions: 100.0%** (10/10 cases; 11 excepted in `modernization/parity/poc/exceptions.json`, approved by Cursor agent bc-3153da93 (round 6 run, poc and shared scopes), delegated by Vinny Thanh, repo owner (delegated by Vinny Thanh, repo owner)) - MEETS THRESHOLD ON APPROVED EXCE
+    Measured parity: 100.0% (10/10 measured cases). Not-measured cases count as not passing in functional parity.
+    Record parity (informational): 100.0% (159/159 records)
+      "errors": 0,
+    OK: 22 evidence declaration(s) in 5 file(s) (edge-case-summary, parity-diff, property-tests, rule-traceability, statechart); every artifact exists
+  gate PASSED, recorded in modernization/.runner-state.json
+

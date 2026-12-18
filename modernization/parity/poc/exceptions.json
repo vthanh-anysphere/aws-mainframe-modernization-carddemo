@@ -1,0 +1,72 @@
+{
+  "$comment": "Round 6 phase 7 exceptions: every case the harness cannot measure here (HARNESS.md). Approved with the round 6 scope delegate key.",
+  "schema": "parity-exceptions/v1",
+  "exceptions": [
+    {
+      "case": "poc-coacct01-account-inquiry",
+      "reason": "needs a CICS runtime and IBM MQ (MQGET/MQPUT on the request/reply queues); neither is available in this run (evidence: modernization/parity/poc/HARNESS.md; golden/poc-coacct01-account-inquiry/inputs/case.json)",
+      "owner": "Vinny Thanh, repo owner",
+      "follow_up": "a recorded CICS/MQ session on the mainframe test region, replayed through the migrated facade"
+    },
+    {
+      "case": "poc-cobtupdt-delete-not-found",
+      "reason": "Open-COBOL-ESQL 1.4 against PostgreSQL 16 is the only Db2 stand-in here and diverges from Db2 on this path (probe in modernization/parity/poc/HARNESS.md): a searched DELETE that matches no row returns SQLCODE 0 under ocesql, where Db2 returns +100 (evidence: modernization/parity/poc/HARNESS.md; golden/poc-cobtupdt-delete-not-found/inputs/case.json)",
+      "owner": "Vinny Thanh, repo owner",
+      "follow_up": "a capture of this input on the mainframe Db2 subsystem (SYSTSPRT, RC and TRANSACTION_TYPE unload)"
+    },
+    {
+      "case": "poc-cobtupdt-delete-with-categories",
+      "reason": "Open-COBOL-ESQL 1.4 against PostgreSQL 16 is the only Db2 stand-in here and diverges from Db2 on this path (probe in modernization/parity/poc/HARNESS.md): the ON DELETE RESTRICT violation gives SQLCODE -400 (Db2: -532) and aborts the transaction (evidence: modernization/parity/poc/HARNESS.md; golden/poc-cobtupdt-delete-with-categories/inputs/case.json)",
+      "owner": "Vinny Thanh, repo owner",
+      "follow_up": "a capture of this input on the mainframe Db2 subsystem (SYSTSPRT, RC and TRANSACTION_TYPE unload)"
+    },
+    {
+      "case": "poc-cobtupdt-duplicate-add",
+      "reason": "Open-COBOL-ESQL 1.4 against PostgreSQL 16 is the only Db2 stand-in here and diverges from Db2 on this path (probe in modernization/parity/poc/HARNESS.md): a duplicate key gives SQLCODE -403 (Db2: -803), PostgreSQL then aborts the transaction so the next statement fails with -400 and nothing is committed; Db2 keeps the later insert (evidence: modernization/parity/poc/HARNESS.md; golden/poc-cobtupdt-duplicate-add/inputs/case.json)",
+      "owner": "Vinny Thanh, repo owner",
+      "follow_up": "a capture of this input on the mainframe Db2 subsystem (SYSTSPRT, RC and TRANSACTION_TYPE unload)"
+    },
+    {
+      "case": "poc-cobtupdt-open-failure",
+      "reason": "input dataset missing: the program reports OPEN FILE NOT OK and then READs an unopened file (BR-COBTUPDT-014, possible endless loop); not run so the harness can't hang (evidence: modernization/parity/poc/HARNESS.md; golden/poc-cobtupdt-open-failure/inputs/case.json)",
+      "owner": "Vinny Thanh, repo owner",
+      "follow_up": "a capture of this input on the mainframe Db2 subsystem (SYSTSPRT, RC and TRANSACTION_TYPE unload)"
+    },
+    {
+      "case": "poc-cobtupdt-rc-after-error",
+      "reason": "Open-COBOL-ESQL 1.4 against PostgreSQL 16 is the only Db2 stand-in here and diverges from Db2 on this path (probe in modernization/parity/poc/HARNESS.md): each ocesql runtime CALL sets RETURN-CODE, so a later successful statement turns return code 4 back into 0; what Db2's DSNHLI call does to RETURN-CODE is not known here (OQ-5-3) (evidence: modernization/parity/poc/HARNESS.md; golden/poc-cobtupdt-rc-after-error/inputs/case.json)",
+      "owner": "Vinny Thanh, repo owner",
+      "follow_up": "a capture of this input on the mainframe Db2 subsystem (SYSTSPRT, RC and TRANSACTION_TYPE unload)"
+    },
+    {
+      "case": "poc-cobtupdt-read-error",
+      "reason": "a non-EOF read error (for example a wrong-length record on z/OS) cannot be produced faithfully with GnuCOBOL sequential files (evidence: modernization/parity/poc/HARNESS.md; golden/poc-cobtupdt-read-error/inputs/case.json)",
+      "owner": "Vinny Thanh, repo owner",
+      "follow_up": "a capture of this input on the mainframe Db2 subsystem (SYSTSPRT, RC and TRANSACTION_TYPE unload)"
+    },
+    {
+      "case": "poc-cobtupdt-update-not-found",
+      "reason": "Open-COBOL-ESQL 1.4 against PostgreSQL 16 is the only Db2 stand-in here and diverges from Db2 on this path (probe in modernization/parity/poc/HARNESS.md): a searched UPDATE that matches no row returns SQLCODE 0 under ocesql, where Db2 returns +100 ('No records found.', return code 4) (evidence: modernization/parity/poc/HARNESS.md; golden/poc-cobtupdt-update-not-found/inputs/case.json)",
+      "owner": "Vinny Thanh, repo owner",
+      "follow_up": "a capture of this input on the mainframe Db2 subsystem (SYSTSPRT, RC and TRANSACTION_TYPE unload)"
+    },
+    {
+      "case": "poc-codate01-date-inquiry",
+      "reason": "needs a CICS runtime and IBM MQ (MQGET/MQPUT on the request/reply queues); neither is available in this run (evidence: modernization/parity/poc/HARNESS.md; golden/poc-codate01-date-inquiry/inputs/case.json)",
+      "owner": "Vinny Thanh, repo owner",
+      "follow_up": "a recorded CICS/MQ session on the mainframe test region, replayed through the migrated facade"
+    },
+    {
+      "case": "poc-cotrtlic-list-page",
+      "reason": "needs a CICS runtime with Db2 attach; none is available off-mainframe in this run (evidence: modernization/parity/poc/HARNESS.md; golden/poc-cotrtlic-list-page/inputs/case.json)",
+      "owner": "Vinny Thanh, repo owner",
+      "follow_up": "a recorded CICS/MQ session on the mainframe test region, replayed through the migrated facade"
+    },
+    {
+      "case": "poc-cotrtupc-maintain",
+      "reason": "needs a CICS runtime with Db2 attach; none is available off-mainframe in this run (evidence: modernization/parity/poc/HARNESS.md; golden/poc-cotrtupc-maintain/inputs/case.json)",
+      "owner": "Vinny Thanh, repo owner",
+      "follow_up": "a recorded CICS/MQ session on the mainframe test region, replayed through the migrated facade"
+    }
+  ]
+}

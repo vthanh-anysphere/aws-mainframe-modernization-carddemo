@@ -25,6 +25,10 @@ legacy source; nothing here comes from outside the repository.
   then reads the unopened file in a loop (BR-COBTUPDT-014, `COBTUPDT.cbl:82-99`). The migrated job writes the same
   line and then stops with an exception instead of looping. This is a deviation that needs a business decision:
   reproduce, or fail the step with a return code chosen by operations.
+- **OQ-6-4 COBTUPDT read error.** The legacy checks only end of file after each READ; any other read failure
+  leaves the previous record in the record area, which is echoed and applied again, possibly forever
+  (BR-COBTUPDT-016, `COBTUPDT.cbl:100-108`). The migrated job reads whole 53-byte records and stops with an
+  exception on a partial record, before any SQL. Same business decision as OQ-6-2.
 - **OQ-6-3 MQ codes.** See the MQ row above: the CMQ* copybooks (MQCC-*, MQRC-*) are not in the export.
 
 ## Suspected legacy defects, reproduced
