@@ -210,3 +210,87 @@ Open questions:
   DB2LTTYP.ctl loads upper case with 'REVERAL' (line 22); which load the parity harness uses decides the expected
   descriptions. Tests use DB2LTTYP.ctl, the Db2 load.
 - OQ-COTRTLIC-5: `golden/poc-cotrtlic-list-page` has inputs only, so nothing here is measured against outputs yet.
+
+## COTRTUPC (scope poc, wave-1) — `poc.typeupdate`
+
+Transaction CTTU, map CTRTUPA in mapset COTRTUP: view, change, add and delete a CARDDEMO.TRANSACTION_TYPE row.
+
+Shape copied from `reference.settlement`: request/reply records (`ScreenRequest`, sealed `ScreenReply` with
+`SendMap`, `Transferred`, `Abended`), the program's COMMAREA as an explicit `ProgramState` value carried by the
+caller, ports in `application` (`TransactionTypeTable`, `LegacyProgramFacade`, `TaskClock`), domain rules as
+values (`InputEdits` for 1150/1200, `ScreenPainter` for 3000-3391, `ReturnMessage` X75, `InfoMessage` X40,
+`AbendData`, `SqlResult`), adapters for memory, JDBC, the legacy hand-off and HTTP. The stateful jqwik
+`ActionChain` test (`TypeUpdateStatefulPropertyTest`) follows `SettlementStatefulPropertyTest`. Conventions of
+`poc.maintenance` (execute* port names, `UnmappedSqlStateException`, SQLCODE constants with citations) were
+copied, not imported. Shared types used: `shared.domain.TransactionType`, `CopybookLayouts.CARDDEMO_COMMAREA`
+(passed to the use case as a `RecordLayout`, because `application` cannot import `shared.adapter`).
+
+Boundary: `navigation:COTRTUPC->COADM01C` is `facade` (SCOPE.md). F3 performs the SYNCPOINT and returns
+`Transferred(LegacyHandOff(program, 160-byte CARDDEMO-COMMAREA))` through the `LegacyProgramFacade` port;
+`XctlHandOffFacade` is the adapter. The target is CDEMO-FROM-PROGRAM when set, else COADM01C
+(`COTRTUPC.cbl:438-460`), so a return to COTRTLIC goes through the same facade until COTRTLIC is migrated.
+The HTTP adapter (`POST /transactions/cttu`, only with `carddemo.typeupdate.jdbc-url` set) answers XCTL with the
+program name and the encoded area.
+
+Reproduced quirks (not fixed):
+- BR-COTRTUPC-003/006: every task starts from INITIALIZEd working storage (`COTRTUPC.cbl:352-354`); only the
+  2000-byte COMMAREA carries state; F12 in S, R or X and the finished states (C, L, F, B with empty old details,
+  7, 6) restart as a first entry (`COTRTUPC.cbl:405-419`).
+- BR-COTRTUPC-005: F5 is valid only in N, X and the delete states 9, 8, 7, 6; F4 only in S and 9; Enter in every
+  state but 9 (`COTRTUPC.cbl:582-602`). An invalid key shows 'Invalid key pressed'.
+- BR-COTRTUPC-013: codes typed as 1-99 without zero padding are looked up as two digits; '0' is rejected.
+- BR-COTRTUPC-019: a code typed on the not-found screen is moved raw (TRIM only) into the new details by 1150
+  (`COTRTUPC.cbl:671-672`) before 1200 compares it (`COTRTUPC.cbl:698-707`), so the comparison always matches
+  and the raw code is looked up without the code edits: '2' looks up '2 ', 'AB' looks up 'AB'. See OQ-COTRTUPC-1.
+- BR-COTRTUPC-028: descriptions are stored with all 50 characters, trailing spaces included.
+- BR-COTRTUPC-032: an update or insert failure other than -911 overwrites the message text that the 88-levels
+  test (`COTRTUPC.cbl:1580-1589`), so the state becomes C with 'Changes committed to database'; F is never set.
+- BR-COTRTUPC-042: messages are built with STRING over the previous text from position 1 and cut at 75, so a
+  shorter text keeps the tail of the longer one ('Errore of record failed').
+- BR-COTRTUPC-044: the unexpected-data path moves '0001' into ABEND-CODE and then ABEND-ROUTINE replaces it with
+  '9999'; the default 'UNEXPECTED ABEND OCCURRED.' is used only when the message is LOW-VALUES, which it never is.
+
+Suspected defects (reproduced, flagged here only):
+- BR-COTRTUPC-019: the approved rule says a different code on the not-found screen "is not looked up"; the code
+  looks it up (above). The implementation follows the code; the test characterises the code.
+- BR-COTRTUPC-044: ABEND-CODE '0001' is always overwritten; the default abend text is dead code.
+- BR-COTRTUPC-032: failed writes are reported as committed (above).
+
+Deviations, each confined to a case no test or harness can measure:
+- Db2 errors without an SQLCODE in the export (anything but +100, -532 and -911) raise
+  `UnmappedSqlStateException` from the JDBC adapter instead of reaching the CICS HANDLE ABEND path. The use case
+  still implements the ABEND-ROUTINE for the cases the program reaches itself.
+- -911 has no PostgreSQL SQLSTATE mapping here, so the JDBC adapter never produces it; the 'could not lock'
+  branches (L) are tested through the port with a scripted table only.
+- RECEIVE MAP MAPFAIL is not modelled: an absent field arrives as LOW-VALUES, a received one padded with spaces.
+
+Open questions:
+- OQ-COTRTUPC-1: BR-COTRTUPC-019 statement versus `COTRTUPC.cbl:671-672,698-707` (above). Re-approve the rule
+  text, or confirm the intended behaviour with the SME.
+- OQ-COTRTUPC-2: the caller test at `COTRTUPC.cbl:366-370` reads CARDDEMO-COMMAREA before it is moved from
+  DFHCOMMAREA. Assumed LOW-VALUES (fresh task storage), so only EIBCALEN = 0 counts as a first entry.
+- OQ-COTRTUPC-3: a COMMAREA shorter than 2000 bytes is read padded with LOW-VALUES; CICS would expose whatever
+  follows the area. Confirm callers always pass 2000 bytes.
+- OQ-COTRTUPC-4: SQLCODEs. The user's list (+100, -532) omits -911, which the export does cite
+  (`COTRTUPC.cbl:1561`, `COTRTLIC.cbl:1870`); it is used with those citations. Positive SQLCODE warnings
+  (other than +100) reach the 9100/9600/9800 WHEN OTHER branches but no export value exists to test them.
+- OQ-COTRTUPC-5: SQLERRM layout is assumed to be the S9(4) COMP length plus X(70) text (SQLCA), and the message
+  token in tests is the placeholder 'TOKEN'; real Db2 tokens for -532/-911 are not in the export.
+- OQ-COTRTUPC-6: DFHAID and DFHBMSCA byte values are not in the export; AIDs and attributes are symbolic enums.
+- OQ-COTRTUPC-7: program-state bytes are encoded ISO-8859-1 so LOW-VALUES survive; the CARDDEMO part uses the
+  shared US-ASCII layout. EBCDIC is out of scope as for the pilot.
+- OQ-COTRTUPC-8: the parity case `poc-cotrtupc-update` is not measured (no CICS) and its request sketch has no
+  COMMAREA: replayed as written it is a first entry, and after a fetch of 01 the F5 is an invalid key in state S.
+  It cannot exercise BR-COTRTUPC-027 without a recorded prior state. `TypeUpdateControllerTest.paritySketch`
+  replays it.
+- Catalog open questions carried over unanswered: rules 002, 003, 005, 007, 008, 010, 013, 014, 016, 019, 020,
+  021, 023, 025, 028, 030, 032, 033, 034, 037, 038, 041, 044, 045 of `modernization/rules/programs/COTRTUPC.json`.
+
+Assumptions:
+- `platform.cobol.Intrinsics` (TRIM, UPPER-CASE, TEST-NUMVAL, NUMVAL) was added with tests; TRIM removes spaces
+  only and an all-space value trims to length 0. A sibling wave adding the same primitive should merge, not fork.
+- The task clock (ASKTIME/FORMATTIME) is a port; the domain never reads the time.
+- Each HTTP task opens its own table connection and rolls back anything not committed by a SYNCPOINT when it
+  ends, as CICS does at task end.
+- `modernization/evidence/<wave>.md` (skill step 1) was not written in this worktree; the evidence for this
+  wave is these notes and the tests.
