@@ -1,0 +1,774 @@
+{
+  "schema": "modernization-kit-manifest/v1",
+  "comment": "Written by bin/install-into.sh. Lists every path the modernization kit owns in this repository; a reinstall replaces these and removes the ones the kit no longer ships. Commit this file. kit_location (relative to this repository) is where .cursor/modernization-kit/setup.sh looks for the kit.",
+  "kit_location": "../cobol-modernization-package",
+  "mode": "copy",
+  "entries": [
+    {
+      "path": ".cursor/agents/cobol-analyst.md",
+      "type": "file",
+      "sha256": "3139167004794d291f21091004742d96c4e0a561d2cf4391d8086b97b6014ed5"
+    },
+    {
+      "path": ".cursor/agents/equivalence-debugger.md",
+      "type": "file",
+      "sha256": "83a3f11fee77b6545c64c6391a01c058aa1efd2769f33853a237d71b6ab2a9b9"
+    },
+    {
+      "path": ".cursor/agents/rule-auditor.md",
+      "type": "file",
+      "sha256": "26b14de3c15d980a62b61f9b287737c0079aaf1eb2b43441da16661c47777e09"
+    },
+    {
+      "path": ".cursor/hooks/_common.py",
+      "type": "file",
+      "sha256": "eb01e663b59a0654d5ba7eb611d34832b27cb23f494015cf80ae41a81d687e51"
+    },
+    {
+      "path": ".cursor/hooks/java_guard.py",
+      "type": "file",
+      "sha256": "20e34b790ae475439fa4341c03ca2152b566a61bd0082faaf73987bb6195f138"
+    },
+    {
+      "path": ".cursor/hooks/parity_triage.py",
+      "type": "file",
+      "sha256": "919fd499165539422d38b9a748922d048d5f41c2741d05b756a990fb399094d2"
+    },
+    {
+      "path": ".cursor/hooks/protect_sources.py",
+      "type": "file",
+      "sha256": "071c0841a471145967b533e654279eb23604e41651b3ec072bfabb800f07ef1f"
+    },
+    {
+      "path": ".cursor/hooks/session_context.py",
+      "type": "file",
+      "sha256": "a03a06807d245d43e068e3bb603f956935280ebdb23500045b13e1ffb74fe430"
+    },
+    {
+      "path": ".cursor/modernization-kit/setup.sh",
+      "type": "file",
+      "sha256": "8594fa4f3274b4b55fcf2147ebb0bf61a277e2e32410f52f52a2e0c59dadce87"
+    },
+    {
+      "path": ".cursor/rules/00-modernization-guardrails.mdc",
+      "type": "file",
+      "sha256": "dae936de545a6b35c02b8ad0d287358d01d785c2d45119be2905fd5ff47301ad"
+    },
+    {
+      "path": ".cursor/rules/cobol-reading.mdc",
+      "type": "file",
+      "sha256": "565f4e0316ce817ae630c81939986485381734d7c828d359fc5e9a8b3607dc8c"
+    },
+    {
+      "path": ".cursor/rules/java-target.mdc",
+      "type": "file",
+      "sha256": "b2bcc219d25c932cd5a084310c4ae7c50b94eb9a81e102c8cf9374a0c530fc14"
+    },
+    {
+      "path": ".cursor/rules/parity.mdc",
+      "type": "file",
+      "sha256": "57813c8680523faf36641b55c5d224c37c22c4131ba6c7406a6ed83dccb29749"
+    },
+    {
+      "path": ".cursor/rules/postgres-target.mdc",
+      "type": "file",
+      "sha256": "4bc0f6f386df942b5921d3bb5d0b1a27310a615fa93aa45a456453ccecc7fcc0"
+    },
+    {
+      "path": ".cursor/rules/traceability.mdc",
+      "type": "file",
+      "sha256": "a47106df706edfe44276cc15985c1dc361004535a441fea818e662784b9c6a6b"
+    },
+    {
+      "path": ".cursor/skills/business-rule-extraction/SKILL.md",
+      "type": "file",
+      "sha256": "f72840df19950ca9560d9b5af06f6ac7ec1899837538545271f4b06ab474e326"
+    },
+    {
+      "path": ".cursor/skills/cutover-planning/SKILL.md",
+      "type": "file",
+      "sha256": "299164a6d1b6f79e0f0abc23b13788154bbcf8409d7a218e45da83d9bd87bde9"
+    },
+    {
+      "path": ".cursor/skills/data-mapping/SKILL.md",
+      "type": "file",
+      "sha256": "838cc21be2fd8ea08a8185a1ef6553e06c0ce4ebe2df2c7eb6b7f85a8898be31"
+    },
+    {
+      "path": ".cursor/skills/dependency-graph/SKILL.md",
+      "type": "file",
+      "sha256": "042fbc25852f8c01beb607149fed2b6f887bc45967b07ee3a5b9c8f100a1bdd6"
+    },
+    {
+      "path": ".cursor/skills/equivalence-diff-triage/SKILL.md",
+      "type": "file",
+      "sha256": "ab2a78d65d4dd49099c27947478fac0de28e3607c00fcace63ef2e6af4284bad"
+    },
+    {
+      "path": ".cursor/skills/java-generation/SKILL.md",
+      "type": "file",
+      "sha256": "6cbe903a416c7a93d66556c6db30759ba56c49cec29dc878d19892b2593614e5"
+    },
+    {
+      "path": ".cursor/skills/java-generation/references/cobol-semantics.md",
+      "type": "file",
+      "sha256": "3e00d06e53d174e2264609c05728578c4f2fc04770fbeb90d9c200996cd79909"
+    },
+    {
+      "path": ".cursor/skills/java-generation/references/pli-and-assembler.md",
+      "type": "file",
+      "sha256": "b5eb70f9f6f305732ceab34ad42ace0f6c782092d30c9bb13c1134a911f4e22c"
+    },
+    {
+      "path": ".cursor/skills/mainframe-inventory/SKILL.md",
+      "type": "file",
+      "sha256": "d2de93ac38fd4e85566f9460579ad1dd59e6dc50fccdea1700e87333d49e56f2"
+    },
+    {
+      "path": ".cursor/skills/mainframe-modernization/SKILL.md",
+      "type": "file",
+      "sha256": "9dbafe2852860c8de2b3505ca909c559c9306e469462020547027b512c7ff1e9"
+    },
+    {
+      "path": ".cursor/skills/migration-dashboard/SKILL.md",
+      "type": "file",
+      "sha256": "dc979d741beb29d351d1fcfb069f8cb922aff50004ee68acd873cf091905c8fa"
+    },
+    {
+      "path": ".cursor/skills/parity-testing/SKILL.md",
+      "type": "file",
+      "sha256": "4c6339c70e858963f841c67e981fba1d80e6974292c02d255322ab2c28dfd239"
+    },
+    {
+      "path": ".cursor/skills/setup-cobol-modernizer/SKILL.md",
+      "type": "file",
+      "sha256": "7f46772168e78c350febf556da2d15b97776ea9ae03b759471064a9bd62d0930"
+    },
+    {
+      "path": "templates/ablation-log.md",
+      "type": "file",
+      "sha256": "22f32dc268fa878eed520ce179bb5fd55b389690cab19b0031544f2165ca9470"
+    },
+    {
+      "path": "templates/ci/modernization-ci.yml",
+      "type": "file",
+      "sha256": "e781fd7c5830cd51ede57c4899cfb42a759618a3c8f2e8c549a492fb9da53a42"
+    },
+    {
+      "path": "templates/ci/pull_request_template.md",
+      "type": "file",
+      "sha256": "d2b906d33ae912ef7589354a7a67f360c45b848e8a09cd70ac6459478b86fba1"
+    },
+    {
+      "path": "templates/cutover-runbook.md",
+      "type": "file",
+      "sha256": "68a84c57f71ac1b1ba55a6e7d5b30ea9e17e6a7dd438a213191441de204f5384"
+    },
+    {
+      "path": "templates/data-mapping.md",
+      "type": "file",
+      "sha256": "a3804a084e937696b05bc65174cae191cfef13c94c8b4f5419af063dfccad6c6"
+    },
+    {
+      "path": "templates/dynamic-targets.json",
+      "type": "file",
+      "sha256": "bcc8d6ed9989939ecaa0facfe0544f46c6d88602f2429c401bbf6fcfda8b089f"
+    },
+    {
+      "path": "templates/evidence.md",
+      "type": "file",
+      "sha256": "e455f4f39e84f5e5f7bc598dca88eae217e290f76d1d7b133ba20bcbafc41b1a"
+    },
+    {
+      "path": "templates/inventory-findings.md",
+      "type": "file",
+      "sha256": "8e3cbf13428db5415de37273749a306fd2299de17f0e609069fd1a83ccacadf6"
+    },
+    {
+      "path": "templates/knowledge-claims.json",
+      "type": "file",
+      "sha256": "d818a7e9358898504d2aacac814a1903b28e06489d6ea1909cbbe5f297c8b132"
+    },
+    {
+      "path": "templates/knowledge-sources.json",
+      "type": "file",
+      "sha256": "9aae68030f07de4996b8d4d5d8ce7cda22c2a247a2a7163d7c4ae0e6c9deff67"
+    },
+    {
+      "path": "templates/migration-notes.md",
+      "type": "file",
+      "sha256": "41b27f3a65d4e38a2a2c2478f360e9a20a79956b710e50cb030c06cb6b5203cd"
+    },
+    {
+      "path": "templates/parity-case.json",
+      "type": "file",
+      "sha256": "2a6c1fcd78a77ead1bb01d3a80803c135799c9d593311029fa3a18cf1d1c809e"
+    },
+    {
+      "path": "templates/parity.config.json",
+      "type": "file",
+      "sha256": "b6e0ea46dbda404c89940908e13e8af0753e5e2808ff9415ba4f39e72a81b82e"
+    },
+    {
+      "path": "templates/readiness.md",
+      "type": "file",
+      "sha256": "9b6217e091bb447587746ab0935581653af8a8e269fb57667c6a6d03bf239426"
+    },
+    {
+      "path": "templates/rule-catalog.json",
+      "type": "file",
+      "sha256": "df4f3f8c76894e8d39cddefb0b8f631e3b742ae8b52eefbb4b732299a7b523cf"
+    },
+    {
+      "path": "templates/scope.md",
+      "type": "file",
+      "sha256": "58f0f5225939983d1f8a186ead0a8b0228419527fa39fd66d370c9398531d92b"
+    },
+    {
+      "path": "templates/statechart.md",
+      "type": "file",
+      "sha256": "9d9bdbd7fa721e9d7666259773d42d3391072320e4bed7c7b6b93e95835553b0"
+    },
+    {
+      "path": "templates/target-project/.gitignore",
+      "type": "file",
+      "sha256": "81acb8b0387ff0fd05804511023720b2f0503c0214b4708dae9f4278b59c05d7"
+    },
+    {
+      "path": "templates/target-project/README.md",
+      "type": "file",
+      "sha256": "495ec637220cf1323946b8b12cdcdcc94be81a526c160b0023037904dd75b255"
+    },
+    {
+      "path": "templates/target-project/config/checkstyle/checkstyle-test.xml",
+      "type": "file",
+      "sha256": "18b3ab7bd7d091ec05e259f94c9abe7b3f380cec30427a0f083dea4e4ed8fef2"
+    },
+    {
+      "path": "templates/target-project/config/checkstyle/checkstyle.xml",
+      "type": "file",
+      "sha256": "1a958d0fa317d7344991f45604d237dabde2d9267e53a6bb6d5c07a693c3a87a"
+    },
+    {
+      "path": "templates/target-project/pom.xml",
+      "type": "file",
+      "sha256": "738a0ed9563ed604e1a43b7dcbf79780fb587b076a2b10b234443d510b7ea1d6"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/ModernizationApplication.java",
+      "type": "file",
+      "sha256": "b952f222674b6b1c64c45f4e00450aafc3184efc667b88cf9525674109c72a94"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/platform/cobol/BinaryNumber.java",
+      "type": "file",
+      "sha256": "ef2e272c065cfd2564da2cd6196f8913a715556aaad9d7fc38981e8427704663"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/platform/cobol/BusinessRule.java",
+      "type": "file",
+      "sha256": "12f8aac43fbab21096fe585a949184c6a11df0bd52ce95b8a12d2887df08df05"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/platform/cobol/CobolDates.java",
+      "type": "file",
+      "sha256": "03e68af4da4d23e624428831d75f9c2113adaa3901b0bb9d317b2fe9864d8551"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/platform/cobol/CobolRounding.java",
+      "type": "file",
+      "sha256": "9ff5339385d2feb69b416b0349ba50ed978aea1f842334c1e3189015ea437471"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/platform/cobol/Ebcdic.java",
+      "type": "file",
+      "sha256": "71fa366218a631605c62772405d64f941e04702ba379cb8ac4c459e96cdb770f"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/platform/cobol/EditedPicture.java",
+      "type": "file",
+      "sha256": "a1e1ae67a183bed2d332bfad63fb2bd4caa7cfaed10e1718af76f964628922d6"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/platform/cobol/FixedRecord.java",
+      "type": "file",
+      "sha256": "db986ec8904fc7f1cf5f8bcafd4a6b76174f194fbbea95fbd73f61d7089fc825"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/platform/cobol/InvalidNumericDataException.java",
+      "type": "file",
+      "sha256": "aeabe0df13a3b55d75be122b7df00a59a75a82ad05c19ac2bacbeae1379bd66e"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/platform/cobol/Money.java",
+      "type": "file",
+      "sha256": "314649d1427cc06512249a277af25b10c471c8f1920f2c1f9370fd1b01f5dacf"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/platform/cobol/PackedDecimal.java",
+      "type": "file",
+      "sha256": "28eccffacb3e8d2be8753c66aea9b836faa5988324d81c48442e89470e4f94f0"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/platform/cobol/PicNumber.java",
+      "type": "file",
+      "sha256": "2860d2917bd663b65ad31553fe8b3f36d14524fdbe15cfe0b1ab3b0ad296ae73"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/platform/cobol/RecordFiles.java",
+      "type": "file",
+      "sha256": "d3aed6a45b0061e2a375c5301867c27d8693db78f8a297aa142ac50bc798e14b"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/platform/cobol/RecordLayout.java",
+      "type": "file",
+      "sha256": "e338d1b1ad25f920d86fed557ae15e2e74e41514979fb631c88119790fcb5c6e"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/platform/cobol/SizeErrorException.java",
+      "type": "file",
+      "sha256": "4beaa40cbe3ceb5241a9dcb1ea459fb66c70e9293ba243abf03834de028f6739"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/platform/cobol/ZonedDecimal.java",
+      "type": "file",
+      "sha256": "48e9cc378939a80d34064560275f75a9c687d45e93aac39d0cf71ea26f63453d"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/latefee/adapter/batch/InvoiceFileFormat.java",
+      "type": "file",
+      "sha256": "f706dcf7ca8b680f9b6fd06b5b93dd21ebf352761f35ea060ff7a5491395d460"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/latefee/adapter/batch/LateFeeConfiguration.java",
+      "type": "file",
+      "sha256": "95aac710135650a70ff1bc5f665b2cd2e15d2f8835e331e9279655e6ad1f5e0d"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/latefee/adapter/batch/LateFeeJob.java",
+      "type": "file",
+      "sha256": "1fdd551e8de53077711d1ea45fc1c0b7606be1f136077165ebd332fb36d4e6cb"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/latefee/adapter/batch/LateFeeProperties.java",
+      "type": "file",
+      "sha256": "7cf689826c93e37329e3947777c55d9007bd640421035eb76ccabc47197b4922"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/latefee/application/AssessLateFees.java",
+      "type": "file",
+      "sha256": "6057312c9902b53b52c8418c6792fc2356e70ab9803af58823df4fb360c0d7ea"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/latefee/application/AssessmentRun.java",
+      "type": "file",
+      "sha256": "e3564c1e99e76829133bf725d32a3c23e64f9ef11ed7b34d25bc29a72a065d7f"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/latefee/domain/ControlTotals.java",
+      "type": "file",
+      "sha256": "575d75c1654695902a2becda1a858b3e3e20e90774ed41d41ec2ab4609237ddb"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/latefee/domain/FeeAssessment.java",
+      "type": "file",
+      "sha256": "ec8a37e2d05d3f10f9531a21f12d18e8da225b09d614a28a3b42f010913085b4"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/latefee/domain/Invoice.java",
+      "type": "file",
+      "sha256": "3aa0b8ab2b797ce18e8dd04df6c3c0620b189380776bc5f905fc1d788e8e991a"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/latefee/domain/InvoiceStatus.java",
+      "type": "file",
+      "sha256": "dc6b6bfd75c8ac13de2acd46c159060bfc72521711cbaf850c0adf826754d226"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/latefee/domain/LateFeeCalculator.java",
+      "type": "file",
+      "sha256": "dd92fb167bbddb02c73abe65224c2b17d6c48c680e711a5dc165d456c68d1d58"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/latefee/domain/LateFeePolicy.java",
+      "type": "file",
+      "sha256": "93c80a54357ea3eea2effcc121a8981cdcfd6388eb66872bd5e0d0b8b7ddb03a"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/settlement/adapter/SettlementConfiguration.java",
+      "type": "file",
+      "sha256": "e5bb20ed6a670a877f403a9cc8e72e532a6fabdcc07dc2df067a63ba6a57edb0"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/settlement/adapter/memory/InMemoryAccountStore.java",
+      "type": "file",
+      "sha256": "c6267a94863595e83895db8bdce737d495b71ee8131b9673970513cb21ce387d"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/settlement/adapter/memory/InMemoryPaymentStore.java",
+      "type": "file",
+      "sha256": "9515a3ec3167371fb52def136da1a1ae45054b2523997430987c77c7d2a6f39e"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/settlement/adapter/web/SettlementController.java",
+      "type": "file",
+      "sha256": "e8d5e49fd4ad5d476f43fdd616a4a6f3108025e175cbfffab4ec431041a1a087"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/settlement/application/AccountStore.java",
+      "type": "file",
+      "sha256": "fd7b6c82eca2f1128e1995bef64b0005b4a90b448c7d246ee3f35a7ca6bfb71a"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/settlement/application/PaymentStore.java",
+      "type": "file",
+      "sha256": "8986ae64ba15406ec3a391d936d9f90e1c9f1dd2d97a77115b6125ed5b9dd1d1"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/settlement/application/SettleTransaction.java",
+      "type": "file",
+      "sha256": "966ff92a21643bbb7642a49b8eb55d55303f87a692f3efa4f557a37824da1602"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/settlement/application/SettlementReply.java",
+      "type": "file",
+      "sha256": "111982e9137469cefeea2fc6548adbe7c960f44bd77ad5822066d9eb470f040c"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/settlement/application/SettlementRequest.java",
+      "type": "file",
+      "sha256": "b9bbdf276d4f4d63750e39384f61628d10b7a2d42383410e4d9894f1dccd3654"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/settlement/domain/Account.java",
+      "type": "file",
+      "sha256": "96eb3c280996d572246ea205cf84d817fd0e22d61497e2516b6e00ef61ac187d"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/settlement/domain/Payment.java",
+      "type": "file",
+      "sha256": "25cd484755bd3308ad4c2bb1424614871696940ba13c63447287fadc49ac874f"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/settlement/domain/ReplyCode.java",
+      "type": "file",
+      "sha256": "595e87c999eca6d024c5bea5f1e16e0d026dd1a71d20fb5d9a901671c055cdf5"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/settlement/domain/Settlement.java",
+      "type": "file",
+      "sha256": "ddf565d91aa7de4d82f7b076170d44c57b12613e1c0a072edb4bc8c6c96a4aad"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/settlement/domain/SettlementEvent.java",
+      "type": "file",
+      "sha256": "3e05f70d1f7ce4d1463c438f73dd7812dd9182fb44cbe4afb99cc94691fbc1dc"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/settlement/domain/SettlementMachine.java",
+      "type": "file",
+      "sha256": "5821a573f1f620a4b83d1c6d9983f6fa6b19f6986b9e7cbe8f0cf4bf3f43d505"
+    },
+    {
+      "path": "templates/target-project/src/main/java/com/example/modernization/reference/settlement/domain/SettlementState.java",
+      "type": "file",
+      "sha256": "c685f6698589194ce7f94e84b4dc72829ef01e4c0c01e821f4edf3d2f433e6b9"
+    },
+    {
+      "path": "templates/target-project/src/main/resources/application.properties",
+      "type": "file",
+      "sha256": "50766b2c07bc9cc4507c6027cff52ff46cf12c6c7261448a37308a3ead904ce6"
+    },
+    {
+      "path": "templates/target-project/src/test/java/com/example/modernization/ApplicationContextTest.java",
+      "type": "file",
+      "sha256": "d5505023e78998f7eed84cb1dcf5ee1945a0ca48ba35c9ee27354e6dad34700d"
+    },
+    {
+      "path": "templates/target-project/src/test/java/com/example/modernization/ReferenceProfileContextTest.java",
+      "type": "file",
+      "sha256": "db9c51b2eed94fa4e777a2943a4dcc7c8c20a2bacd7fce1fc9c61ba32b367f8d"
+    },
+    {
+      "path": "templates/target-project/src/test/java/com/example/modernization/architecture/ArchitectureTest.java",
+      "type": "file",
+      "sha256": "c60009d76105fa66ddf68f93a738ce1a1f108e2161389a7ef9e0560d85c9561a"
+    },
+    {
+      "path": "templates/target-project/src/test/java/com/example/modernization/platform/cobol/EditedPictureTest.java",
+      "type": "file",
+      "sha256": "2b42066413414edd5c71b3b7002505c2cf9a2040ba6b65c50004c25fb130d742"
+    },
+    {
+      "path": "templates/target-project/src/test/java/com/example/modernization/platform/cobol/EncodingTest.java",
+      "type": "file",
+      "sha256": "832aa236b31cc049f59c4c2f3c9f9253e619b788937f3f96aa02bdb7cbb4999d"
+    },
+    {
+      "path": "templates/target-project/src/test/java/com/example/modernization/platform/cobol/NumericPropertyTest.java",
+      "type": "file",
+      "sha256": "6b9229be48c938b903b028a9d21c004a77856051ff95ccda2f761bffa16cdd7d"
+    },
+    {
+      "path": "templates/target-project/src/test/java/com/example/modernization/platform/cobol/PicNumberAndMoneyTest.java",
+      "type": "file",
+      "sha256": "4d52f6beeaa30eefe24c58b2eeef74c95fcf4f9b671b698b9d148635bcba6d4f"
+    },
+    {
+      "path": "templates/target-project/src/test/java/com/example/modernization/platform/cobol/RecordAndDateTest.java",
+      "type": "file",
+      "sha256": "42013e97831dc42b2cf4343ea0b9611c40c0b3e6d663cdba92c636d02f5ebca4"
+    },
+    {
+      "path": "templates/target-project/src/test/java/com/example/modernization/reference/latefee/adapter/batch/LateFeeJobTest.java",
+      "type": "file",
+      "sha256": "9ebe446add9a9ff0b9e3c93e703593551ce405cfc1671c26d690325db785e1d5"
+    },
+    {
+      "path": "templates/target-project/src/test/java/com/example/modernization/reference/latefee/domain/LateFeeCalculatorTest.java",
+      "type": "file",
+      "sha256": "c2505716bdde5cd6324afa5ebaccfcad325f426fb4f159315576d3f4bd815fde"
+    },
+    {
+      "path": "templates/target-project/src/test/java/com/example/modernization/reference/latefee/domain/LateFeePropertyTest.java",
+      "type": "file",
+      "sha256": "9904eb45df07792450b46d50b45ad0f8f7591352fddc512805fc67c25fb7594c"
+    },
+    {
+      "path": "templates/target-project/src/test/java/com/example/modernization/reference/settlement/application/SettleTransactionTest.java",
+      "type": "file",
+      "sha256": "072c3559639031f416db0723760cd456a84a57601ecfd90d17d20357c6e2807c"
+    },
+    {
+      "path": "templates/target-project/src/test/java/com/example/modernization/reference/settlement/application/SettlementStatefulPropertyTest.java",
+      "type": "file",
+      "sha256": "c41c4f13675ff3097798e4e5c125345625a8ec3c0b5e84bd14d3b6304753cab8"
+    },
+    {
+      "path": "templates/target-project/src/test/java/com/example/modernization/reference/settlement/domain/SettlementMachineTest.java",
+      "type": "file",
+      "sha256": "7b4018bbdf662bb1f0619cd1f894f584054adbd89b96de37c1cdd15941984afb"
+    },
+    {
+      "path": "templates/waves.md",
+      "type": "file",
+      "sha256": "b1d0a9f9d8b310c6c6d066b714d97d4d949ce65235ed1b0bc31e0ebf0eac3efb"
+    },
+    {
+      "path": "tools/approvals.py",
+      "type": "file",
+      "sha256": "51558722bee5aa204e8383456fa9046ce28b6e7928f1c9c8b911e6712d830c85"
+    },
+    {
+      "path": "tools/copybook_to_ddl.py",
+      "type": "file",
+      "sha256": "bc0599cd9aa2062adcf8bd6e3aff1a57f51912fc9fbce6f7373f4bb876116b5f"
+    },
+    {
+      "path": "tools/dashboard.py",
+      "type": "file",
+      "sha256": "494dc9c3aa82d82398ecfeda2a4dd51cea66a488581915a30c080ef1356fc0c6"
+    },
+    {
+      "path": "tools/data_gate.py",
+      "type": "file",
+      "sha256": "f3fb85f95f2ba969ff3be085f660181cf026cc06889a92ddc681e4942cc7ffcf"
+    },
+    {
+      "path": "tools/depgraph.py",
+      "type": "file",
+      "sha256": "70e85fdaed2d61ebfd4c7d752d89fcad233401d20a0b6b9edf4784611ec40651"
+    },
+    {
+      "path": "tools/evidence_check.py",
+      "type": "file",
+      "sha256": "2db151637b339a76914583139b65c0ecf53cc36da271c1983e240a8992a46640"
+    },
+    {
+      "path": "tools/graph_gate.py",
+      "type": "file",
+      "sha256": "c3c3eee580e724ae27178bd4b5abcf60920b553e6b0f61e03fe3795db8fadf90"
+    },
+    {
+      "path": "tools/guardrail_scan.py",
+      "type": "file",
+      "sha256": "57aae58eb4e36cd1b3289251d9478aaa7ff87af9d9f3aa04679206db42e124b1"
+    },
+    {
+      "path": "tools/inventory.py",
+      "type": "file",
+      "sha256": "bd0e18cd52cd3b810a743b635d6e2e0a6dc77374613b1892dfd688ed2c6e56c7"
+    },
+    {
+      "path": "tools/inventory_gate.py",
+      "type": "file",
+      "sha256": "c6cd6c74e106fd8a6e76ead05d6fb9de6eb2f91ed493647778e894d6cd047a49"
+    },
+    {
+      "path": "tools/kit_html.py",
+      "type": "file",
+      "sha256": "61b15a941dd07d88981a8bd1703ab43d4d039e908e6f1bffb84f75f033df013a"
+    },
+    {
+      "path": "tools/knowledge.py",
+      "type": "file",
+      "sha256": "89bc43a23e9581ba3a6d3be5c2a14b1ccc4cfcb4a446f9fe6fcca7c29737e2f3"
+    },
+    {
+      "path": "tools/legacy_parsers.py",
+      "type": "file",
+      "sha256": "aae90afd061d2a13989306852cc0221858407e70b7026116d07c79a4ac5fc4b4"
+    },
+    {
+      "path": "tools/map_copybooks.py",
+      "type": "file",
+      "sha256": "0c53fa3028389d59e5b568a7a2ff39cf5e071156975d9f70f4d425f8a9b08472"
+    },
+    {
+      "path": "tools/parity.py",
+      "type": "file",
+      "sha256": "f0c69d6f7a6fdb3c164e3b5fbd70e70388396a082dac85d84a03020b63e6fde4"
+    },
+    {
+      "path": "tools/parity_cases.py",
+      "type": "file",
+      "sha256": "53915305e8d62a526e723278cbee04c40ee6f0245c196ed039ae0eaf458ae1bb"
+    },
+    {
+      "path": "tools/parity_coverage.py",
+      "type": "file",
+      "sha256": "4e6146bcdb2f0a1772ef2c4df3c7fe6fac5052c4758b4fcd010dddf4a409aabe"
+    },
+    {
+      "path": "tools/parity_diff.py",
+      "type": "file",
+      "sha256": "0121536034ae41e9db3b28295be10e124c0761bac954b728f75c7ee49a92194e"
+    },
+    {
+      "path": "tools/parity_run.py",
+      "type": "file",
+      "sha256": "2a15672bcb22bef1e4404f629d2a37b06d61cd52f188b52b9b2853716428fafc"
+    },
+    {
+      "path": "tools/progress_page.py",
+      "type": "file",
+      "sha256": "3d13083cc089d4f16be934359b1920421d8261d7c6e47da7c52fef2fddf28cae"
+    },
+    {
+      "path": "tools/readiness.py",
+      "type": "file",
+      "sha256": "623df4c3a50dfa670b1eb08c2dda81401b91d8259110151f2d88ddb117cce255"
+    },
+    {
+      "path": "tools/schedulers/__init__.py",
+      "type": "file",
+      "sha256": "1ba4ecaa415e8f770341974ba6fd32ebf8de781e407bb7fd009d6c8f86b7e3fc"
+    },
+    {
+      "path": "tools/schedulers/_common.py",
+      "type": "file",
+      "sha256": "c89158d7c4ffb92f809a745bd9fd261e04d841fd4fcf0c12bb1490a4236b60f9"
+    },
+    {
+      "path": "tools/schedulers/automic.py",
+      "type": "file",
+      "sha256": "a0676bf607363b97dac405ec2923602c7dda71baf03db641eb8c8edae1074d29"
+    },
+    {
+      "path": "tools/schedulers/autosys.py",
+      "type": "file",
+      "sha256": "b76750ed034bce06901d3561d97f9c7e089f8764d28a1c85e2ecdc75a654acc6"
+    },
+    {
+      "path": "tools/schedulers/ca7.py",
+      "type": "file",
+      "sha256": "73c2c841f55e7d01946bb4a8cb6f55b37c66418e396115f333811d1c224fd0f0"
+    },
+    {
+      "path": "tools/schedulers/controlm.py",
+      "type": "file",
+      "sha256": "6993ff9a86621c5a8c8312f4a5e51e53f6a4a9f93f111fe3b089fdd78177ca90"
+    },
+    {
+      "path": "tools/schedulers/esp.py",
+      "type": "file",
+      "sha256": "3307d3ce4fed12c15c85dbd56c6feb10b5d7c82a3f6028941c5ac0174c221286"
+    },
+    {
+      "path": "tools/schedulers/iws_distributed.py",
+      "type": "file",
+      "sha256": "f31c1a9874ab75fed7aa99ef774445a0bc280bff3ea13dceebd204837771f494"
+    },
+    {
+      "path": "tools/schedulers/iws_zos.py",
+      "type": "file",
+      "sha256": "35ba7c1fb51125e5ddc71979a503e40dc3e530f2a05db4826e788fc1a141a9dd"
+    },
+    {
+      "path": "tools/schedulers/zeke.py",
+      "type": "file",
+      "sha256": "a325ed53c637c917612ea789fc8309b831946ef94d04a284f9049ae2a4f98fdb"
+    },
+    {
+      "path": "tools/scope.py",
+      "type": "file",
+      "sha256": "3ea16214362e911a62a5656328fd933adb9d2d12122e53fad0e512289ae4bea9"
+    },
+    {
+      "path": "tools/seed_target.py",
+      "type": "file",
+      "sha256": "4fdc317e03d435f2a246a5c02a46137bc466bda98481183035bd2225bb96ac12"
+    },
+    {
+      "path": "tools/source_links.py",
+      "type": "file",
+      "sha256": "d4d80213abc5073836ff928167a18bf96e44cfd2ec34f8761025d2e2770697c2"
+    },
+    {
+      "path": "tools/tech_detect.py",
+      "type": "file",
+      "sha256": "3cf1190ea0726c1a87e5cb829a61c0ec55c88eb35a3d7351eb448c87cfeaa3a6"
+    },
+    {
+      "path": "tools/trace_check.py",
+      "type": "file",
+      "sha256": "4c29e8a7b7c5e48d92becbed32f8f81113ee52c6862d5c23848d8409514973e8"
+    },
+    {
+      "path": "tools/wiki.py",
+      "type": "file",
+      "sha256": "00dec8fd6bf1216b28fc46aca2161d9e1f23e1e1302cc7c6b3f3acfbb77fffad"
+    }
+  ],
+  "hook_commands": [
+    [
+      "sessionStart",
+      "python3 .cursor/hooks/session_context.py"
+    ],
+    [
+      "preToolUse",
+      "python3 .cursor/hooks/protect_sources.py"
+    ],
+    [
+      "preToolUse",
+      "python3 .cursor/hooks/java_guard.py --pre"
+    ],
+    [
+      "beforeShellExecution",
+      "python3 .cursor/hooks/protect_sources.py --shell"
+    ],
+    [
+      "postToolUse",
+      "python3 .cursor/hooks/java_guard.py"
+    ],
+    [
+      "postToolUse",
+      "python3 .cursor/hooks/parity_triage.py"
+    ]
+  ],
+  "gitignore": [
+    "/migrated/target/",
+    "/migrated/build/",
+    "/migrated-out/"
+  ]
+}

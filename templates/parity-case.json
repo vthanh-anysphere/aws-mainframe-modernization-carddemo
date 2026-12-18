@@ -1,0 +1,21 @@
+{
+  "$comment": "Parity case manifest (schema parity-case/v1). Write it with the case's input files in <artifacts>/parity/cases/<case>/; the golden command copies both to <parity.goldenPath>/<case>/inputs/, never to the top of the case directory, where every file is a golden output that tools/parity.py compares. kind: batch | online. programs: every program the case runs (upper case, at least one). measured=false marks a case defined but not captured yet: no outputs, and reason says why. Input and output format: fixed (records back to back, no newlines; record_length required) | line (every record ends with a newline) | json | sql (database seed) | binary. The contract is defined in the parity-testing skill, section 'Case contract'; tools/parity_cases.py check validates it.",
+  "schema": "parity-case/v1",
+  "case": "poc-add-type",
+  "kind": "batch",
+  "programs": ["PGMUPDT"],
+  "entry": {"job": "JOBUPDT", "step": "STEP01", "transaction": null},
+  "measured": true,
+  "reason": null,
+  "run_date": "2026-01-31",
+  "parm": "",
+  "env": {},
+  "inputs": [
+    {"file": "INFILE.DAT", "dd": "INFILE", "format": "fixed", "record_length": 53, "encoding": "ascii"}
+  ],
+  "outputs": [
+    {"file": "OUTFILE.DAT", "dd": "OUTFILE", "format": "line", "encoding": "ascii"}
+  ],
+  "rules": ["BR-PGMUPDT-001"],
+  "source": "legacy-rerun"
+}

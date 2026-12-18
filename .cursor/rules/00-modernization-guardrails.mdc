@@ -1,0 +1,15 @@
+---
+description: Non-negotiable guardrails for every agent action in a mainframe modernization workspace
+alwaysApply: true
+---
+
+# Modernization guardrails
+
+- **Read-only sources of truth.** Never modify the legacy tree (`paths.legacy` in `modernize.config.json`) or golden outputs (`parity.goldenPath`). A hook enforces this. If the Java disagrees with them, the Java is wrong.
+- **Phase discipline.** Work in the current phase only (see the `mainframe-modernization` skill). Start each phase with `node <kit>/runner/modernize.mjs run <phase> --runtime ide` (it runs the deterministic tools and prints the phase prompt) and finish with `node <kit>/runner/modernize.mjs gate <phase>`, which runs the gate and records pass/fail in `.runner-state.json`. A phase is done only when that recorded gate passes. Never edit `.runner-state.json` by hand.
+- **Evidence or it didn't happen.** Every claim about legacy behaviour cites `file:line` (physical lines, not COBOL sequence numbers).
+- **Behaviour parity first.** Reproduce legacy behaviour exactly, including quirks and defects. Record suspected defects (rule `open_question` and `migrated/MIGRATION_NOTES.md`); fixes are separate, human-approved changes.
+- **Checks over prose.** Exact decimals, no warning suppressions, the layered architecture and read-only sources are enforced by the build, the hooks and the gates. Fix a failure at its cause; never suppress, skip or weaken a check.
+- **Humans approve.** Agents never set `approved`/`approved_by` in the rule catalog, never approve a phase (never run `modernize.mjs approve` or `approver init`, not even with `--force`; approvals are signed with the approver's own key and an unsigned or hand-edited one does not count. Only when the named approver has explicitly delegated an approval to you for this run and handed you a delegate key they created, use `approve --key <that key>`, which records and shows the delegation), and never add an unapproved parity normalisation.
+- **No secrets in code.** Credentials come from the environment or a secret store, never from files in the repo.
+- **Generic names.** Use neutral names in code, docs and commits; don't copy customer, vendor or person names from legacy comments into new artifacts.

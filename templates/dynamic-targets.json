@@ -1,0 +1,13 @@
+{
+  "$comment": "Phase 2: machine-readable resolutions of dynamic CALL / XCTL / LINK targets (copy to <artifacts>/graph/dynamic_targets.json). One entry per program and data item listed in inventory.json -> xref.unresolved_dynamic_targets that the source makes knowable. kind is navigation (XCTL to another screen or menu option) or call (CALL or LINK that returns). tools/scope.py uses these edges to close scopes; a scope that owns a program with an unresolved dynamic target fails its gate.",
+  "schema": "dynamic-targets/v1",
+  "resolutions": [
+    {
+      "program": "MENUPGM",
+      "data_name": "MENU-OPT-PGMNAME",
+      "kind": "navigation",
+      "targets": ["PGMA", "PGMB"],
+      "evidence": [{"file": "legacy/cpy/MENUOPTS.cpy", "line": 12}]
+    }
+  ]
+}

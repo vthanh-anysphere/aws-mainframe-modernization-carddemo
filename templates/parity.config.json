@@ -1,0 +1,11 @@
+{
+  "normalize": [
+    {
+      "name": "run-date-in-header",
+      "pattern": "RUN DATE: \\d{4}-\\d{2}-\\d{2}",
+      "replace": "RUN DATE: <date>",
+      "reason": "Report header prints the wall-clock run date; legacy and migrated runs happen on different days.",
+      "approved_by": null
+    }
+  ]
+}

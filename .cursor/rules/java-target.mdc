@@ -1,0 +1,16 @@
+---
+description: Target architecture invariants for migrated mainframe code
+globs: migrated/**/*.java
+alwaysApply: false
+---
+
+# Java target
+
+The code in `migrated/` is the guide: copy `reference.latefee` (batch) or `reference.settlement` (online), and use `platform.cobol` for every decimal, record, encoding, date and edited field. The build enforces decimals, layering, suppressions, iteration order and stdout (`mvn verify`; README in the target project). What the checks cannot see:
+
+- Keep the legacy order of operations, including the order records are read, written and totalled.
+- Name the COBOL intent of every rounding or truncation with `CobolRounding` (`ROUNDED`, `ROUNDED MODE`, no `ROUNDED` = truncation) and every `ON SIZE ERROR` with `PicNumber.storeOnSizeError`.
+- Batch entry points take the JCL's parameters and control cards; online entry points keep the COMMAREA or channel contract.
+- WORKING-STORAGE constants (rates, limits, codes) become typed configuration with the same values.
+- A missing or wrong primitive is fixed in `platform.cobol` with a test, not worked around in a slice.
+- Parameterised SQL only; no PII in logs.

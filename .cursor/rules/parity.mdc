@@ -1,0 +1,12 @@
+---
+description: Parity harness and golden-output conventions
+globs: "golden/**,modernization/parity/**,migrated-out/**"
+alwaysApply: false
+---
+
+# Parity
+
+- Golden outputs come only from the legacy system (production captures or the legacy program re-run with pinned inputs). Never regenerate them from migrated code.
+- One command: `tools/parity_run.py` runs the migrated code and writes the report and the byte- and field-level diffs. Work from the first divergence in `diffs/`.
+- A normalisation hides a real difference; propose it with a reason, and it counts only once a human sets `approved_by`.
+- A case still failing at sign-off gets an entry in `modernization/parity/EXCEPTIONS.md` with a root cause, owner and decision.
