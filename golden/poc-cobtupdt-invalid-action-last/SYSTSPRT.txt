@@ -1,0 +1,8 @@
+OPEN FILE OK
+PROCESSING   A12CHARGEBACK                                        
+ADDING RECORD
+RECORD INSERTED SUCCESSFULLY
+PROCESSING   *  NEXT RECORD HAS A BAD ACTION                      
+IGNORING COMMENTED LINE
+PROCESSING   X01NOT AN ACTION                                     
+ERROR: TYPE NOT VALID                                                           

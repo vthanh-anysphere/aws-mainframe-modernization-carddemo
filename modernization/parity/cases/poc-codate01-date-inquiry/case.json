@@ -1,0 +1,40 @@
+{
+  "schema": "parity-case/v1",
+  "case": "poc-codate01-date-inquiry",
+  "kind": "online",
+  "programs": [
+    "CODATE01"
+  ],
+  "entry": {
+    "job": null,
+    "step": null,
+    "transaction": "CDRD"
+  },
+  "measured": false,
+  "reason": "needs a CICS runtime and IBM MQ (MQGET/MQPUT on the request/reply queues); neither is available in this run",
+  "run_date": "2026-12-18",
+  "parm": "",
+  "env": {},
+  "inputs": [],
+  "outputs": [],
+  "rules": [
+    "BR-CODATE01-001",
+    "BR-CODATE01-002",
+    "BR-CODATE01-003",
+    "BR-CODATE01-004",
+    "BR-CODATE01-005",
+    "BR-CODATE01-006",
+    "BR-CODATE01-007",
+    "BR-CODATE01-008",
+    "BR-CODATE01-009",
+    "BR-CODATE01-010",
+    "BR-CODATE01-011",
+    "BR-CODATE01-012",
+    "BR-CODATE01-013",
+    "BR-CODATE01-014",
+    "BR-CODATE01-015",
+    "BR-CODATE01-016",
+    "BR-CODATE01-017"
+  ],
+  "source": "online-recording"
+}

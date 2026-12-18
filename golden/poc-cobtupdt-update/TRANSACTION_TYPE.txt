@@ -1,0 +1,7 @@
+01|PURCHASE - RETAIL                                 |50
+02|PAYMENT|7
+03|CREDIT|6
+04|AUTHORIZATION|13
+05|REFUND|6
+06|REVERSAL                                          |50
+07|ADJUSTMENT|10

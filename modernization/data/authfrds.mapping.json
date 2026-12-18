@@ -1,0 +1,300 @@
+{
+  "schema": "copybook-mapping/v1",
+  "db2_table": "CARDDEMO.AUTHFRDS",
+  "dclgen": "app/app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl",
+  "definition": "ddl",
+  "table": "authfrds",
+  "primary_key": [
+    "card_num",
+    "auth_ts"
+  ],
+  "fields": [
+    {
+      "db2_name": "CARD_NUM",
+      "db2_type": "CHAR(16)",
+      "source_line": 2,
+      "column": "card_num",
+      "sql_type": "CHAR(16)",
+      "nullable": false,
+      "java_field": "cardNum",
+      "java_type": "String",
+      "notes": []
+    },
+    {
+      "db2_name": "AUTH_TS",
+      "db2_type": "TIMESTAMP",
+      "source_line": 3,
+      "column": "auth_ts",
+      "sql_type": "TIMESTAMP(6)",
+      "nullable": false,
+      "java_field": "authTs",
+      "java_type": "java.time.LocalDateTime",
+      "notes": []
+    },
+    {
+      "db2_name": "AUTH_TYPE",
+      "db2_type": "CHAR(4)",
+      "source_line": 4,
+      "column": "auth_type",
+      "sql_type": "CHAR(4)",
+      "nullable": true,
+      "java_field": "authType",
+      "java_type": "String",
+      "notes": []
+    },
+    {
+      "db2_name": "CARD_EXPIRY_DATE",
+      "db2_type": "CHAR(4)",
+      "source_line": 5,
+      "column": "card_expiry_date",
+      "sql_type": "CHAR(4)",
+      "nullable": true,
+      "java_field": "cardExpiryDate",
+      "java_type": "String",
+      "notes": []
+    },
+    {
+      "db2_name": "MESSAGE_TYPE",
+      "db2_type": "CHAR(6)",
+      "source_line": 6,
+      "column": "message_type",
+      "sql_type": "CHAR(6)",
+      "nullable": true,
+      "java_field": "messageType",
+      "java_type": "String",
+      "notes": []
+    },
+    {
+      "db2_name": "MESSAGE_SOURCE",
+      "db2_type": "CHAR(6)",
+      "source_line": 7,
+      "column": "message_source",
+      "sql_type": "CHAR(6)",
+      "nullable": true,
+      "java_field": "messageSource",
+      "java_type": "String",
+      "notes": []
+    },
+    {
+      "db2_name": "AUTH_ID_CODE",
+      "db2_type": "CHAR(6)",
+      "source_line": 8,
+      "column": "auth_id_code",
+      "sql_type": "CHAR(6)",
+      "nullable": true,
+      "java_field": "authIdCode",
+      "java_type": "String",
+      "notes": []
+    },
+    {
+      "db2_name": "AUTH_RESP_CODE",
+      "db2_type": "CHAR(2)",
+      "source_line": 9,
+      "column": "auth_resp_code",
+      "sql_type": "CHAR(2)",
+      "nullable": true,
+      "java_field": "authRespCode",
+      "java_type": "String",
+      "notes": []
+    },
+    {
+      "db2_name": "AUTH_RESP_REASON",
+      "db2_type": "CHAR(4)",
+      "source_line": 10,
+      "column": "auth_resp_reason",
+      "sql_type": "CHAR(4)",
+      "nullable": true,
+      "java_field": "authRespReason",
+      "java_type": "String",
+      "notes": []
+    },
+    {
+      "db2_name": "PROCESSING_CODE",
+      "db2_type": "CHAR(6)",
+      "source_line": 11,
+      "column": "processing_code",
+      "sql_type": "CHAR(6)",
+      "nullable": true,
+      "java_field": "processingCode",
+      "java_type": "String",
+      "notes": []
+    },
+    {
+      "db2_name": "TRANSACTION_AMT",
+      "db2_type": "DECIMAL(12,2)",
+      "source_line": 12,
+      "column": "transaction_amt",
+      "sql_type": "NUMERIC(12,2)",
+      "nullable": true,
+      "java_field": "transactionAmt",
+      "java_type": "java.math.BigDecimal",
+      "notes": []
+    },
+    {
+      "db2_name": "APPROVED_AMT",
+      "db2_type": "DECIMAL(12,2)",
+      "source_line": 13,
+      "column": "approved_amt",
+      "sql_type": "NUMERIC(12,2)",
+      "nullable": true,
+      "java_field": "approvedAmt",
+      "java_type": "java.math.BigDecimal",
+      "notes": []
+    },
+    {
+      "db2_name": "MERCHANT_CATAGORY_CODE",
+      "db2_type": "CHAR(4)",
+      "source_line": 14,
+      "column": "merchant_catagory_code",
+      "sql_type": "CHAR(4)",
+      "nullable": true,
+      "java_field": "merchantCatagoryCode",
+      "java_type": "String",
+      "notes": []
+    },
+    {
+      "db2_name": "ACQR_COUNTRY_CODE",
+      "db2_type": "CHAR(3)",
+      "source_line": 15,
+      "column": "acqr_country_code",
+      "sql_type": "CHAR(3)",
+      "nullable": true,
+      "java_field": "acqrCountryCode",
+      "java_type": "String",
+      "notes": []
+    },
+    {
+      "db2_name": "POS_ENTRY_MODE",
+      "db2_type": "SMALLINT",
+      "source_line": 16,
+      "column": "pos_entry_mode",
+      "sql_type": "SMALLINT",
+      "nullable": true,
+      "java_field": "posEntryMode",
+      "java_type": "short",
+      "notes": []
+    },
+    {
+      "db2_name": "MERCHANT_ID",
+      "db2_type": "CHAR(15)",
+      "source_line": 17,
+      "column": "merchant_id",
+      "sql_type": "CHAR(15)",
+      "nullable": true,
+      "java_field": "merchantId",
+      "java_type": "String",
+      "notes": []
+    },
+    {
+      "db2_name": "MERCHANT_NAME",
+      "db2_type": "VARCHAR(22)",
+      "source_line": 18,
+      "column": "merchant_name",
+      "sql_type": "VARCHAR(22)",
+      "nullable": true,
+      "java_field": "merchantName",
+      "java_type": "String",
+      "notes": []
+    },
+    {
+      "db2_name": "MERCHANT_CITY",
+      "db2_type": "CHAR(13)",
+      "source_line": 19,
+      "column": "merchant_city",
+      "sql_type": "CHAR(13)",
+      "nullable": true,
+      "java_field": "merchantCity",
+      "java_type": "String",
+      "notes": []
+    },
+    {
+      "db2_name": "MERCHANT_STATE",
+      "db2_type": "CHAR(02)",
+      "source_line": 20,
+      "column": "merchant_state",
+      "sql_type": "CHAR(02)",
+      "nullable": true,
+      "java_field": "merchantState",
+      "java_type": "String",
+      "notes": []
+    },
+    {
+      "db2_name": "MERCHANT_ZIP",
+      "db2_type": "CHAR(09)",
+      "source_line": 21,
+      "column": "merchant_zip",
+      "sql_type": "CHAR(09)",
+      "nullable": true,
+      "java_field": "merchantZip",
+      "java_type": "String",
+      "notes": []
+    },
+    {
+      "db2_name": "TRANSACTION_ID",
+      "db2_type": "CHAR(15)",
+      "source_line": 22,
+      "column": "transaction_id",
+      "sql_type": "CHAR(15)",
+      "nullable": true,
+      "java_field": "transactionId",
+      "java_type": "String",
+      "notes": []
+    },
+    {
+      "db2_name": "MATCH_STATUS",
+      "db2_type": "CHAR(1)",
+      "source_line": 23,
+      "column": "match_status",
+      "sql_type": "CHAR(1)",
+      "nullable": true,
+      "java_field": "matchStatus",
+      "java_type": "String",
+      "notes": []
+    },
+    {
+      "db2_name": "AUTH_FRAUD",
+      "db2_type": "CHAR(1)",
+      "source_line": 24,
+      "column": "auth_fraud",
+      "sql_type": "CHAR(1)",
+      "nullable": true,
+      "java_field": "authFraud",
+      "java_type": "String",
+      "notes": []
+    },
+    {
+      "db2_name": "FRAUD_RPT_DATE",
+      "db2_type": "DATE",
+      "source_line": 25,
+      "column": "fraud_rpt_date",
+      "sql_type": "DATE",
+      "nullable": true,
+      "java_field": "fraudRptDate",
+      "java_type": "java.time.LocalDate",
+      "notes": []
+    },
+    {
+      "db2_name": "ACCT_ID",
+      "db2_type": "DECIMAL(11)",
+      "source_line": 26,
+      "column": "acct_id",
+      "sql_type": "NUMERIC(11,0)",
+      "nullable": true,
+      "java_field": "acctId",
+      "java_type": "java.math.BigDecimal",
+      "notes": []
+    },
+    {
+      "db2_name": "CUST_ID",
+      "db2_type": "DECIMAL(9)",
+      "source_line": 27,
+      "column": "cust_id",
+      "sql_type": "NUMERIC(9,0)",
+      "nullable": true,
+      "java_field": "custId",
+      "java_type": "java.math.BigDecimal",
+      "notes": []
+    }
+  ],
+  "status": "DRAFT - requires data-owner review"
+}

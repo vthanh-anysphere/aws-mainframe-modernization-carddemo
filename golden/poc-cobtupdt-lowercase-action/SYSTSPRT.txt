@@ -1,0 +1,3 @@
+OPEN FILE OK
+PROCESSING   a13LOWER CASE ADD                                    
+ERROR: TYPE NOT VALID                                                           

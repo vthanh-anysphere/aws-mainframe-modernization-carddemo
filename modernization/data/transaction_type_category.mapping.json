@@ -1,0 +1,47 @@
+{
+  "schema": "copybook-mapping/v1",
+  "db2_table": "CARDDEMO.TRANSACTION_TYPE_CATEGORY",
+  "dclgen": "app/app-transaction-type-db2/ctl/DB2CREAT.ctl",
+  "definition": "ddl",
+  "table": "transaction_type_category",
+  "primary_key": [
+    "trc_type_code",
+    "trc_type_category"
+  ],
+  "fields": [
+    {
+      "db2_name": "TRC_TYPE_CODE",
+      "db2_type": "CHAR(2)",
+      "source_line": 76,
+      "column": "trc_type_code",
+      "sql_type": "CHAR(2)",
+      "nullable": false,
+      "java_field": "trcTypeCode",
+      "java_type": "String",
+      "notes": []
+    },
+    {
+      "db2_name": "TRC_TYPE_CATEGORY",
+      "db2_type": "CHAR(4)",
+      "source_line": 77,
+      "column": "trc_type_category",
+      "sql_type": "CHAR(4)",
+      "nullable": false,
+      "java_field": "trcTypeCategory",
+      "java_type": "String",
+      "notes": []
+    },
+    {
+      "db2_name": "TRC_CAT_DATA",
+      "db2_type": "VARCHAR(50)",
+      "source_line": 78,
+      "column": "trc_cat_data",
+      "sql_type": "VARCHAR(50)",
+      "nullable": false,
+      "java_field": "trcCatData",
+      "java_type": "String",
+      "notes": []
+    }
+  ],
+  "status": "DRAFT - requires data-owner review"
+}

@@ -1,0 +1,786 @@
+{
+  "schema": "business-rule-catalog/v1",
+  "system": "AWS CardDemo",
+  "notes": "Line numbers are physical 1-based file lines. Agents create rules as proposed; only a named SME sets approved/approved_by. Program COTRTUPC: online (CICS transaction CTTU, map CTRTUPA of mapset COTRTUP) screen to look up, add, change and delete one row of the Db2 table CARDDEMO.TRANSACTION_TYPE (2-character code, description up to 50 characters). The program is pseudo-conversational: every key press is a new task that reloads the screen state from the communication area it returned last time. Screen-state codes used in the statements: blank = search screen (details not fetched), X = not found, R = add new record, S = details shown, E = changes have errors, N = changes validated awaiting F5, C = saved, L = lock error on save, F = save failed, B = change cancelled, 9 = confirm delete, 8 = delete started, 7 = deleted, 6 = delete failed, K = invalid search key. Several rules depend on the protected code and description fields being sent back by the terminal on Enter; their attribute values come from the IBM-supplied attribute constants, which are not in the export, so this is flagged where it matters.",
+  "rules": [
+    {
+      "id": "BR-COTRTUPC-001",
+      "title": "Screen state carried between key presses in the communication area",
+      "statement": "Between key presses the program keeps, in a 2000-byte communication area returned with transaction CTTU: the 160-byte common CardDemo area (caller transaction and program, user id and type, first-entry/re-entry flag, customer, account and card fields, last map), then a 1-character screen state, the original record (2-character code and 50-character description, as last read from the database) and the new values (2-character code and 50-character description, as last taken from the screen). On every re-entry with data both parts are reloaded from the incoming area before any decision is made, and on every normal exit both parts are written back. Decisions in later rules therefore read the original record and new values as they were stored by the previous key press unless that rule says the screen is read again.",
+      "kind": "derivation",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 294, "end_line": 336, "paragraph": "WORKING-STORAGE (WS-THIS-PROGCOMMAREA, WS-COMMAREA)"},
+        {"file": "app/cpy/COCOM01Y.cpy", "start_line": 19, "end_line": 44, "paragraph": "CARDDEMO-COMMAREA"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 375, "end_line": 381, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 559, "end_line": 571, "paragraph": "COMMON-RETURN"}
+      ],
+      "data_items": ["CARDDEMO-COMMAREA", "WS-THIS-PROGCOMMAREA", "TTUP-CHANGE-ACTION", "TTUP-OLD-TTYP-TYPE", "TTUP-OLD-TTYP-TYPE-DESC", "TTUP-NEW-TTYP-TYPE", "TTUP-NEW-TTYP-TYPE-DESC", "WS-COMMAREA", "DFHCOMMAREA"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTUPC-002",
+      "title": "Initial entry shows a blank search screen",
+      "statement": "When the transaction is started with no communication area (typed directly), or arrives from the admin menu (COADM01C) or the transaction type list (COTRTLIC) with the first-entry flag set, the program clears its own screen state, sets the account id in the common area to zero, and shows an empty screen with the prompt 'Enter transaction type to be maintained', the code field editable and the cursor on it, and no error message. Neither caller passes a transaction type (both transfer only the 160-byte common area), so the user always starts by typing a code. The same blank screen is shown whenever an earlier step reset the state to first entry (see BR-COTRTUPC-008).",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 366, "end_line": 381, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 465, "end_line": 478, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1140, "end_line": 1143, "paragraph": "3200-SETUP-SCREEN-VARS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1213, "end_line": 1215, "paragraph": "3250-SETUP-INFOMSG"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1276, "end_line": 1284, "paragraph": "3300-SETUP-SCREEN-ATTRS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1303, "end_line": 1313, "paragraph": "3300-SETUP-SCREEN-ATTRS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl", "start_line": 630, "end_line": 651, "paragraph": "COTRTLIC PF2 transfer to add screen"},
+        {"file": "app/cbl/COADM01C.cbl", "start_line": 142, "end_line": 147, "paragraph": "COADM01C menu option transfer"}
+      ],
+      "data_items": ["EIBCALEN", "CDEMO-FROM-PROGRAM", "CDEMO-PGM-CONTEXT", "TTUP-CHANGE-ACTION", "CDEMO-ACCT-ID", "WS-INFO-MSG", "WS-RETURN-MSG"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "The list screen labels its transfer as going to the 'add' screen, but no selected code travels with it; is starting from a blank search screen the intended behaviour when the user arrives from the list?"
+    },
+    {
+      "id": "BR-COTRTUPC-003",
+      "title": "First-entry test reads the caller fields before they are loaded",
+      "statement": "The first-entry test (no data, or caller is the admin menu or list program and not re-entering) is evaluated against the program's own copy of the common area before the incoming data has been copied into it (the copy happens only in the 'otherwise' branch). In practice only 'no data received' can make the test true; every other arrival takes the 'otherwise' branch, which copies the 160-byte common area and then 105 more bytes for the screen state from beyond the end of the caller's 160-byte area. Arrivals from the admin menu or list are still shown the blank search screen because a later check (on the now-loaded caller name and first-entry flag) clears the screen state before it is used for any screen output.",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 352, "end_line": 354, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 366, "end_line": 381, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 340, "end_line": 342, "paragraph": "LINKAGE SECTION (DFHCOMMAREA)"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 405, "end_line": 419, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 465, "end_line": 473, "paragraph": "0000-MAIN"}
+      ],
+      "data_items": ["EIBCALEN", "CARDDEMO-COMMAREA", "CDEMO-FROM-PROGRAM", "CDEMO-PGM-CONTEXT", "WS-THIS-PROGCOMMAREA", "DFHCOMMAREA"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Suspected defect: the test at lines 366-370 uses caller fields that have not been loaded yet (they are not cleared at lines 352-354 either), and lines 378-380 read 105 bytes past the caller's 160-byte area. The key-validity check and the reset check (lines 398-419) run on those bytes before line 471 clears them. Confirm the target should simply treat 'arrived from admin menu or list with first-entry flag' as a fresh start and never read the screen state from a caller's area."
+    },
+    {
+      "id": "BR-COTRTUPC-004",
+      "title": "Shifted function keys 13-24 act as keys 1-12",
+      "statement": "The key the user pressed is recorded before any decision: Enter, Clear, PA1, PA2 and PF1-PF12 as themselves, and PF13-PF24 as PF1-PF12 respectively (so PF15 exits like PF3, PF16 deletes like PF4, PF17 saves like PF5, PF24 cancels like PF12).",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 386, "end_line": 387, "paragraph": "0000-MAIN"},
+        {"file": "app/cpy/CSSTRPFY.cpy", "start_line": 17, "end_line": 82, "paragraph": "YYYY-STORE-PFKEY"},
+        {"file": "app/cpy/CVCRD01Y.cpy", "start_line": 1, "end_line": 19, "paragraph": "CC-WORK-AREA (CCARD-AID)"}
+      ],
+      "data_items": ["EIBAID", "CCARD-AID"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTUPC-005",
+      "title": "Keys accepted in each screen state",
+      "statement": "A key is accepted only as follows: F3 in every state; Enter in every state except delete confirmation (9); F4 on the details (S) and delete confirmation (9) screens; F5 on the validated-changes (N) and not-found (X) screens and in every delete state (9, 8, 7, 6); F12 on the validated-changes (N), details (S), not-found (X), delete confirmation (9) and add (R) screens. Any other key (including Clear, PA1, PA2, F1, F2, F6-F11, F12 on an error screen E) is rejected with the message 'Invalid key pressed' and the screen is redisplayed for the current state without reading what was typed. Exception: when the state is one that resets to the search screen (BR-COTRTUPC-008) the reset wins and no message is shown.",
+      "kind": "validation",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 398, "end_line": 401, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 577, "end_line": 608, "paragraph": "0001-CHECK-PFKEYS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 539, "end_line": 542, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 193, "end_line": 194, "paragraph": "WORKING-STORAGE (WS-RETURN-MSG)"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 465, "end_line": 478, "paragraph": "0000-MAIN"}
+      ],
+      "data_items": ["CCARD-AID", "TTUP-CHANGE-ACTION", "WS-PFK-FLAG", "WS-RETURN-MSG"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "F5 is accepted in the delete states 9 and 8 although no save is possible there and the F5 label is not shown; it leads to an abend (BR-COTRTUPC-034). Is F5 meant to be accepted in delete states?"
+    },
+    {
+      "id": "BR-COTRTUPC-006",
+      "title": "Function-key hints shown per screen state",
+      "statement": "The bottom line always offers 'ENTER=Process F3=Exit' except on the delete confirmation screen (9), where that text is hidden. 'F4=Delete' is shown on the details (S) and delete confirmation (9) screens; 'F5=Save' on the validated-changes (N) and not-found (X) screens; 'F12=Cancel' on the validated-changes (N), details (S), not-found (X), delete confirmation (9) and add (R) screens. 'F6=Add' is defined on the screen but never shown, and F6 is never accepted.",
+      "kind": "reporting",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1397, "end_line": 1423, "paragraph": "3391-SETUP-PFKEY-ATTRS"},
+        {"file": "app/app-transaction-type-db2/bms/COTRTUP.bms", "start_line": 111, "end_line": 135, "paragraph": "CTRTUPA FKEYS..FKEY12"}
+      ],
+      "data_items": ["FKEYSA", "FKEY04A", "FKEY05A", "FKEY06A", "FKEY12A", "TTUP-CHANGE-ACTION"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "The hints do not match the accepted keys exactly: F5 is accepted in delete states 9/8/7/6 but never shown there. Should the target show only keys that are accepted?"
+    },
+    {
+      "id": "BR-COTRTUPC-007",
+      "title": "F3 returns to the calling program, default the admin menu",
+      "statement": "F3 is honoured in every state and discards any unsaved screen changes without warning. The program returns to the program that called it (the caller name kept in the common area since entry) or, if none is recorded, to the admin menu program COADM01C; the target transaction is the caller's transaction or, if none, CA00. Before leaving it records itself as the caller (transaction CTTU, program COTRTUPC), sets the user type to administrator, sets the first-entry flag, records its map (COTRTUP/CTRTUPA) as the last map, commits the unit of work, and transfers with only the 160-byte common area.",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 429, "end_line": 460, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 582, "end_line": 582, "paragraph": "0001-CHECK-PFKEYS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 200, "end_line": 216, "paragraph": "WORKING-STORAGE (WS-LITERALS)"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 376, "end_line": 377, "paragraph": "0000-MAIN"},
+        {"file": "app/cpy/COCOM01Y.cpy", "start_line": 20, "end_line": 31, "paragraph": "CDEMO-GENERAL-INFO"}
+      ],
+      "data_items": ["CDEMO-FROM-TRANID", "CDEMO-FROM-PROGRAM", "CDEMO-TO-TRANID", "CDEMO-TO-PROGRAM", "CDEMO-USER-TYPE", "CDEMO-PGM-CONTEXT", "CDEMO-LAST-MAPSET", "CDEMO-LAST-MAP"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "The user type is forced to administrator on exit regardless of what the caller set (the list program sets it to user before transferring here, COTRTLIC.cbl line 634). Intended? The mapset literal is 8 characters ('COTRTUP ') moved into a 7-character field; harmless but noted."
+    },
+    {
+      "id": "BR-COTRTUPC-008",
+      "title": "Automatic return to the search screen after a finished or cancelled action",
+      "statement": "At the start of a key press (after F3 is checked), the program discards the current work and shows the blank search screen with no message (BR-COTRTUPC-002) when: F12 is pressed on the details (S), add (R) or not-found (X) screen; or the previous key press ended with the record saved (C), a save lock error (L) or save failure (F); or a cancelled change (B) where no original record exists (the cancelled add); or a delete that succeeded (7) or failed (6). In these cases whatever key was pressed (Enter, F5, an otherwise invalid key) and whatever was typed on the screen is ignored.",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 405, "end_line": 419, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 465, "end_line": 478, "paragraph": "0000-MAIN"}
+      ],
+      "data_items": ["CCARD-AID", "TTUP-CHANGE-ACTION", "TTUP-OLD-DETAILS", "CDEMO-PGM-CONTEXT"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "After a cancelled add (B with no original record) the screen shows an editable code field and the prompt 'Enter transaction type to be maintained', but a code typed there is thrown away and the user must type it again on the next blank screen. Same for the editable code field shown after a lock error (BR-COTRTUPC-025). Intended?"
+    },
+    {
+      "id": "BR-COTRTUPC-009",
+      "title": "Transaction type code edits on the search screen",
+      "statement": "When a code is entered on the search screen (and on the details, error, cancelled-change and delete screens where Enter re-reads the screen), leading and trailing spaces are removed and a code of '*' or all spaces is treated as not entered. The code must then be: present, else 'Tran Type code must be supplied.'; numeric, else 'Tran Type code must be numeric.'; not zero, else 'Tran Type code must not be zero.'. Only the first message of a key press is shown. A valid code is normalised to two digits with a leading zero (for example '5' becomes '05'). On any failure the screen returns to the search state with the code field cleared and shown in red (with '*' if it was blank), the cursor on the code and the prompt 'Enter transaction type to be maintained'; no database lookup is made. These edits are not applied on the not-found and add screens (BR-COTRTUPC-016, BR-COTRTUPC-018).",
+      "kind": "validation",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 663, "end_line": 673, "paragraph": "1150-STORE-MAP-IN-NEW"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 711, "end_line": 737, "paragraph": "1200-EDIT-MAP-INPUTS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 820, "end_line": 843, "paragraph": "1210-EDIT-TRANTYPE"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 907, "end_line": 973, "paragraph": "1245-EDIT-NUM-REQD"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 94, "end_line": 97, "paragraph": "WORKING-STORAGE (WS-EDIT-TTYP-FLAG)"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 984, "end_line": 1010, "paragraph": "2000-DECIDE-ACTION"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1146, "end_line": 1148, "paragraph": "3200-SETUP-SCREEN-VARS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1176, "end_line": 1179, "paragraph": "3201-SHOW-INITIAL-VALUES"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1331, "end_line": 1347, "paragraph": "3300-SETUP-SCREEN-ATTRS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1216, "end_line": 1218, "paragraph": "3250-SETUP-INFOMSG"},
+        {"file": "app/app-transaction-type-db2/bms/COTRTUP.bms", "start_line": 84, "end_line": 87, "paragraph": "CTRTUPA TRTYPCD (2 characters)"}
+      ],
+      "data_items": ["TRTYPCDI", "TTUP-NEW-TTYP-TYPE", "WS-EDIT-ALPHANUM-ONLY", "WS-EDIT-NUMERIC-2", "WS-EDIT-ALPHANUMERIC-2", "WS-EDIT-TTYP-FLAG", "WS-RETURN-MSG", "TTUP-CHANGE-ACTION"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "The message 'No input received' (lines 720-723) can never appear because the 'must be supplied' message is always set first. The code the user typed is not redisplayed after an error (only the red colour and, for a blank, '*'). Confirm both should be preserved."
+    },
+    {
+      "id": "BR-COTRTUPC-010",
+      "title": "Numeric code test accepts signs and decimal points",
+      "statement": "The 'numeric' test accepts any 2-character value that reads as a number, including a sign or decimal point, and the stored code is the unsigned whole-number part padded to two digits: '-5' or '+5' or '5.' becomes '05', and '.5' passes the not-zero test (0.5 is not zero) but is stored and looked up as '00'.",
+      "kind": "validation",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 934, "end_line": 966, "paragraph": "1245-EDIT-NUM-REQD"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 834, "end_line": 842, "paragraph": "1210-EDIT-TRANTYPE"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 119, "end_line": 120, "paragraph": "WORKING-STORAGE (WS-EDIT-NUMERIC-2)"}
+      ],
+      "data_items": ["WS-EDIT-ALPHANUM-ONLY", "WS-EDIT-NUMERIC-2", "WS-EDIT-ALPHANUMERIC-2", "TTUP-NEW-TTYP-TYPE"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Suspected defect: code '00' can be reached through '.5' despite the not-zero rule, and signed input is silently accepted. Should the target reproduce this or accept digits only? (The replace-spaces-by-zeros step at lines 839-840 never changes anything, because a two-digit number never contains spaces.)"
+    },
+    {
+      "id": "BR-COTRTUPC-011",
+      "title": "Look up the transaction type by code",
+      "statement": "With a valid code the program clears any message and the stored original record, then reads the row of CARDDEMO.TRANSACTION_TYPE whose code equals the code just stored from the screen. If found, the original record becomes the database code and the description cut to its stored length, and the screen moves to the details state (S).",
+      "kind": "derivation",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 984, "end_line": 997, "paragraph": "2000-DECIDE-ACTION"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1447, "end_line": 1463, "paragraph": "9000-READ-TRANTYPE"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1469, "end_line": 1488, "paragraph": "9100-GET-TRANSACTION-TYPE"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1517, "end_line": 1527, "paragraph": "9500-STORE-FETCHED-DATA"},
+        {"file": "app/app-transaction-type-db2/dcl/DCLTRTYP.dcl", "start_line": 28, "end_line": 46, "paragraph": "DCLTRANSACTION-TYPE"},
+        {"file": "app/app-transaction-type-db2/ddl/TRNTYPE.ddl", "start_line": 1, "end_line": 4, "paragraph": "CREATE TABLE TRANSACTION_TYPE"}
+      ],
+      "data_items": ["TTUP-NEW-TTYP-TYPE", "DCL-TR-TYPE", "DCL-TR-DESCRIPTION-LEN", "DCL-TR-DESCRIPTION-TEXT", "TTUP-OLD-TTYP-TYPE", "TTUP-OLD-TTYP-TYPE-DESC", "SQLCODE", "TTUP-CHANGE-ACTION"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTUPC-012",
+      "title": "Details screen layout and editable fields",
+      "statement": "On the details screen (S) the program discards the stored new values and shows the original code and description as read from the database. Only the description is editable; the code is protected, so a different type cannot be chosen from this screen (the user must cancel with F12 or exit). The cursor is on the description, and F4=Delete and F12=Cancel are offered. The same original-value display (with new values discarded) is used for the delete confirmation (9), delete done (7), delete failed (6) and cancelled-change (B) screens.",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1149, "end_line": 1156, "paragraph": "3200-SETUP-SCREEN-VARS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1185, "end_line": 1192, "paragraph": "3202-SHOW-ORIGINAL-VALUES"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1269, "end_line": 1273, "paragraph": "3300-SETUP-SCREEN-ATTRS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1285, "end_line": 1290, "paragraph": "3300-SETUP-SCREEN-ATTRS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1315, "end_line": 1322, "paragraph": "3300-SETUP-SCREEN-ATTRS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1368, "end_line": 1381, "paragraph": "3310-PROTECT-ALL-ATTRS / 3320-UNPROTECT-FEW-ATTRS"}
+      ],
+      "data_items": ["TTUP-OLD-TTYP-TYPE", "TTUP-OLD-TTYP-TYPE-DESC", "TTUP-NEW-DETAILS", "TRTYPCDO", "TRTYDSCO", "TRTYPCDA", "TRTYDSCA"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Every Enter on the details, error and add screens rebuilds the new code from the protected code field (line 671). This only works if the terminal sends the protected field back; if it does not, the code is seen as blank and the user is returned to the search screen with 'Tran Type code must be supplied.'. The attribute value used (lines 1369-1371) comes from an IBM-supplied copybook not in the export: confirm the field is returned."
+    },
+    {
+      "id": "BR-COTRTUPC-013",
+      "title": "Details screen shows the search prompt, not a details prompt",
+      "statement": "When a record is found and shown (S), the information line reads 'Enter transaction type to be maintained' (the same as the search screen), because the details state shares its message with the 'cancelled with no original record' case. The defined text 'Selected transaction type shown above' is never shown.",
+      "kind": "reporting",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1221, "end_line": 1225, "paragraph": "3250-SETUP-INFOMSG"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 145, "end_line": 146, "paragraph": "WORKING-STORAGE (WS-INFO-MSG)"}
+      ],
+      "data_items": ["WS-INFO-MSG", "TTUP-CHANGE-ACTION"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Suspected defect: probably meant to show 'Selected transaction type shown above' or 'Update transaction type details shown.'. Preserve the legacy text or change it?"
+    },
+    {
+      "id": "BR-COTRTUPC-014",
+      "title": "Code not found offers to add it",
+      "statement": "If no row has the code (Db2 'not found', SQLCODE +100), the message 'No record found for this key in database' is shown, the code is shown in red with the cursor on it and stays editable, the description is protected, the information line reads 'Press F05 to add. F12 to cancel', and F5=Save and F12=Cancel are offered (state X). The code shown and remembered is the code that was looked up; the original record is left empty.",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1486, "end_line": 1494, "paragraph": "9100-GET-TRANSACTION-TYPE"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1447, "end_line": 1458, "paragraph": "9000-READ-TRANTYPE"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 993, "end_line": 997, "paragraph": "2000-DECIDE-ACTION"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1157, "end_line": 1164, "paragraph": "3200-SETUP-SCREEN-VARS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1219, "end_line": 1220, "paragraph": "3250-SETUP-INFOMSG"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1276, "end_line": 1284, "paragraph": "3300-SETUP-SCREEN-ATTRS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1331, "end_line": 1334, "paragraph": "3300-SETUP-SCREEN-ATTRS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 175, "end_line": 176, "paragraph": "WORKING-STORAGE (WS-RETURN-MSG)"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 149, "end_line": 150, "paragraph": "WORKING-STORAGE (WS-INFO-MSG)"}
+      ],
+      "data_items": ["SQLCODE", "TTUP-CHANGE-ACTION", "TTUP-NEW-TTYP-TYPE", "TTUP-OLD-DETAILS", "WS-RETURN-MSG", "WS-INFO-MSG"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTUPC-015",
+      "title": "A database error on lookup is treated as 'not found' and offers an add",
+      "statement": "If the lookup fails with any Db2 error (negative SQLCODE), the message 'Error accessing: TRANSACTION_TYPE table. SQLCODE:<code>:<Db2 error text>' is shown (cut to 75 characters), and the screen goes to the same not-found state as BR-COTRTUPC-014, including the prompt 'Press F05 to add. F12 to cancel' and the F5=Save hint.",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1484, "end_line": 1509, "paragraph": "9100-GET-TRANSACTION-TYPE"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 993, "end_line": 997, "paragraph": "2000-DECIDE-ACTION"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 68, "end_line": 68, "paragraph": "WORKING-STORAGE (WS-DISP-SQLCODE)"}
+      ],
+      "data_items": ["SQLCODE", "WS-DISP-SQLCODE", "SQLERRM", "WS-RETURN-MSG", "TTUP-CHANGE-ACTION"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Suspected defect: a database outage invites the user to add the record (F5 then tries an update/insert). Should a read error be a distinct error state?"
+    },
+    {
+      "id": "BR-COTRTUPC-016",
+      "title": "New code typed on the not-found screen bypasses the code edits",
+      "statement": "On the not-found screen (X), pressing Enter reads the code field. If it equals the remembered code, the remembered values are kept and the code is looked up again. If it is different (and not blank or '*'), the new code is first stored (spaces trimmed, not normalised) and only then compared with the remembered code; since the remembered code is now the new code, the comparison always matches, so the numeric, not-zero and two-digit edits are skipped and the raw code is looked up again. Examples: '5' is looked up as '5 ' (not '05'), and 'AB' or '00' are looked up as typed. If that lookup also finds nothing, the add path (F5) proceeds with the unedited code (BR-COTRTUPC-017, BR-COTRTUPC-018). A blank or '*' entry still goes through the edits and gets 'Tran Type code must be supplied.'.",
+      "kind": "validation",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 652, "end_line": 673, "paragraph": "1150-STORE-MAP-IN-NEW"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 698, "end_line": 710, "paragraph": "1200-EDIT-MAP-INPUTS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 984, "end_line": 997, "paragraph": "2000-DECIDE-ACTION"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1469, "end_line": 1482, "paragraph": "9100-GET-TRANSACTION-TYPE"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 548, "end_line": 555, "paragraph": "0000-MAIN"}
+      ],
+      "data_items": ["TRTYPCDI", "TTUP-NEW-TTYP-TYPE", "TTUP-CHANGE-ACTION", "WS-EDIT-TTYP-FLAG", "DCL-TR-TYPE"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Suspected defect: rows with non-numeric, zero or one-digit codes ('AB', '00', '5 ') can be created this way. Such a row can then be found again the same way but not changed: Enter on its details screen applies the edits (for 'AB' the user gets 'Tran Type code must be numeric.' and is sent back to search; for '5 ' the code becomes '05', counts as a change, and saving updates or inserts row '05' instead). Should the target apply the code edits on this path (a fix) or reproduce the bypass?"
+    },
+    {
+      "id": "BR-COTRTUPC-017",
+      "title": "F5 on the not-found screen starts an add without reading the screen",
+      "statement": "F5 on the not-found screen (X) switches to add mode (R) without reading the screen: anything typed on the not-found screen before F5 is ignored and the code remembered from the last lookup is used. The add screen shows that code (protected) and an empty editable description with the cursor on it, the information line 'Enter new transaction type details.', and F12=Cancel; F5 is not accepted in add mode.",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 503, "end_line": 508, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1157, "end_line": 1164, "paragraph": "3200-SETUP-SCREEN-VARS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1197, "end_line": 1201, "paragraph": "3203-SHOW-UPDATED-VALUES"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1235, "end_line": 1236, "paragraph": "3250-SETUP-INFOMSG"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1285, "end_line": 1290, "paragraph": "3300-SETUP-SCREEN-ATTRS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1315, "end_line": 1322, "paragraph": "3300-SETUP-SCREEN-ATTRS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 588, "end_line": 593, "paragraph": "0001-CHECK-PFKEYS"}
+      ],
+      "data_items": ["CCARD-AID", "TTUP-CHANGE-ACTION", "TTUP-NEW-TTYP-TYPE", "TTUP-NEW-TTYP-TYPE-DESC"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "A code changed on the not-found screen and then F5 (without Enter) is silently replaced by the previously looked-up code. Intended?"
+    },
+    {
+      "id": "BR-COTRTUPC-018",
+      "title": "Add mode: description edits only, the code is not re-edited",
+      "statement": "On Enter in add mode (R) the program stores the code and description from the screen (spaces trimmed) and skips the code edits. Because the original record is empty, the input always counts as a change; the description edits (BR-COTRTUPC-019) then decide between the error state (E) and validated changes (N). The code therefore reaches the save step exactly as it was looked up on the not-found screen, including any unedited code from BR-COTRTUPC-016.",
+      "kind": "validation",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 663, "end_line": 684, "paragraph": "1150-STORE-MAP-IN-NEW"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 711, "end_line": 714, "paragraph": "1200-EDIT-MAP-INPUTS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 741, "end_line": 776, "paragraph": "1200-EDIT-MAP-INPUTS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1447, "end_line": 1458, "paragraph": "9000-READ-TRANTYPE"}
+      ],
+      "data_items": ["TTUP-NEW-TTYP-TYPE", "TTUP-NEW-TTYP-TYPE-DESC", "TTUP-OLD-DETAILS", "TTUP-CHANGE-ACTION", "WS-DATACHANGED-FLAG"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTUPC-019",
+      "title": "Description edits",
+      "statement": "The description (up to 50 characters, leading and trailing spaces removed; a value of '*' or all spaces counts as empty) is required, else 'Transaction Desc must be supplied.', and may contain only the letters A-Z and a-z, the digits 0-9 and spaces, else 'Transaction Desc can have numbers or alphabets only.' (so punctuation such as '-', '/', '&' or '.' is rejected). Only the first message of a key press is shown. On failure the screen stays in the error state (E) showing what was entered, the description is shown in red (with '*' if empty), the cursor is on it, the description stays editable, and the information line reads 'Update transaction type details shown.'.",
+      "kind": "validation",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 677, "end_line": 684, "paragraph": "1150-STORE-MAP-IN-NEW"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 753, "end_line": 764, "paragraph": "1200-EDIT-MAP-INPUTS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 849, "end_line": 902, "paragraph": "1230-EDIT-ALPHANUM-REQD"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 230, "end_line": 237, "paragraph": "WORKING-STORAGE (LIT-ALL-ALPHANUM-FROM-X)"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 249, "end_line": 254, "paragraph": "WORKING-STORAGE (INSPECT variables)"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1226, "end_line": 1228, "paragraph": "3250-SETUP-INFOMSG"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1357, "end_line": 1361, "paragraph": "3300-SETUP-SCREEN-ATTRS"},
+        {"file": "app/cpy/CSSETATY.cpy", "start_line": 17, "end_line": 27, "paragraph": "CSSETATY (REPLACING DESCRIPTION/TRTYDSC/CTRTUPA)"},
+        {"file": "app/app-transaction-type-db2/bms/COTRTUP.bms", "start_line": 94, "end_line": 97, "paragraph": "CTRTUPA TRTYDSC (50 characters)"}
+      ],
+      "data_items": ["TRTYDSCI", "TTUP-NEW-TTYP-TYPE-DESC", "WS-EDIT-ALPHANUM-ONLY", "WS-EDIT-ALPHANUM-LENGTH", "WS-EDIT-DESC-FLAGS", "LIT-ALL-ALPHANUM-FROM-X", "WS-RETURN-MSG"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "The allowed character set (letters, digits, space) is hardcoded and excludes common punctuation; is that the business rule for descriptions? The table itself allows any characters (VARCHAR(50))."
+    },
+    {
+      "id": "BR-COTRTUPC-020",
+      "title": "'No change' detection ignores letter case and surrounding spaces",
+      "statement": "After the code passes its edits, the new values are compared with the original record. It counts as 'no change' when the codes are equal ignoring letter case, and the descriptions are equal ignoring letter case and leading/trailing spaces and have the same length after trimming. Then the message 'No change detected with respect to values fetched.' is shown and the description edits are skipped. On the details screen (S) the state is kept and the screen re-shows the database values, so a case-only edit typed by the user is discarded and can never be saved; on the error screen (E) the state stays E and the entered values are shown; on the cancelled-change screen (B) the state moves to E. A difference in inner spacing (for example two spaces instead of one) counts as a change.",
+      "kind": "validation",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 741, "end_line": 751, "paragraph": "1200-EDIT-MAP-INPUTS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 783, "end_line": 812, "paragraph": "1205-COMPARE-OLD-NEW"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 179, "end_line": 180, "paragraph": "WORKING-STORAGE (WS-RETURN-MSG)"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1023, "end_line": 1030, "paragraph": "2000-DECIDE-ACTION"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1149, "end_line": 1156, "paragraph": "3200-SETUP-SCREEN-VARS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1517, "end_line": 1527, "paragraph": "9500-STORE-FETCHED-DATA"}
+      ],
+      "data_items": ["TTUP-NEW-TTYP-TYPE", "TTUP-OLD-TTYP-TYPE", "TTUP-NEW-TTYP-TYPE-DESC", "TTUP-OLD-TTYP-TYPE-DESC", "WS-DATACHANGED-FLAG", "WS-RETURN-MSG"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "A user cannot correct only the capitalisation of a description. Intended? (See BR-COTRTUPC-028 for the cancelled-change path.)"
+    },
+    {
+      "id": "BR-COTRTUPC-021",
+      "title": "Validated changes wait for F5",
+      "statement": "When a change passes all edits, the state becomes 'validated, not yet saved' (N): the screen shows the new values with every field protected, the information line 'Changes validated.Press F5 to save', and F5=Save and F12=Cancel. Pressing Enter again re-reads the screen, skips the code and description edits, and stays in N. Nothing is written until F5.",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 770, "end_line": 776, "paragraph": "1200-EDIT-MAP-INPUTS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 711, "end_line": 714, "paragraph": "1200-EDIT-MAP-INPUTS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 746, "end_line": 750, "paragraph": "1200-EDIT-MAP-INPUTS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1023, "end_line": 1030, "paragraph": "2000-DECIDE-ACTION"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1060, "end_line": 1061, "paragraph": "2000-DECIDE-ACTION"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1237, "end_line": 1238, "paragraph": "3250-SETUP-INFOMSG"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1291, "end_line": 1295, "paragraph": "3300-SETUP-SCREEN-ATTRS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 160, "end_line": 161, "paragraph": "WORKING-STORAGE (WS-INFO-MSG)"}
+      ],
+      "data_items": ["TTUP-CHANGE-ACTION", "TTUP-NEW-TTYP-TYPE", "TTUP-NEW-TTYP-TYPE-DESC", "WS-INFO-MSG"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTUPC-022",
+      "title": "F5 save: update the description, insert if the row does not exist",
+      "statement": "F5 in the validated state (N) saves without reading the screen, using the new code and description remembered from the previous key press. The program updates the description of the row whose code equals the new code. If the update succeeds it commits; if no row has that code (SQLCODE +100) it inserts a new row with that code and description and commits on success. The state becomes saved (C): new values shown, all fields protected, cursor on the code, information line 'Changes committed to database'. The next key press (other than F3) returns to the blank search screen (BR-COTRTUPC-008).",
+      "kind": "derivation",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 514, "end_line": 520, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1531, "end_line": 1560, "paragraph": "9600-WRITE-PROCESSING"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1580, "end_line": 1589, "paragraph": "9600-WRITE-PROCESSING"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1596, "end_line": 1606, "paragraph": "9700-INSERT-RECORD"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1239, "end_line": 1240, "paragraph": "3250-SETUP-INFOMSG"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1291, "end_line": 1295, "paragraph": "3300-SETUP-SCREEN-ATTRS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1303, "end_line": 1313, "paragraph": "3300-SETUP-SCREEN-ATTRS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 405, "end_line": 419, "paragraph": "0000-MAIN"}
+      ],
+      "data_items": ["TTUP-NEW-TTYP-TYPE", "TTUP-NEW-TTYP-TYPE-DESC", "DCL-TR-TYPE", "DCL-TR-DESCRIPTION", "SQLCODE", "TTUP-CHANGE-ACTION"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTUPC-023",
+      "title": "No check for concurrent changes; add silently updates an existing row",
+      "statement": "The save does not re-read or lock the row and does not compare it with the values originally fetched: whatever is in the database at F5 time is overwritten (last writer wins). An add (from the not-found screen) whose code was created by someone else in the meantime updates that row's description instead of failing, and an update whose row was deleted in the meantime re-creates it. The message 'Record changed by some one else. Please review' and its outcome (back to details) exist but are never triggered.",
+      "kind": "derivation",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1544, "end_line": 1560, "paragraph": "9600-WRITE-PROCESSING"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1585, "end_line": 1586, "paragraph": "9600-WRITE-PROCESSING"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 183, "end_line": 184, "paragraph": "WORKING-STORAGE (WS-RETURN-MSG)"}
+      ],
+      "data_items": ["DCL-TR-TYPE", "DCL-TR-DESCRIPTION", "TTUP-OLD-TTYP-TYPE-DESC", "SQLCODE"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Suspected design gap: should the target add an optimistic-concurrency check (compare with the fetched original) and should 'add' fail when the code already exists? Any change is a behaviour change needing SME approval."
+    },
+    {
+      "id": "BR-COTRTUPC-024",
+      "title": "Saved description is always 50 characters long",
+      "statement": "On save the description is trimmed of leading/trailing spaces and placed left-aligned in a 50-character area, but its stored length is always set to 50 (the size of the field, not the trimmed text), so the database value is the description padded with trailing spaces to exactly 50 characters, for both update and insert.",
+      "kind": "derivation",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1538, "end_line": 1542, "paragraph": "9600-WRITE-PROCESSING"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1597, "end_line": 1602, "paragraph": "9700-INSERT-RECORD"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 335, "end_line": 335, "paragraph": "WORKING-STORAGE (TTUP-NEW-TTYP-TYPE-DESC)"},
+        {"file": "app/app-transaction-type-db2/dcl/DCLTRTYP.dcl", "start_line": 40, "end_line": 46, "paragraph": "DCL-TR-DESCRIPTION"}
+      ],
+      "data_items": ["TTUP-NEW-TTYP-TYPE-DESC", "DCL-TR-DESCRIPTION-LEN", "DCL-TR-DESCRIPTION-TEXT"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Probable defect: the length was likely meant to be the trimmed length. Rows saved here differ from rows loaded by other means (trailing spaces). Reproduce the padding in the target (parity) or store the trimmed text?"
+    },
+    {
+      "id": "BR-COTRTUPC-025",
+      "title": "Save blocked by a lock (SQLCODE -911)",
+      "statement": "If the update fails because the row could not be locked (SQLCODE -911), nothing is committed, the message 'Could not lock record for update' is shown, the state becomes 'lock error' (L) with the information line 'Changes unsuccessful', the new values are shown, the code field is made editable and the description protected, and the cursor is on the description. The next key press (other than F3) returns to the blank search screen, so the user must start again.",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1561, "end_line": 1566, "paragraph": "9600-WRITE-PROCESSING"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1580, "end_line": 1582, "paragraph": "9600-WRITE-PROCESSING"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1241, "end_line": 1242, "paragraph": "3250-SETUP-INFOMSG"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1296, "end_line": 1297, "paragraph": "3300-SETUP-SCREEN-ATTRS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1315, "end_line": 1322, "paragraph": "3300-SETUP-SCREEN-ATTRS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 405, "end_line": 419, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 181, "end_line": 182, "paragraph": "WORKING-STORAGE (WS-RETURN-MSG)"}
+      ],
+      "data_items": ["SQLCODE", "WS-RETURN-MSG", "TTUP-CHANGE-ACTION", "WS-INFO-MSG"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "The code field is left editable on this screen but any code typed there is discarded by the reset at lines 405-419. Should the user be able to retry the save instead?"
+    },
+    {
+      "id": "BR-COTRTUPC-026",
+      "title": "A failed update or insert is reported as committed",
+      "statement": "If the update fails with any other Db2 error, or the insert after 'not found' fails with any error, the error text ('Error updating: TRANSACTION_TYPE Table. SQLCODE:<code>:<Db2 text>' or 'Error inserting record into: TRANSACTION_TYPE Table. SQLCODE:<code>:<Db2 text>', cut to 75 characters) replaces the 'Update of record failed' marker, so the follow-up check no longer recognises the failure and the state becomes 'saved' (C): the information line says 'Changes committed to database' while the error line shows the Db2 error. The 'save failed' state (F) is never reached.",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1567, "end_line": 1589, "paragraph": "9600-WRITE-PROCESSING"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1604, "end_line": 1619, "paragraph": "9700-INSERT-RECORD"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 187, "end_line": 188, "paragraph": "WORKING-STORAGE (WS-RETURN-MSG)"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1239, "end_line": 1244, "paragraph": "3250-SETUP-INFOMSG"}
+      ],
+      "data_items": ["SQLCODE", "WS-RETURN-MSG", "WS-DISP-SQLCODE", "SQLERRM", "TTUP-CHANGE-ACTION"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Defect: contradictory success message on failure. Reproduce for parity or show 'Changes unsuccessful' (state F)? Nothing is committed in these branches and no explicit rollback is issued."
+    },
+    {
+      "id": "BR-COTRTUPC-027",
+      "title": "Insert error message shows the update's SQLCODE",
+      "statement": "When the insert after 'not found' fails, the SQLCODE printed in the message is the one saved from the preceding update (always 100), not the insert's own error code; the Db2 error text that follows is the insert's.",
+      "kind": "reporting",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1553, "end_line": 1560, "paragraph": "9600-WRITE-PROCESSING"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1596, "end_line": 1619, "paragraph": "9700-INSERT-RECORD"}
+      ],
+      "data_items": ["WS-DISP-SQLCODE", "SQLCODE", "SQLERRM", "WS-RETURN-MSG"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Defect: the displayed SQLCODE is misleading (for example a duplicate-key error would show 100). Reproduce or show the real code?"
+    },
+    {
+      "id": "BR-COTRTUPC-028",
+      "title": "F12 on validated changes cancels them without re-reading the database",
+      "statement": "F12 on the validated-changes screen (N) shows 'Update was cancelled' and moves to the cancelled state (B): the new values are discarded and the original values remembered from the last lookup are shown (the database is not read again). If there was an original record (a change), the description is editable with the cursor on it and the information line reads 'Update transaction type details shown.'; the next Enter re-edits what is on the screen and moves to the error state (E) even if nothing changed (then with 'No change detected with respect to values fetched.') or to validated changes (N). If there was no original record (an add), the code field is shown empty and editable with the search prompt, and the next key press resets to the blank search screen (BR-COTRTUPC-008).",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 524, "end_line": 533, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 988, "end_line": 1010, "paragraph": "2000-DECIDE-ACTION"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1041, "end_line": 1042, "paragraph": "2000-DECIDE-ACTION"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1149, "end_line": 1156, "paragraph": "3200-SETUP-SCREEN-VARS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1221, "end_line": 1228, "paragraph": "3250-SETUP-INFOMSG"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1276, "end_line": 1290, "paragraph": "3300-SETUP-SCREEN-ATTRS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1308, "end_line": 1322, "paragraph": "3300-SETUP-SCREEN-ATTRS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 185, "end_line": 186, "paragraph": "WORKING-STORAGE (WS-RETURN-MSG)"}
+      ],
+      "data_items": ["CCARD-AID", "TTUP-CHANGE-ACTION", "TTUP-OLD-DETAILS", "TTUP-NEW-DETAILS", "WS-EDIT-TTYP-FLAG", "WS-RETURN-MSG"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTUPC-029",
+      "title": "F12 re-read branch is never used",
+      "statement": "The cancel logic contains a branch that, when the code had passed its edits in the same key press, re-reads the record and returns to the details or not-found screen. It never runs: on F12 the screen is not read, and the code-edit flag was cleared at the start of the key press, so cancel always takes the 'no re-read' path of BR-COTRTUPC-028 or BR-COTRTUPC-030. Likewise the cancel-delete branch that keeps the confirmation state (lines 1016-1018) is unreachable because F12 is caught by the earlier branch.",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 352, "end_line": 354, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 524, "end_line": 530, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 988, "end_line": 1018, "paragraph": "2000-DECIDE-ACTION"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 94, "end_line": 97, "paragraph": "WORKING-STORAGE (WS-EDIT-TTYP-FLAG)"}
+      ],
+      "data_items": ["WS-EDIT-TTYP-FLAG", "WS-TRANTYPE-MASTER-READ-FLAG", "CCARD-AID", "TTUP-CHANGE-ACTION"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Was cancel meant to refresh the record from the database? The target should reproduce the no-re-read behaviour unless the SME decides otherwise."
+    },
+    {
+      "id": "BR-COTRTUPC-030",
+      "title": "Delete step 1: F4 asks for confirmation",
+      "statement": "F4 on the details screen (S) asks for confirmation without reading the screen (an edited description is discarded): state 'confirm delete' (9), original values shown, all fields protected, information line 'Delete this record ? Press F4 to confirm', 'ENTER=Process F3=Exit' hidden and Enter rejected as an invalid key, F4=Delete and F12=Cancel shown. F12 here cancels with 'Delete was cancelled' and returns to the blank search screen (not to the details).",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 493, "end_line": 498, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 583, "end_line": 586, "paragraph": "0001-CHECK-PFKEYS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1229, "end_line": 1230, "paragraph": "3250-SETUP-INFOMSG"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1291, "end_line": 1295, "paragraph": "3300-SETUP-SCREEN-ATTRS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1400, "end_line": 1409, "paragraph": "3391-SETUP-PFKEY-ATTRS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 524, "end_line": 533, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 999, "end_line": 1002, "paragraph": "2000-DECIDE-ACTION"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 151, "end_line": 152, "paragraph": "WORKING-STORAGE (WS-INFO-MSG)"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 191, "end_line": 192, "paragraph": "WORKING-STORAGE (WS-RETURN-MSG)"}
+      ],
+      "data_items": ["CCARD-AID", "TTUP-CHANGE-ACTION", "WS-INFO-MSG", "WS-RETURN-MSG"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTUPC-031",
+      "title": "Delete step 2: F4 again deletes the originally fetched code",
+      "statement": "F4 on the confirmation screen (9) deletes the row whose code is the original code remembered from the lookup (not anything on the screen). On success it commits, shows 'Delete successful.' with the deleted values still displayed and all fields protected (state 7); the next key press (other than F3) returns to the blank search screen.",
+      "kind": "derivation",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 482, "end_line": 489, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1624, "end_line": 1637, "paragraph": "9800-DELETE-PROCESSING"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1233, "end_line": 1234, "paragraph": "3250-SETUP-INFOMSG"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1517, "end_line": 1527, "paragraph": "9500-STORE-FETCHED-DATA"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 405, "end_line": 419, "paragraph": "0000-MAIN"}
+      ],
+      "data_items": ["TTUP-OLD-TTYP-TYPE", "DCL-TR-TYPE", "SQLCODE", "TTUP-CHANGE-ACTION"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Delete uses the original code while save uses the new code (BR-COTRTUPC-022); asymmetric but consistent while the code is protected. Note for the target."
+    },
+    {
+      "id": "BR-COTRTUPC-032",
+      "title": "Delete refused while category rows still reference the type",
+      "statement": "If the delete is refused because rows of CARDDEMO.TRANSACTION_TYPE_CATEGORY still reference the code (SQLCODE -532; the table's foreign key is ON DELETE RESTRICT), the message 'Please delete associated child records first:SQLCODE :<code>:<Db2 text><Db2 text>' is shown (cut to 75 characters) and the state stays 'delete started' (8): original values shown, all fields protected, cursor on the code, the information line falls back to 'Enter transaction type to be maintained', and no F4/F5/F12 hints. It is not marked as a failed delete.",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1638, "end_line": 1649, "paragraph": "9800-DELETE-PROCESSING"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 484, "end_line": 484, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/ddl/TRNTYCAT.ddl", "start_line": 1, "end_line": 7, "paragraph": "CREATE TABLE TRANSACTION_TYPE_CATEGORY"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1165, "end_line": 1168, "paragraph": "3200-SETUP-SCREEN-VARS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1245, "end_line": 1246, "paragraph": "3250-SETUP-INFOMSG"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1323, "end_line": 1324, "paragraph": "3300-SETUP-SCREEN-ATTRS"}
+      ],
+      "data_items": ["SQLCODE", "WS-DISP-SQLCODE", "SQLERRM", "WS-RETURN-MSG", "TTUP-CHANGE-ACTION"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Suspected defect: the Db2 error text is appended twice (lines 1645-1646) and the state is left at 8, from which Enter or F5 leads to an abend (BR-COTRTUPC-034). Should this be the 'delete failed' state (6) like other errors?"
+    },
+    {
+      "id": "BR-COTRTUPC-033",
+      "title": "Other delete errors",
+      "statement": "Any other delete error (not 0, not -532) shows 'Delete failed with message:SQLCODE :<code>:<Db2 text>' (cut to 75 characters), sets the state to 'delete failed' (6) with the information line 'Changes unsuccessful', the original values displayed, all fields protected and the code shown in red. The next key press (other than F3) returns to the blank search screen.",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1650, "end_line": 1662, "paragraph": "9800-DELETE-PROCESSING"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1231, "end_line": 1232, "paragraph": "3250-SETUP-INFOMSG"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1331, "end_line": 1334, "paragraph": "3300-SETUP-SCREEN-ATTRS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 405, "end_line": 419, "paragraph": "0000-MAIN"}
+      ],
+      "data_items": ["SQLCODE", "WS-DISP-SQLCODE", "SQLERRM", "WS-RETURN-MSG", "TTUP-CHANGE-ACTION"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTUPC-034",
+      "title": "Unexpected screen state ends the transaction abnormally",
+      "statement": "If, after reading and editing the screen, the state is not one the decision step knows (for example 'confirm delete' (9) after F5, or 'delete started' (8) after Enter or F5, when the protected values come back unchanged so no change is detected), the program sends the abend text 'UNEXPECTED DATA SCENARIO' for program COTRTUPC to the terminal and ends the transaction with abend code 9999 (the code '0001' set first is overwritten).",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1073, "end_line": 1080, "paragraph": "2000-DECIDE-ACTION"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1675, "end_line": 1698, "paragraph": "ABEND-ROUTINE"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 588, "end_line": 593, "paragraph": "0001-CHECK-PFKEYS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 548, "end_line": 555, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 741, "end_line": 751, "paragraph": "1200-EDIT-MAP-INPUTS"},
+        {"file": "app/cpy/CSMSG02Y.cpy", "start_line": 21, "end_line": 29, "paragraph": "ABEND-DATA"}
+      ],
+      "data_items": ["TTUP-CHANGE-ACTION", "CCARD-AID", "ABEND-CODE", "ABEND-CULPRIT", "ABEND-MSG"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Defect: a key the program itself accepts (F5 in delete states, Enter after the child-record delete error) abends the transaction. Reproduce, or treat as an invalid key? Whether the abend happens also depends on the protected fields being returned by the terminal (see BR-COTRTUPC-012)."
+    },
+    {
+      "id": "BR-COTRTUPC-035",
+      "title": "Any CICS abend shows the abend block and ends with code 9999",
+      "statement": "Any abend during the transaction is routed to the abend routine, which sends the abend block (code, program COTRTUPC, reason, message; 'UNEXPECTED ABEND OCCURRED.' if no message was set) to the terminal, cancels the abend handler and ends the task with abend code 9999.",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 348, "end_line": 350, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1675, "end_line": 1698, "paragraph": "ABEND-ROUTINE"},
+        {"file": "app/cpy/CSMSG02Y.cpy", "start_line": 21, "end_line": 29, "paragraph": "ABEND-DATA"}
+      ],
+      "data_items": ["ABEND-DATA", "ABEND-CODE", "ABEND-CULPRIT", "ABEND-MSG"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "ABEND-MSG starts as spaces, not low-values (CSMSG02Y line 28-29), so the 'UNEXPECTED ABEND OCCURRED.' default at line 1677-1679 never applies to a system abend; the block is sent with a blank message. Confirm."
+    },
+    {
+      "id": "BR-COTRTUPC-036",
+      "title": "Screen read errors are not checked",
+      "statement": "The response code from reading the screen is captured but never tested; whatever the read returns is used as input (fields not sent by the terminal are treated as not entered).",
+      "kind": "validation",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 641, "end_line": 648, "paragraph": "1100-RECEIVE-MAP"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1428, "end_line": 1441, "paragraph": "3400-SEND-SCREEN"}
+      ],
+      "data_items": ["WS-RESP-CD", "WS-REAS-CD", "CTRTUPAI"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Neither the receive nor the send response is checked. Should the target treat a failed screen read as an error?"
+    },
+    {
+      "id": "BR-COTRTUPC-037",
+      "title": "Screen header content",
+      "statement": "Every screen shows the two title lines ('AWS Mainframe Modernization' and 'CardDemo'), the transaction id CTTU, the program name COTRTUPC, the current date as MM/DD/YY (2-digit year) and the current time as HH:MM:SS.",
+      "kind": "reporting",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1110, "end_line": 1132, "paragraph": "3100-SCREEN-INIT"},
+        {"file": "app/cpy/COTTL01Y.cpy", "start_line": 17, "end_line": 22, "paragraph": "CCDA-SCREEN-TITLE"},
+        {"file": "app/cpy/CSDAT01Y.cpy", "start_line": 17, "end_line": 41, "paragraph": "WS-DATE-TIME"},
+        {"file": "app/app-transaction-type-db2/bms/COTRTUP.bms", "start_line": 34, "end_line": 74, "paragraph": "CTRTUPA header fields"}
+      ],
+      "data_items": ["TITLE01O", "TITLE02O", "TRNNAMEO", "PGMNAMEO", "CURDATEO", "CURTIMEO", "WS-CURDATE-DATA"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTUPC-038",
+      "title": "Information and error message lines",
+      "statement": "The information line text (at most 40 characters) is centred: it starts at position (40 - text length) / 2 + 1 (fraction dropped) of a 40-character area, which is placed in the 45-character information field; the field gets one display attribute when a message is present and another (named as the 'dark' constant) when none is, although every screen state sets some message. The error line shows the first error message of the key press (up to 75 characters in a 78-character field); later errors in the same key press never replace it.",
+      "kind": "reporting",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1249, "end_line": 1264, "paragraph": "3250-SETUP-INFOMSG"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1386, "end_line": 1392, "paragraph": "3390-SETUP-INFOMSG-ATTRS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 67, "end_line": 71, "paragraph": "WORKING-STORAGE (WS-MISC-VARS)"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 142, "end_line": 144, "paragraph": "WORKING-STORAGE (WS-INFO-MSG)"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 167, "end_line": 168, "paragraph": "WORKING-STORAGE (WS-RETURN-MSG)"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 362, "end_line": 362, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/bms/COTRTUP.bms", "start_line": 100, "end_line": 110, "paragraph": "CTRTUPA INFOMSG, ERRMSG"}
+      ],
+      "data_items": ["WS-INFO-MSG", "WS-STRING-LEN", "WS-STRING-MID", "WS-STRING-OUT", "INFOMSGO", "ERRMSGO", "WS-RETURN-MSG"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": null
+    },
+    {
+      "id": "BR-COTRTUPC-039",
+      "title": "Unused or unreachable states, branches and messages",
+      "statement": "The following exist in the program but never take effect: the 'invalid search key' state K (set and immediately overwritten by 'not fetched', lines 729-730); the 'F5 on not-found' branch in the decision step (lines 1053-1055, F5 is handled earlier at 503-508); the 'saved' branch in the decision step that would show details again and clear account and card numbers (lines 1065-1072, the saved state is reset before it can be reached); the 'save failed' state F (BR-COTRTUPC-026); and the messages 'Selected transaction type shown above', 'Name can only contain alphabets and spaces', 'Invalid Key pressed. ', 'PF03 pressed.Exiting', 'Record changed by some one else. Please review', 'No input received' and 'Looks Good.... so far'. The search-screen clear step blanks the code twice and never the description (lines 1177-1178), which has no visible effect because the whole screen is cleared first (line 1111).",
+      "kind": "derivation",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 728, "end_line": 732, "paragraph": "1200-EDIT-MAP-INPUTS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1053, "end_line": 1072, "paragraph": "2000-DECIDE-ACTION"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 142, "end_line": 196, "paragraph": "WORKING-STORAGE (WS-INFO-MSG, WS-RETURN-MSG)"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1176, "end_line": 1179, "paragraph": "3201-SHOW-INITIAL-VALUES"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1110, "end_line": 1111, "paragraph": "3100-SCREEN-INIT"}
+      ],
+      "data_items": ["TTUP-CHANGE-ACTION", "WS-INFO-MSG", "WS-RETURN-MSG", "CDEMO-ACCT-ID", "CDEMO-CARD-NUM", "CDEMO-ACCT-STATUS"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Confirm none of these is required behaviour, so the target can omit them."
+    },
+    {
+      "id": "BR-COTRTUPC-040",
+      "title": "Configuration candidate: transaction, program and screen identifiers",
+      "statement": "The program's own identifiers are hardcoded: transaction CTTU (used for every return), program name COTRTUPC, mapset COTRTUP and map CTRTUPA.",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 200, "end_line": 208, "paragraph": "WORKING-STORAGE (WS-LITERALS)"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 566, "end_line": 570, "paragraph": "COMMON-RETURN"}
+      ],
+      "data_items": ["LIT-THISPGM", "LIT-THISTRANID", "LIT-THISMAPSET", "LIT-THISMAP"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Configuration candidate: hardcoded identifiers; in the target these become route/screen names."
+    },
+    {
+      "id": "BR-COTRTUPC-041",
+      "title": "Configuration candidate: default exit target and recognised callers",
+      "statement": "When no caller is recorded, F3 returns to admin menu program COADM01C with transaction CA00. Only COADM01C and the list program COTRTLIC are recognised as callers that trigger a fresh start. The admin mapset/map (COADM01/COADM1A) and the list transaction/mapset/map (CTLI/COTRTLI/CTRTLIA) are declared but not used.",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 209, "end_line": 224, "paragraph": "WORKING-STORAGE (WS-LITERALS)"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 431, "end_line": 443, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 465, "end_line": 468, "paragraph": "0000-MAIN"}
+      ],
+      "data_items": ["LIT-ADMINPGM", "LIT-ADMINTRANID", "LIT-LISTTPGM", "CDEMO-TO-PROGRAM", "CDEMO-TO-TRANID"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Configuration candidate: navigation targets are hardcoded."
+    },
+    {
+      "id": "BR-COTRTUPC-042",
+      "title": "Configuration candidate: field sizes and allowed description characters",
+      "statement": "The code is edited as 2 characters and the description as 50 characters (matching the CHAR(2) and VARCHAR(50) columns and the screen fields), and the description character set is fixed to A-Z, a-z, 0-9 and space.",
+      "kind": "validation",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 826, "end_line": 828, "paragraph": "1210-EDIT-TRANTYPE"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 758, "end_line": 760, "paragraph": "1200-EDIT-MAP-INPUTS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 230, "end_line": 237, "paragraph": "WORKING-STORAGE (LIT-ALL-ALPHANUM-FROM-X)"},
+        {"file": "app/app-transaction-type-db2/ddl/TRNTYPE.ddl", "start_line": 1, "end_line": 4, "paragraph": "CREATE TABLE TRANSACTION_TYPE"},
+        {"file": "app/app-transaction-type-db2/cpy-bms/COTRTUP.cpy", "start_line": 55, "end_line": 66, "paragraph": "CTRTUPAI TRTYPCD/TRTYDSC"}
+      ],
+      "data_items": ["WS-EDIT-ALPHANUM-LENGTH", "WS-EDIT-VARIABLE-NAME", "LIT-UPPER", "LIT-LOWER", "LIT-NUMBERS"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Configuration candidate: field lengths and character set are hardcoded; derive them from the schema in the target?"
+    },
+    {
+      "id": "BR-COTRTUPC-043",
+      "title": "Configuration candidate: user-facing message texts",
+      "statement": "All information prompts and error texts are hardcoded in the program, with their exact spelling and spacing (for example 'Changes validated.Press F5 to save' without a space, 'Press F05 to add. F12 to cancel', 'Delete this record ? Press F4 to confirm'), and the field labels used in edit messages are 'Tran Type code' and 'Transaction Desc'.",
+      "kind": "reporting",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 142, "end_line": 196, "paragraph": "WORKING-STORAGE (WS-INFO-MSG, WS-RETURN-MSG)"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 758, "end_line": 758, "paragraph": "1200-EDIT-MAP-INPUTS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 826, "end_line": 826, "paragraph": "1210-EDIT-TRANTYPE"}
+      ],
+      "data_items": ["WS-INFO-MSG", "WS-RETURN-MSG", "WS-EDIT-VARIABLE-NAME"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Configuration candidate: message catalogue. Must the target reproduce the exact texts (parity on screen output)?"
+    },
+    {
+      "id": "BR-COTRTUPC-044",
+      "title": "Configuration candidate: table name and Db2 result codes",
+      "statement": "The table is addressed as CARDDEMO.TRANSACTION_TYPE (schema hardcoded in each statement), and the Db2 result codes the program reacts to are hardcoded: 0 success, +100 not found (read: not-found screen; update: insert instead), -911 lock failure on update, -532 delete refused because child rows exist, any other negative value an error.",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1475, "end_line": 1495, "paragraph": "9100-GET-TRANSACTION-TYPE"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1544, "end_line": 1567, "paragraph": "9600-WRITE-PROCESSING"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1597, "end_line": 1607, "paragraph": "9700-INSERT-RECORD"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1627, "end_line": 1650, "paragraph": "9800-DELETE-PROCESSING"}
+      ],
+      "data_items": ["SQLCODE"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Configuration candidate: schema name; the result-code mapping must be re-expressed for the target database's error codes."
+    },
+    {
+      "id": "BR-COTRTUPC-045",
+      "title": "Configuration candidate: abend codes",
+      "statement": "The program's abend code is hardcoded as 9999 (and '0001' for the unexpected-state case, which is overwritten by 9999 before use).",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1074, "end_line": 1078, "paragraph": "2000-DECIDE-ACTION"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1681, "end_line": 1682, "paragraph": "ABEND-ROUTINE"}
+      ],
+      "data_items": ["ABEND-CODE", "ABEND-CULPRIT"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": "Configuration candidate: error codes; should the target keep a distinct code for the unexpected-state case?"
+    },
+    {
+      "id": "BR-COTRTUPC-046",
+      "title": "Code field is editable only on the search and not-found screens",
+      "statement": "The code can be typed only on the search screen and the not-found screen. On the details, add, error, validated, saved, cancelled-change (with an original record) and delete screens it is protected. On the lock-error screen and on the cancelled-add screen it is shown editable, but the next key press resets to the blank search screen and discards it (BR-COTRTUPC-008). A new code typed on the not-found screen is looked up without the code edits (BR-COTRTUPC-016).",
+      "kind": "routing",
+      "source": [
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1269, "end_line": 1298, "paragraph": "3300-SETUP-SCREEN-ATTRS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 1368, "end_line": 1381, "paragraph": "3310-PROTECT-ALL-ATTRS / 3320-UNPROTECT-FEW-ATTRS"},
+        {"file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "start_line": 405, "end_line": 419, "paragraph": "0000-MAIN"},
+        {"file": "app/app-transaction-type-db2/bms/COTRTUP.bms", "start_line": 84, "end_line": 97, "paragraph": "CTRTUPA TRTYPCD, TRTYDSC"}
+      ],
+      "data_items": ["TRTYPCDA", "TRTYDSCA", "TTUP-CHANGE-ACTION", "TTUP-OLD-TTYP-TYPE"],
+      "status": "proposed",
+      "approved_by": null,
+      "open_question": null
+    }
+  ]
+}

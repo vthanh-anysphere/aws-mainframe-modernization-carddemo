@@ -1,0 +1,7 @@
+OPEN FILE OK
+PROCESSING   A11TEMPORARY                                         
+ADDING RECORD
+RECORD INSERTED SUCCESSFULLY
+PROCESSING   D11                                                  
+DELETING RECORD
+RECORD DELETED SUCCESSFULLY

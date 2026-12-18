@@ -32,7 +32,14 @@
   },
   "scopes": {
     "poc": {
-      "phases": {},
+      "phases": {
+        "3-rules": {
+          "status": "awaiting-approval",
+          "at": "2026-12-18T16:14:48.779Z",
+          "runtime": "ide",
+          "outputs_hash": "8d7881beaf4a1110"
+        }
+      },
       "definition": {
         "status": "approved",
         "at": "2026-12-18T16:07:29.752Z",
@@ -51,7 +58,13 @@
       }
     },
     "shared": {
-      "phases": {},
+      "phases": {
+        "4-data": {
+          "status": "in-progress",
+          "at": "2026-12-18T16:10:40.127Z",
+          "runtime": "ide"
+        }
+      },
       "definition": {
         "status": "approved",
         "at": "2026-12-18T16:07:30.089Z",

@@ -1,0 +1,35 @@
+{
+  "schema": "copybook-mapping/v1",
+  "db2_table": "CARDDEMO.TRANSACTION_TYPE",
+  "dclgen": "app/app-transaction-type-db2/ctl/DB2CREAT.ctl",
+  "definition": "ddl",
+  "table": "transaction_type",
+  "primary_key": [
+    "tr_type"
+  ],
+  "fields": [
+    {
+      "db2_name": "TR_TYPE",
+      "db2_type": "CHAR(2)",
+      "source_line": 36,
+      "column": "tr_type",
+      "sql_type": "CHAR(2)",
+      "nullable": false,
+      "java_field": "trType",
+      "java_type": "String",
+      "notes": []
+    },
+    {
+      "db2_name": "TR_DESCRIPTION",
+      "db2_type": "VARCHAR(50)",
+      "source_line": 37,
+      "column": "tr_description",
+      "sql_type": "VARCHAR(50)",
+      "nullable": false,
+      "java_field": "trDescription",
+      "java_type": "String",
+      "notes": []
+    }
+  ],
+  "status": "DRAFT - requires data-owner review"
+}

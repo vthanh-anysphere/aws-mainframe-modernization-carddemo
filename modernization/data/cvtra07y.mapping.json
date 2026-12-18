@@ -1,0 +1,318 @@
+{
+  "schema": "copybook-mapping/v1",
+  "copybook": "/agent/repos/aws-mainframe-modernization-carddemo/app/cpy/CVTRA07Y.cpy",
+  "table": "cvtra07y",
+  "record_length_bytes": 812,
+  "groups": [
+    {
+      "level": 1,
+      "name": "REPORT-NAME-HEADER",
+      "line": 4,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 1,
+      "name": "TRANSACTION-DETAIL-REPORT",
+      "line": 15,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 1,
+      "name": "TRANSACTION-HEADER-1",
+      "line": 33,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 1,
+      "name": "REPORT-PAGE-TOTALS",
+      "line": 50,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 1,
+      "name": "REPORT-ACCOUNT-TOTALS",
+      "line": 56,
+      "redefines": null,
+      "occurs": null
+    },
+    {
+      "level": 1,
+      "name": "REPORT-GRAND-TOTALS",
+      "line": 62,
+      "redefines": null,
+      "occurs": null
+    }
+  ],
+  "fields": [
+    {
+      "cobol_name": "REPT-SHORT-NAME",
+      "level": 5,
+      "picture": "X(38)",
+      "source_line": 5,
+      "byte_offset": 0,
+      "byte_length": 38,
+      "column": "rept_short_name",
+      "sql_type": "VARCHAR(38)",
+      "java_field": "reptShortName",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "REPT-LONG-NAME",
+      "level": 5,
+      "picture": "X(41)",
+      "source_line": 7,
+      "byte_offset": 38,
+      "byte_length": 41,
+      "column": "rept_long_name",
+      "sql_type": "VARCHAR(41)",
+      "java_field": "reptLongName",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "REPT-DATE-HEADER",
+      "level": 5,
+      "picture": "X(12)",
+      "source_line": 9,
+      "byte_offset": 79,
+      "byte_length": 12,
+      "column": "rept_date_header",
+      "sql_type": "VARCHAR(12)",
+      "java_field": "reptDateHeader",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "REPT-START-DATE",
+      "level": 5,
+      "picture": "X(10)",
+      "source_line": 11,
+      "byte_offset": 91,
+      "byte_length": 10,
+      "column": "rept_start_date",
+      "sql_type": "VARCHAR(10)",
+      "java_field": "reptStartDate",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "REPT-END-DATE",
+      "level": 5,
+      "picture": "X(10)",
+      "source_line": 13,
+      "byte_offset": 105,
+      "byte_length": 10,
+      "column": "rept_end_date",
+      "sql_type": "VARCHAR(10)",
+      "java_field": "reptEndDate",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "TRAN-REPORT-TRANS-ID",
+      "level": 5,
+      "picture": "X(16)",
+      "source_line": 16,
+      "byte_offset": 115,
+      "byte_length": 16,
+      "column": "tran_report_trans_id",
+      "sql_type": "VARCHAR(16)",
+      "java_field": "tranReportTransId",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "TRAN-REPORT-ACCOUNT-ID",
+      "level": 5,
+      "picture": "X(11)",
+      "source_line": 18,
+      "byte_offset": 132,
+      "byte_length": 11,
+      "column": "tran_report_account_id",
+      "sql_type": "VARCHAR(11)",
+      "java_field": "tranReportAccountId",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "TRAN-REPORT-TYPE-CD",
+      "level": 5,
+      "picture": "X(02)",
+      "source_line": 20,
+      "byte_offset": 144,
+      "byte_length": 2,
+      "column": "tran_report_type_cd",
+      "sql_type": "CHAR(2)",
+      "java_field": "tranReportTypeCd",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "TRAN-REPORT-TYPE-DESC",
+      "level": 5,
+      "picture": "X(15)",
+      "source_line": 22,
+      "byte_offset": 147,
+      "byte_length": 15,
+      "column": "tran_report_type_desc",
+      "sql_type": "VARCHAR(15)",
+      "java_field": "tranReportTypeDesc",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "TRAN-REPORT-CAT-CD",
+      "level": 5,
+      "picture": "9(04)",
+      "source_line": 24,
+      "byte_offset": 163,
+      "byte_length": 4,
+      "column": "tran_report_cat_cd",
+      "sql_type": "INTEGER",
+      "java_field": "tranReportCatCd",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "TRAN-REPORT-CAT-DESC",
+      "level": 5,
+      "picture": "X(29)",
+      "source_line": 26,
+      "byte_offset": 168,
+      "byte_length": 29,
+      "column": "tran_report_cat_desc",
+      "sql_type": "VARCHAR(29)",
+      "java_field": "tranReportCatDesc",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "TRAN-REPORT-SOURCE",
+      "level": 5,
+      "picture": "X(10)",
+      "source_line": 28,
+      "byte_offset": 198,
+      "byte_length": 10,
+      "column": "tran_report_source",
+      "sql_type": "VARCHAR(10)",
+      "java_field": "tranReportSource",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "TRAN-REPORT-AMT",
+      "level": 5,
+      "picture": "-ZZZ,ZZZ,ZZZ.ZZ",
+      "source_line": 30,
+      "byte_offset": 212,
+      "byte_length": 15,
+      "column": "tran_report_amt",
+      "sql_type": "VARCHAR(15)",
+      "java_field": "tranReportAmt",
+      "java_type": "String",
+      "conversion": "edited picture: presentation format, usually not stored",
+      "notes": [
+        "edited PIC in a record layout: confirm it is really persisted"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "TRANSACTION-HEADER-2",
+      "level": 1,
+      "picture": "X(133)",
+      "source_line": 48,
+      "byte_offset": 343,
+      "byte_length": 133,
+      "column": "transaction_header_2",
+      "sql_type": "VARCHAR(133)",
+      "java_field": "transactionHeader2",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "REPT-PAGE-TOTAL",
+      "level": 5,
+      "picture": "+ZZZ,ZZZ,ZZZ.ZZ",
+      "source_line": 54,
+      "byte_offset": 573,
+      "byte_length": 15,
+      "column": "rept_page_total",
+      "sql_type": "VARCHAR(15)",
+      "java_field": "reptPageTotal",
+      "java_type": "String",
+      "conversion": "edited picture: presentation format, usually not stored",
+      "notes": [
+        "edited PIC in a record layout: confirm it is really persisted"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "REPT-ACCOUNT-TOTAL",
+      "level": 5,
+      "picture": "+ZZZ,ZZZ,ZZZ.ZZ",
+      "source_line": 60,
+      "byte_offset": 685,
+      "byte_length": 15,
+      "column": "rept_account_total",
+      "sql_type": "VARCHAR(15)",
+      "java_field": "reptAccountTotal",
+      "java_type": "String",
+      "conversion": "edited picture: presentation format, usually not stored",
+      "notes": [
+        "edited PIC in a record layout: confirm it is really persisted"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "REPT-GRAND-TOTAL",
+      "level": 5,
+      "picture": "+ZZZ,ZZZ,ZZZ.ZZ",
+      "source_line": 66,
+      "byte_offset": 797,
+      "byte_length": 15,
+      "column": "rept_grand_total",
+      "sql_type": "VARCHAR(15)",
+      "java_field": "reptGrandTotal",
+      "java_type": "String",
+      "conversion": "edited picture: presentation format, usually not stored",
+      "notes": [
+        "edited PIC in a record layout: confirm it is really persisted"
+      ],
+      "conditions": []
+    }
+  ],
+  "status": "DRAFT - requires data-owner review"
+}

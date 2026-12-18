@@ -1,0 +1,24 @@
+{
+  "schema": "parity-case/v1",
+  "case": "poc-cobtupdt-read-error",
+  "kind": "batch",
+  "programs": [
+    "COBTUPDT"
+  ],
+  "entry": {
+    "job": "MNTTRDB2",
+    "step": "STEP1",
+    "transaction": null
+  },
+  "measured": false,
+  "reason": "a non-EOF read error (for example a wrong-length record on z/OS) cannot be produced faithfully with GnuCOBOL sequential files",
+  "run_date": "2026-12-18",
+  "parm": "",
+  "env": {},
+  "inputs": [],
+  "outputs": [],
+  "rules": [
+    "BR-COBTUPDT-016"
+  ],
+  "source": "legacy-rerun"
+}

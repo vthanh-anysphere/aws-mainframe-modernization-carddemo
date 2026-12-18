@@ -1,0 +1,24 @@
+{
+  "schema": "parity-case/v1",
+  "case": "poc-cobtupdt-open-failure",
+  "kind": "batch",
+  "programs": [
+    "COBTUPDT"
+  ],
+  "entry": {
+    "job": "MNTTRDB2",
+    "step": "STEP1",
+    "transaction": null
+  },
+  "measured": false,
+  "reason": "input dataset missing: the program reports OPEN FILE NOT OK and then READs an unopened file (BR-COBTUPDT-014, possible endless loop); not run so the harness can't hang",
+  "run_date": "2026-12-18",
+  "parm": "",
+  "env": {},
+  "inputs": [],
+  "outputs": [],
+  "rules": [
+    "BR-COBTUPDT-014"
+  ],
+  "source": "legacy-rerun"
+}

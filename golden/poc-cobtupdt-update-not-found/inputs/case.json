@@ -1,0 +1,34 @@
+{
+  "schema": "parity-case/v1",
+  "case": "poc-cobtupdt-update-not-found",
+  "kind": "batch",
+  "programs": [
+    "COBTUPDT"
+  ],
+  "entry": {
+    "job": "MNTTRDB2",
+    "step": "STEP1",
+    "transaction": null
+  },
+  "measured": false,
+  "reason": "Open-COBOL-ESQL 1.4 against PostgreSQL 16 is the only Db2 stand-in here and diverges from Db2 on this path (probe in modernization/parity/poc/HARNESS.md): a searched UPDATE that matches no row returns SQLCODE 0 under ocesql, where Db2 returns +100 ('No records found.', return code 4)",
+  "run_date": "2026-12-18",
+  "parm": "",
+  "env": {},
+  "inputs": [
+    {
+      "file": "INPFILE.dat",
+      "dd": "INPFILE",
+      "format": "fixed",
+      "record_length": 53,
+      "encoding": "ascii"
+    }
+  ],
+  "outputs": [],
+  "rules": [
+    "BR-COBTUPDT-008",
+    "BR-COBTUPDT-011",
+    "BR-COBTUPDT-012"
+  ],
+  "source": "legacy-rerun"
+}

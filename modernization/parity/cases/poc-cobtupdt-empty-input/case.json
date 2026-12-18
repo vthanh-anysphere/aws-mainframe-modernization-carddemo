@@ -1,0 +1,52 @@
+{
+  "schema": "parity-case/v1",
+  "case": "poc-cobtupdt-empty-input",
+  "kind": "batch",
+  "programs": [
+    "COBTUPDT"
+  ],
+  "entry": {
+    "job": "MNTTRDB2",
+    "step": "STEP1",
+    "transaction": null
+  },
+  "measured": true,
+  "reason": null,
+  "run_date": "2026-12-18",
+  "parm": "",
+  "env": {},
+  "inputs": [
+    {
+      "file": "INPFILE.dat",
+      "dd": "INPFILE",
+      "format": "fixed",
+      "record_length": 53,
+      "encoding": "ascii"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "SYSTSPRT.txt",
+      "dd": "SYSTSPRT",
+      "format": "line",
+      "encoding": "ascii"
+    },
+    {
+      "file": "RETURN-CODE.txt",
+      "dd": null,
+      "format": "line",
+      "encoding": "ascii"
+    },
+    {
+      "file": "TRANSACTION_TYPE.txt",
+      "dd": null,
+      "format": "line",
+      "encoding": "ascii"
+    }
+  ],
+  "rules": [
+    "BR-COBTUPDT-015",
+    "BR-COBTUPDT-018"
+  ],
+  "source": "legacy-rerun"
+}

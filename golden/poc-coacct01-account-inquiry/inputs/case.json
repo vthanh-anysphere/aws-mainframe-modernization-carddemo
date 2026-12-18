@@ -1,0 +1,45 @@
+{
+  "schema": "parity-case/v1",
+  "case": "poc-coacct01-account-inquiry",
+  "kind": "online",
+  "programs": [
+    "COACCT01"
+  ],
+  "entry": {
+    "job": null,
+    "step": null,
+    "transaction": "CDRA"
+  },
+  "measured": false,
+  "reason": "needs a CICS runtime and IBM MQ (MQGET/MQPUT on the request/reply queues); neither is available in this run",
+  "run_date": "2026-12-18",
+  "parm": "",
+  "env": {},
+  "inputs": [],
+  "outputs": [],
+  "rules": [
+    "BR-COACCT01-001",
+    "BR-COACCT01-002",
+    "BR-COACCT01-003",
+    "BR-COACCT01-004",
+    "BR-COACCT01-005",
+    "BR-COACCT01-006",
+    "BR-COACCT01-007",
+    "BR-COACCT01-008",
+    "BR-COACCT01-009",
+    "BR-COACCT01-010",
+    "BR-COACCT01-011",
+    "BR-COACCT01-012",
+    "BR-COACCT01-013",
+    "BR-COACCT01-014",
+    "BR-COACCT01-015",
+    "BR-COACCT01-016",
+    "BR-COACCT01-017",
+    "BR-COACCT01-018",
+    "BR-COACCT01-019",
+    "BR-COACCT01-020",
+    "BR-COACCT01-021",
+    "BR-COACCT01-022"
+  ],
+  "source": "online-recording"
+}

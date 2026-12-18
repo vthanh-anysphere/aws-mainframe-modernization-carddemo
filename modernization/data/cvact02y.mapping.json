@@ -1,0 +1,112 @@
+{
+  "schema": "copybook-mapping/v1",
+  "copybook": "/agent/repos/aws-mainframe-modernization-carddemo/app/cpy/CVACT02Y.cpy",
+  "table": "cvact02y",
+  "record_length_bytes": 150,
+  "groups": [
+    {
+      "level": 1,
+      "name": "CARD-RECORD",
+      "line": 4,
+      "redefines": null,
+      "occurs": null
+    }
+  ],
+  "fields": [
+    {
+      "cobol_name": "CARD-NUM",
+      "level": 5,
+      "picture": "X(16)",
+      "source_line": 5,
+      "byte_offset": 0,
+      "byte_length": 16,
+      "column": "card_num",
+      "sql_type": "VARCHAR(16)",
+      "java_field": "cardNum",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CARD-ACCT-ID",
+      "level": 5,
+      "picture": "9(11)",
+      "source_line": 6,
+      "byte_offset": 16,
+      "byte_length": 11,
+      "column": "card_acct_id",
+      "sql_type": "BIGINT",
+      "java_field": "cardAcctId",
+      "java_type": "long",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CARD-CVV-CD",
+      "level": 5,
+      "picture": "9(03)",
+      "source_line": 7,
+      "byte_offset": 27,
+      "byte_length": 3,
+      "column": "card_cvv_cd",
+      "sql_type": "INTEGER",
+      "java_field": "cardCvvCd",
+      "java_type": "int",
+      "conversion": "zoned decimal on legacy files",
+      "notes": [
+        "unsigned in source: add CHECK (>= 0) or confirm negatives are impossible"
+      ],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CARD-EMBOSSED-NAME",
+      "level": 5,
+      "picture": "X(50)",
+      "source_line": 8,
+      "byte_offset": 30,
+      "byte_length": 50,
+      "column": "card_embossed_name",
+      "sql_type": "VARCHAR(50)",
+      "java_field": "cardEmbossedName",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CARD-EXPIRAION-DATE",
+      "level": 5,
+      "picture": "X(10)",
+      "source_line": 9,
+      "byte_offset": 80,
+      "byte_length": 10,
+      "column": "card_expiraion_date",
+      "sql_type": "VARCHAR(10)",
+      "java_field": "cardExpiraionDate",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "CARD-ACTIVE-STATUS",
+      "level": 5,
+      "picture": "X(01)",
+      "source_line": 10,
+      "byte_offset": 90,
+      "byte_length": 1,
+      "column": "card_active_status",
+      "sql_type": "CHAR(1)",
+      "java_field": "cardActiveStatus",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    }
+  ],
+  "status": "DRAFT - requires data-owner review"
+}

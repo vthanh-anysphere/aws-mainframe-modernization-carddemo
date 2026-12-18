@@ -1,0 +1,3 @@
+OPEN FILE OK
+PROCESSING    01BLANK ACTION                                      
+ERROR: TYPE NOT VALID                                                           

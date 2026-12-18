@@ -1,0 +1,10 @@
+OPEN FILE OK
+PROCESSING   A1 ONE CHARACTER CODE                                
+ADDING RECORD
+RECORD INSERTED SUCCESSFULLY
+PROCESSING   AZZ                                                  
+ADDING RECORD
+RECORD INSERTED SUCCESSFULLY
+PROCESSING   U02payment                                           
+UPDATING RECORD
+RECORD UPDATED SUCCESSFULLY

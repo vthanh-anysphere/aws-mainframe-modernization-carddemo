@@ -1,0 +1,48 @@
+{
+  "schema": "copybook-mapping/v1",
+  "copybook": "/agent/repos/aws-mainframe-modernization-carddemo/app/cpy/CVTRA03Y.cpy",
+  "table": "cvtra03y",
+  "record_length_bytes": 60,
+  "groups": [
+    {
+      "level": 1,
+      "name": "TRAN-TYPE-RECORD",
+      "line": 4,
+      "redefines": null,
+      "occurs": null
+    }
+  ],
+  "fields": [
+    {
+      "cobol_name": "TRAN-TYPE",
+      "level": 5,
+      "picture": "X(02)",
+      "source_line": 5,
+      "byte_offset": 0,
+      "byte_length": 2,
+      "column": "tran_type",
+      "sql_type": "CHAR(2)",
+      "java_field": "tranType",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    },
+    {
+      "cobol_name": "TRAN-TYPE-DESC",
+      "level": 5,
+      "picture": "X(50)",
+      "source_line": 6,
+      "byte_offset": 2,
+      "byte_length": 50,
+      "column": "tran_type_desc",
+      "sql_type": "VARCHAR(50)",
+      "java_field": "tranTypeDesc",
+      "java_type": "String",
+      "conversion": "trim trailing spaces on read; right-pad on legacy write",
+      "notes": [],
+      "conditions": []
+    }
+  ],
+  "status": "DRAFT - requires data-owner review"
+}
