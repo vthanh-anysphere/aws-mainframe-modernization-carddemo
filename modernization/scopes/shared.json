@@ -1,0 +1,6 @@
+{
+  "schema": "migration-scope/v1",
+  "id": "shared",
+  "kind": "foundation",
+  "title": "Shared contracts"
+}
