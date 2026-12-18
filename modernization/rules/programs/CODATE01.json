@@ -407,7 +407,7 @@
     {
       "id": "BR-CODATE01-010",
       "title": "Commit after each request",
-      "statement": "Reading a request, sending its reply and sending error records all happen inside a unit of work. The service commits (syncpoint) after each request has been handled and before it reads the next one. No explicit commit is issued after the last request, and no explicit rollback is issued on any error path: the service just ends the task.",
+      "statement": "Reading a request, sending its reply and sending error records all happen inside a unit of work. The service commits (syncpoint) before every get except the first, so each handled request, including the last one, is committed by the syncpoint that precedes the next (possibly empty) get. No explicit commit is issued on the error paths and no explicit rollback is issued anywhere: on an error the service just ends the task. [Corrected in phase 6: earlier text said the last request is not committed.]",
       "kind": "routing",
       "source": [
         {

@@ -251,8 +251,8 @@ Reproduced quirks (not fixed):
   '9999'; the default 'UNEXPECTED ABEND OCCURRED.' is used only when the message is LOW-VALUES, which it never is.
 
 Suspected defects (reproduced, flagged here only):
-- BR-COTRTUPC-019: the approved rule says a different code on the not-found screen "is not looked up"; the code
-  looks it up (above). The implementation follows the code; the test characterises the code.
+- BR-COTRTUPC-019: the rule first said a different code on the not-found screen "is not looked up"; the code
+  looks it up (above), and the rule text now says so. The implementation follows the code; the test characterises the code.
 - BR-COTRTUPC-044: ABEND-CODE '0001' is always overwritten; the default abend text is dead code.
 - BR-COTRTUPC-032: failed writes are reported as committed (above).
 
@@ -265,8 +265,8 @@ Deviations, each confined to a case no test or harness can measure:
 - RECEIVE MAP MAPFAIL is not modelled: an absent field arrives as LOW-VALUES, a received one padded with spaces.
 
 Open questions:
-- OQ-COTRTUPC-1: BR-COTRTUPC-019 statement versus `COTRTUPC.cbl:671-672,698-707` (above). Re-approve the rule
-  text, or confirm the intended behaviour with the SME.
+- OQ-COTRTUPC-1: BR-COTRTUPC-019 statement versus `COTRTUPC.cbl:671-672,698-707` (above). Resolved: the rule text
+  was corrected to match the code and phase 3 re-approved; the SME question on the skipped code edits remains.
 - OQ-COTRTUPC-2: the caller test at `COTRTUPC.cbl:366-370` reads CARDDEMO-COMMAREA before it is moved from
   DFHCOMMAREA. Assumed LOW-VALUES (fresh task storage), so only EIBCALEN = 0 counts as a first entry.
 - OQ-COTRTUPC-3: a COMMAREA shorter than 2000 bytes is read padded with LOW-VALUES; CICS would expose whatever

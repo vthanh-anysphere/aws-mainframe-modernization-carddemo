@@ -744,8 +744,8 @@
     },
     {
       "id": "BR-COTRTUPC-019",
-      "title": "A different code typed on the not-found screen is not looked up",
-      "statement": "In state X, if the user types a different valid code and presses Enter, the program does not look it up: because the original values are empty after the failed lookup, the new code counts as a change, the screen moves to 'changes have errors' (E) and asks for a description ('Transaction Desc must be supplied.' when none). If a description is then entered and saved, the save updates the row with the new code if it exists (without ever showing its current description) or inserts it otherwise.",
+      "title": "A different code typed on the not-found screen is looked up without the code edits",
+      "statement": "In state X, if the user types a different code and presses Enter, 1150 first moves the trimmed code into the new details (COTRTUPC.cbl:671-672), so the not-found test in 1200 (COTRTUPC.cbl:698-707) always finds the code unchanged: the screen goes back to 'details not fetched', the filter is marked valid and the 1210 code edits are skipped. The raw trimmed code is then looked up as typed ('2' looks up '2 ', not '02'; non-numeric codes such as 'AB' are looked up instead of rejected). [Corrected in phase 6: earlier text said the code is not looked up.]",
       "kind": "routing",
       "source": [
         {
@@ -781,7 +781,7 @@
       ],
       "status": "approved",
       "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
-      "open_question": "Suspected defect: an existing code entered here can be overwritten without being displayed first. Should a changed code on the not-found screen trigger a new lookup instead?",
+      "open_question": "Suspected defect: on the not-found screen a new code bypasses the numeric and zero-padding edits of 1210. Should it be edited like a first entry?",
       "decision_note": "Approved as current legacy behaviour, preserved for parity; open question stays for the real SME."
     },
     {

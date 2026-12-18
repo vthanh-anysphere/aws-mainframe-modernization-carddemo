@@ -196,7 +196,7 @@
       ],
       "status": "approved",
       "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
-      "open_question": "The actual message length (MQ-DATA-LENGTH) is never checked and the receive buffer is not cleared before each get. A request shorter than 15 characters could therefore pick up characters left over from the previous request, or undefined storage on the first one. The clearing of REQUEST-MSG-COPY at line 345 is overwritten at line 373, so it has no effect. What happens to a message longer than 1000 bytes depends on MQ get options and reason codes that are not in the export.",
+      "open_question": "The actual message length (MQ-DATA-LENGTH) is never checked and MQ-BUFFER is not cleared before each get. 4100-PUT-REPLY moves each reply into MQ-BUFFER (COACCT01.cbl:466), so a request shorter than 15 characters takes the rest of its function and key from the previous reply (undefined storage on the first one). The clearing of REQUEST-MSG-COPY at line 345 is overwritten at line 373, so it has no effect. What happens to a message longer than 1000 bytes depends on MQ get options and reason codes that are not in the export. [Corrected in phase 6: earlier text said 'previous request'.]",
       "decision_note": "Approved as current legacy behaviour, preserved for parity; open question stays for the real SME."
     },
     {
@@ -598,7 +598,7 @@
     {
       "id": "BR-COACCT01-014",
       "title": "Commit after each request",
-      "statement": "Reading a request, sending its reply and sending error records all happen inside a unit of work. The service commits (syncpoint) after each request has been handled and before it reads the next one. No explicit commit is issued after the last request, and no explicit rollback is issued on any error path: the service just ends the task.",
+      "statement": "Reading a request, sending its reply and sending error records all happen inside a unit of work. The service commits (syncpoint) before every get except the first, so each handled request, including the last one, is committed by the syncpoint that precedes the next (possibly empty) get. No explicit commit is issued on the error paths and no explicit rollback is issued anywhere: on an error the service just ends the task. [Corrected in phase 6: earlier text said the last request is not committed.]",
       "kind": "routing",
       "source": [
         {

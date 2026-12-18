@@ -34,7 +34,7 @@
     "poc": {
       "phases": {
         "3-rules": {
-          "at": "2026-12-18T00:45:18.733Z",
+          "at": "2026-12-18T01:09:25.826Z",
           "runtime": "ide",
           "history": [
             {
@@ -52,19 +52,35 @@
               "cleared_at": "2026-12-18T00:45:18.733Z",
               "runtime": "ide",
               "reason": "gate re-run: awaiting-approval"
+            },
+            {
+              "event": "approval-cleared",
+              "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
+              "approved_at": "2026-12-18T00:45:20.871Z",
+              "note": "Re-approval after phase 5 goldens: added BR-COBTUPDT-012 (RC reset by later SQL calls), amended BR-COBTUPDT-010. Gate passed: 126 rules, 0 errors.",
+              "delegated_by": "Vinny Thanh, repo owner",
+              "approved_via": "delegate key 3cdc52b42ad16b2b (agent session: CURSOR_AGENT)",
+              "signature": {
+                "alg": "ed25519",
+                "key": "3cdc52b42ad16b2b",
+                "value": "DFNhxhDXcxEuDK_y5BbJeFRoTjw8IUKVrkIGs7pSjk54xX8RdMcKOzTBqK_8jAdvrYcxWRBQQlOz7hYQI-ZQDA"
+              },
+              "cleared_at": "2026-12-18T01:09:25.826Z",
+              "runtime": "ide",
+              "reason": "gate re-run: awaiting-approval"
             }
           ],
           "status": "approved",
-          "outputs_hash": "07e8ccf0399d2ba8",
+          "outputs_hash": "ca37ba7ec30f6c0f",
           "approved_by": "Cursor agent bc-7b4a844d (round 5 run), delegated by Vinny Thanh, repo owner",
-          "note": "Re-approval after phase 5 goldens: added BR-COBTUPDT-012 (RC reset by later SQL calls), amended BR-COBTUPDT-010. Gate passed: 126 rules, 0 errors.",
-          "approved_at": "2026-12-18T00:45:20.871Z",
+          "note": "Re-approval after four rule texts were corrected from phase 6 findings (BR-COACCT01-004/014, BR-CODATE01-010, BR-COTRTUPC-019); gate 3 passed with 0 errors.",
+          "approved_at": "2026-12-18T01:09:29.431Z",
           "delegated_by": "Vinny Thanh, repo owner",
           "approved_via": "delegate key 3cdc52b42ad16b2b (agent session: CURSOR_AGENT)",
           "signature": {
             "alg": "ed25519",
             "key": "3cdc52b42ad16b2b",
-            "value": "DFNhxhDXcxEuDK_y5BbJeFRoTjw8IUKVrkIGs7pSjk54xX8RdMcKOzTBqK_8jAdvrYcxWRBQQlOz7hYQI-ZQDA"
+            "value": "JdPAAePY4o_ZPHVqyNe0qc9CW2y0cKfPhJRmHrTNO8kOwJtBv9onwW-NhN-yCUC5uuJU7xjkiQStiGKyRa_TCA"
           }
         },
         "4-data": {
